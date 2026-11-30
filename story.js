@@ -285,11 +285,19 @@ function paint() {
   const seg = state.segment;
   // Active chapter: the one under the middle of the screen. p: progress through it.
   let active = 0;
-  bounds.forEach(([top], i) => { if (y + vh / 2 >= top) active = i; });
+  // Switch as the next chapter's words come into view, so words and photo arrive together.
+  bounds.forEach(([top], i) => { if (y + vh * 0.8 >= top) active = i; });
   const [top, height] = bounds[active];
   const p = clamp((y - top) / Math.max(1, height - vh));
   const name = chapters[active].dataset.ch;
   document.body.dataset.scene = name;
+  // Each chapter's words fade out over its last stretch, so they never sit on the next photo.
+  chapters.forEach((c, i) => {
+    if (i === 0 || i === chapters.length - 1) return;
+    const [t, h] = bounds[i];
+    const pi = (y - t) / Math.max(1, h - vh);
+    c.firstElementChild.style.opacity = String(1 - clamp((pi - 0.82) / 0.18));
+  });
 
   // Photos: show this chapter's, ease the rest away, give the active one a slow push-in.
   const scene = SCENES[name][seg];

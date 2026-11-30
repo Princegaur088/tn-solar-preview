@@ -15,8 +15,11 @@ const COPY = {
     label: 'home',
     problemTitle: 'Right now, every unit comes from the grid',
     problemBody: 'Fans, fridge, AC, water motor. This home pays for all of it on every bill, and tariffs keep going up.',
-    subsidyTitle: 'The government pays up to ₹78,000 of it',
-    subsidyBody: 'PM Surya Ghar gives ₹30,000 for 1 kW, ₹60,000 for 2 kW and ₹78,000 for 3 kW or more. We are an empanelled vendor, so we file the application for you.',
+    subsidyTitle: 'The price is the hard part. You do not pay it alone.',
+    subsidyBody: (e) => `A ${e.kw} kW system costs about ${inr(e.cost)}. That is a lot for one family to find. Keep scrolling and watch two governments take their share off it. We file both applications for you.`,
+    centreLabel: 'Central government, PM Surya Ghar',
+    centreScheme: 'PM Surya Ghar subsidy',
+    stateScheme: 'State solar subsidy',
     billLabel: 'What do you pay for electricity each month?',
     netLabel: 'You pay, after subsidy',
   },
@@ -24,8 +27,11 @@ const COPY = {
     label: 'business',
     problemTitle: 'Power is one of your biggest running costs',
     problemBody: 'Machines, lighting, cooling. Business power costs more per unit than home power, and the roof above it all sits empty.',
-    subsidyTitle: 'Grants and tax benefits cover part of it',
-    subsidyBody: 'Up to 40% on the first 3 kW and 20% on capacity up to 10 kW, plus accelerated depreciation. We check what your building qualifies for and handle the paperwork.',
+    subsidyTitle: 'A big system is a big cheque. Part of it comes back.',
+    subsidyBody: (e) => `A ${e.kw} kW system costs about ${inr(e.cost)}. Grants cover part of the first 10 kW, and accelerated depreciation lets you write off the rest against tax. We check what your building qualifies for.`,
+    centreLabel: 'Central grant on the first 10 kW',
+    centreScheme: 'Grant on the first 10 kW',
+    stateScheme: 'State solar subsidy',
     billLabel: 'What does the business pay for power each month?',
     netLabel: 'Estimated price',
   },
@@ -33,8 +39,11 @@ const COPY = {
     label: 'farm',
     problemTitle: 'The pump runs when the power comes',
     problemBody: 'Diesel costs and supply hours decide when you can irrigate. The sun is over the field all day.',
-    subsidyTitle: 'Solar pumps get 30% to 90% subsidy',
-    subsidyBody: 'Under PM-KUSUM the subsidy depends on your pump size. We work out your slab on the site visit and apply for you.',
+    subsidyTitle: 'No farmer should pay full price for a solar pump',
+    subsidyBody: (e) => `A ${e.kw} kW pump system costs about ${inr(e.cost)}. Under PM-KUSUM the central and state governments together pay up to 90% of it. We work out your share on the site visit and apply for you.`,
+    centreLabel: 'Central government, PM-KUSUM',
+    centreScheme: 'PM-KUSUM, 60% share',
+    stateScheme: 'PM-KUSUM, 30% share',
     billLabel: 'What do you spend on power or diesel each month?',
     netLabel: 'Estimated price, before subsidy',
   },
@@ -62,7 +71,20 @@ const scene = await import('./scene.js').then((m) => m.createScene($('#stage')))
 function renderAnswers() {
   const copy = COPY[state.segment];
   const est = estimate(state.segment, state.bill);
-  $$('[data-copy]').forEach((el) => { el.textContent = copy[el.dataset.copy]; });
+  $$('[data-copy]').forEach((el) => {
+    const v = copy[el.dataset.copy];
+    el.textContent = typeof v === 'function' ? v(est) : v;
+  });
+  // Subsidy story: fixed amounts for homes, "up to" figures for business and farm.
+  const upTo = est.firm ? '' : 'up to ';
+  $('#sPrice').textContent = inr(est.cost);
+  $('#sCentre').textContent = `${upTo || '− '}${inr(est.central)}`;
+  $('#sState').textContent = `${upTo || '− '}${inr(est.state)}`;
+  scene?.setSubsidy([
+    { title: 'System price', amount: inr(est.cost), sub: `${est.kw} kW, fully installed` },
+    { title: 'Central Government', amount: upTo + inr(est.central), sub: copy.centreScheme },
+    { title: 'Government of Tamil Nadu', amount: upTo + inr(est.state), sub: copy.stateScheme },
+  ]);
   $('#billOut').textContent = inr(state.bill);
   $('#rKw').textContent = `${est.kw} kW`;
   $('#rNetLabel').textContent = copy.netLabel;
@@ -162,7 +184,7 @@ function paint() {
   // The bill climbs during the problem beat, then drops as panels land.
   const est = estimate(state.segment, state.bill);
   const rise = clamp((beat - 1.35) / 0.65);
-  meter.classList.toggle('on', beat > 1.35 && beat < 5.5);
+  meter.classList.toggle('on', beat > 1.35 && beat < 3.95); // gone before the subsidy story needs the sky
   meterValue.textContent = inr(Math.round((state.bill * rise - est.saving * q) / 10) * 10);
 
   const current = Math.min(steps.length - 1, Math.floor(q * steps.length));
@@ -171,7 +193,17 @@ function paint() {
     li.toggleAttribute('aria-current', i === current && q > 0 && q < 1);
   });
 
-  scene?.update(beat, q);
+  // Subsidy story: each government's share comes off the price bar in turn.
+  const s = clamp((beat - 4.03) / 0.5);
+  const p1 = clamp((s - 0.2) / 0.3), p2 = clamp((s - 0.55) / 0.3);
+  $('#barCentre').style.width = `${(est.central / est.cost) * p1 * 100}%`;
+  $('#barState').style.width = `${(est.state / est.cost) * p2 * 100}%`;
+  $('#rowCentre').classList.toggle('on', p1 > 0);
+  $('#rowState').classList.toggle('on', p2 > 0);
+  const pay = Math.round((est.cost - est.central * p1 - est.state * p2) / 100) * 100;
+  $('#sPay').textContent = (!est.firm && p1 > 0 ? 'from ' : '') + inr(pay);
+
+  scene?.update(beat, q, s);
 }
 
 let prev = performance.now();
@@ -189,6 +221,7 @@ function frame(now) {
 }
 
 new ResizeObserver(measure).observe(document.body);
+document.fonts.ready.then(renderAnswers); // redraw the 3D cards once the web font is in
 addEventListener('resize', measure);
 setSegment('home');
 measure();

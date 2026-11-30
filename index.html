@@ -77,10 +77,19 @@
       </div>
     </section>
 
-    <section class="beat" id="subsidy" data-beat aria-labelledby="h-subsidy">
+    <section class="beat beat--tall" id="subsidy" data-beat aria-labelledby="h-subsidy">
       <div class="panel">
         <h2 id="h-subsidy" data-copy="subsidyTitle"></h2>
         <p data-copy="subsidyBody"></p>
+        <div class="split">
+          <div class="split-bar" aria-hidden="true"><i id="barCentre"></i><i id="barState"></i></div>
+          <dl>
+            <div><dt>System price</dt><dd id="sPrice"></dd></div>
+            <div class="split-row" id="rowCentre"><dt data-copy="centreLabel"></dt><dd id="sCentre"></dd></div>
+            <div class="split-row split-row--state" id="rowState"><dt>Government of Tamil Nadu</dt><dd id="sState"></dd></div>
+            <div class="split-pay"><dt>You pay</dt><dd id="sPay"></dd></div>
+          </dl>
+        </div>
         <a class="text-link" href="https://tnsolarsolution.com/subsidy">Read the full subsidy guide</a>
       </div>
     </section>

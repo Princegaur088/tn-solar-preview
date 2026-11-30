@@ -2,6 +2,7 @@
   /* TN Solar brand: blue, deep navy and white from the live site; sun yellow as the one warm accent. */
   --ink: #0a111e;
   --brand: #1c5c9c;
+  --brand-light: #8dbbe6;
   --sun: #f5c21b;
   --paper: rgba(255, 255, 255, 0.8);
   --muted: #45515c;
@@ -122,6 +123,20 @@ h1 { max-width: 13em; font-size: clamp(2.5rem, 6.2vw, 5.4rem); font-weight: 600;
 .steps li[aria-current]::before { border-color: var(--brand); }
 .steps li.done::before { background: var(--brand); border-color: var(--brand); color: #fff; }
 
+/* Subsidy story: the price bar loses a slice as each government pays its share. */
+.split-bar { display: flex; height: 0.9rem; border-radius: 999px; overflow: hidden; background: var(--ink); }
+.split-bar i { flex: none; width: 0; background: var(--brand); }
+.split-bar i + i { background: var(--brand-light); }
+.split dl { display: grid; gap: 0.45rem; margin-top: 0.9rem; }
+.split dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.split dd { font-weight: 700; font-stretch: 85%; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.split-row { opacity: 0.35; transition: opacity 0.3s; }
+.split-row.on { opacity: 1; }
+.split-row dt::before { content: ''; display: inline-block; width: 0.7rem; height: 0.7rem; margin-right: 0.5rem; border-radius: 50%; background: var(--brand); }
+.split-row--state dt::before { background: var(--brand-light); }
+.split-pay { padding-top: 0.6rem; border-top: 1.5px solid var(--line); }
+.split-pay dd { font-size: 1.9rem; line-height: 1; color: var(--brand); }
+
 /* Calculator */
 .fig { display: block; font-size: clamp(2.4rem, 5vw, 3.4rem); font-weight: 700; font-stretch: 80%; line-height: 1; font-variant-numeric: tabular-nums; color: var(--brand); }
 input[type='range'] { width: 100%; height: 2rem; accent-color: var(--brand); cursor: pointer; }
@@ -168,6 +183,8 @@ footer nav { display: grid; gap: 0.4rem; align-content: start; }
   .beat--tall { align-items: end; }
   .beat--tall > .panel { top: auto; bottom: 1rem; }
   .beat--proof > .panel { grid-template-columns: 1fr; gap: 1.5rem; }
+  /* On phones the 3D cards and price bar tell the subsidy story; the paragraph would hide the family. */
+  #subsidy p[data-copy] { display: none; }
   .meter { top: 4.6rem; right: auto; left: 50%; translate: -50% 0; }
   .btn--glass { padding-left: 0.85rem; }
   .nav { padding-inline: 1rem; }

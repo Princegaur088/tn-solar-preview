@@ -34,6 +34,8 @@ function cellTexture() {
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
 }
+const SKIN = mat(0x9c6b4a), HAIR = mat(0x1b1512);
+const CLOTH = { pink: mat(0xc2377a), white: mat(0xf4f4f0), yellow: mat(0xf5c21b), green: mat(0x2f7d5b), blue: mat(0x1c5c9c) };
 const cells = mat(0xffffff, { map: cellTexture(), roughness: 0.3, metalness: 0.35 });
 const PANEL_MATS = [M.steel, M.steel, cells, M.steel, M.steel, M.steel];
 
@@ -74,6 +76,44 @@ function palm(p, x, z, h = 6) {
 }
 const shrub = (p, x, z, s = 1) => { ball(p, M.leaf, 0.55 * s, x, 0.4 * s, z); ball(p, M.leaf2, 0.4 * s, x + 0.5 * s, 0.3 * s, z + 0.2); };
 const tree = (p, x, z) => { cyl(p, M.trunk, 0.16, 1.6, x, 0, z); ball(p, M.leaf, 1.2, x, 2.4, z); ball(p, M.leaf2, 0.85, x + 0.6, 3, z + 0.3); };
+
+// People for the subsidy story: cast is a list of [x, z, height, cloth].
+function folk(p, x, z, cast) {
+  const g = new THREE.Group();
+  g.position.set(x, 0, z);
+  g.scale.setScalar(1.2);
+  p.add(g);
+  for (const [dx, dz, h, cloth] of cast) {
+    cyl(g, cloth, 0.26 * (h / 1.6), h * 0.72, dx, 0, dz, 0.16 * (h / 1.6));
+    ball(g, SKIN, 0.19, dx, h * 0.72 + 0.17, dz);
+    ball(g, HAIR, 0.2, dx, h * 0.72 + 0.22, dz - 0.05);
+  }
+  return g;
+}
+
+// Floating cards for the subsidy story: the price, then who pays part of it.
+function card(p) {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 256;
+  const map = new THREE.CanvasTexture(c);
+  map.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 1.15), new THREE.MeshBasicMaterial({ map, transparent: true, toneMapped: false }));
+  m.visible = false;
+  p.add(m);
+  return m;
+}
+function drawCard(m, { title, amount, sub }, dark) {
+  const x = m.material.map.image.getContext('2d');
+  const font = (w, px) => { x.font = `${w} ${px}px "Anek Tamil", system-ui, sans-serif`; };
+  x.clearRect(0, 0, 512, 256);
+  x.fillStyle = dark ? '#0a111e' : '#ffffff';
+  x.beginPath(); x.roundRect(4, 4, 504, 248, 30); x.fill();
+  x.textAlign = 'center';
+  x.fillStyle = dark ? '#c9d6e4' : '#1c5c9c'; font(600, 34); x.fillText(title, 256, 62, 470);
+  x.fillStyle = dark ? '#ffffff' : '#0a111e'; font(700, amount.length > 9 ? 66 : 90); x.fillText(amount, 256, 158, 470);
+  x.fillStyle = dark ? '#c9d6e4' : '#45515c'; font(500, 28); x.fillText(sub, 256, 216, 470);
+  m.material.map.needsUpdate = true;
+}
 
 // A tilted bed of panels on posts. The front edge sits at z, the back rises.
 function solarArray(p, { cols, rows, x, y, z, tilt, post }) {
@@ -154,7 +194,8 @@ function home() {
   palm(g, -5.7, 2.2, 6.5);
   shrub(g, -4.6, 4.5); shrub(g, 5.4, 4.3, 0.9); shrub(g, 5.6, -2.5, 1.2);
   const arr = solarArray(g, { cols: 4, rows: 2, x: -0.9, y: 6.4, z: 2.2, tilt: 0.2, post: 0.3 });
-  return { g, arr, zoom: 1, lift: 1 };
+  const crowd = folk(g, 1.1, 4.5, [[-0.4, 0, 1.5, CLOTH.pink], [0.4, 0, 1.65, CLOTH.white], [0, 0.45, 1, CLOTH.yellow]]);
+  return { g, arr, crowd, zoom: 1, lift: 1 };
 }
 
 function business() {
@@ -177,7 +218,8 @@ function business() {
   for (const x of [-3.7, -1.5]) for (const z of [4.9, 6.1]) cyl(g, M.dark, 0.35, 0.2, x, 0.25, z).rotation.x = Math.PI / 2;
   tree(g, 7.2, 2.6); tree(g, -7.4, -1.5); shrub(g, 6.2, 4.6);
   const arr = solarArray(g, { cols: 8, rows: 3, x: -0.7, y: 4.4, z: 2.9, tilt: 0.17, post: 0.3 });
-  return { g, arr, zoom: 1.22, lift: 0.72 };
+  const crowd = folk(g, 1.2, 5.2, [[-0.35, 0, 1.65, CLOTH.blue], [0.4, 0, 1.55, CLOTH.pink]]);
+  return { g, arr, crowd, zoom: 1.22, lift: 0.72 };
 }
 
 function farm() {
@@ -196,24 +238,29 @@ function farm() {
   shrub(g, -0.3, -4.6, 1.1);
   const arr = solarArray(g, { cols: 5, rows: 2, x: 2.2, y: 0, z: 4.6, tilt: 0.32, post: 0.9 });
   const tick = (q) => { water.visible = stream.visible = q > 0.8; };
-  return { g, arr, zoom: 1.15, lift: 0.4, tick };
+  const crowd = folk(g, -0.9, 4.6, [[-0.35, 0, 1.65, CLOTH.white], [0.4, 0, 1.5, CLOTH.green]]);
+  return { g, arr, crowd, zoom: 1.15, lift: 0.4, tick };
 }
 
 const BUILD = { home, business, farm };
 
-// One camera pose per story section: [azimuth°, elevation°, distance, look-at height,
-// shift right (desktop), shift down (desktop), shift down (phone)]. Shifts are
-// fractions of the screen and make room for the text.
-const KEYS = [
-  [24, 7, 45, 3.4, 0, 0.37, 0.26], // hero
-  [38, 13, 31, 3.2, 0.21, 0.02, -0.2], // who is it for
-  [-32, 11, 29, 3.2, -0.21, 0.02, -0.2], // the bill
-  [18, 36, 27, 5.6, 0.2, 0, -0.2], // install
-  [52, 30, 28, 5, 0.2, 0, -0.2], // subsidy
-  [-24, 16, 30, 3.4, -0.21, 0.02, -0.2], // calculator
-  [8, 9, 40, 3.2, 0, 0.26, -0.24], // proof
-  [30, 8, 30, 3.2, 0.21, 0.02, -0.2], // quote
+// Camera path: [beat, azimuth°, elevation°, distance, look-at height, shift right
+// (desktop), shift down (desktop), shift down (phone)]. Whole beats are story
+// sections; fractions are stops inside a long section. Shifts are fractions of
+// the screen and make room for the text.
+const TRACK = [
+  [0, 24, 7, 45, 3.4, 0, 0.37, 0.26], // hero
+  [1, 38, 13, 31, 3.2, 0.21, 0.02, -0.2], // who is it for
+  [2, -32, 11, 29, 3.2, -0.21, 0.02, -0.2], // the bill
+  [3, 18, 36, 27, 5.6, 0.2, 0, -0.2], // install starts, looking down at the roof
+  [3.8, 46, 31, 28, 5.1, 0.2, 0, -0.2], // install done
+  [4, 16, 9, 21, 2.6, 0.2, 0.04, -0.24], // subsidy story, down at the gate with the family
+  [4.58, 27, 10, 21, 2.6, 0.2, 0.04, -0.24],
+  [5, -24, 16, 30, 3.4, -0.21, 0.02, -0.2], // calculator
+  [6, 8, 9, 40, 3.2, 0, 0.26, -0.24], // proof
+  [7, 30, 8, 30, 3.2, 0.21, 0.02, -0.2], // quote
 ];
+const LAST_BEAT = TRACK[TRACK.length - 1][0];
 
 export function createScene(canvas) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
@@ -236,16 +283,28 @@ export function createScene(canvas) {
   cyl(scene, M.earth, 9, 1.1, 0, -1.2, 0, 9.6).castShadow = false;
   cyl(scene, M.grass, 9.6, 0.12, 0, -0.12, 0).castShadow = false;
 
-  let site = null, born = 0, W = 1, H = 1;
+  let site = null, born = 0, W = 1, H = 1, cardText = null;
+
+  const paintCards = () => cardText && site.cards.forEach((m, i) => drawCard(m, cardText[i], i === 0));
 
   function setVariant(name) {
     if (site) {
       scene.remove(site.g);
+      site.cards.forEach((m) => { m.material.map.dispose(); m.material.dispose(); });
       site.g.traverse((o) => o.geometry?.dispose());
     }
     site = BUILD[name]();
+    // Price card above the people, the two subsidy cards side by side below it.
+    site.cards = [card(site.g), card(site.g), card(site.g)];
+    paintCards();
     scene.add(site.g);
     born = performance.now();
+  }
+
+  // text: [price, central, state], each { title, amount, sub }
+  function setSubsidy(text) {
+    cardText = text;
+    paintCards();
   }
 
   function resize() {
@@ -260,8 +319,8 @@ export function createScene(canvas) {
 
   const busy = () => performance.now() - born < 500;
 
-  function update(beat, q) {
-    const tod = clamp(beat / (KEYS.length - 1));
+  function update(beat, q, s) {
+    const tod = clamp(beat / LAST_BEAT);
     // Sun crosses the sky once over the whole story.
     const a = lerp(0.14, 0.86, tod) * Math.PI;
     sun.position.set(-Math.cos(a) * 45, Math.sin(a) * 45, 24);
@@ -271,9 +330,10 @@ export function createScene(canvas) {
     hemi.intensity = lerp(1.2, 0.7, dusk);
     M.glass.emissiveIntensity = dusk * 1.8;
 
-    const i = Math.min(KEYS.length - 2, Math.floor(beat));
-    const f = smooth(clamp(beat - i));
-    const k = (n) => lerp(KEYS[i][n], KEYS[i + 1][n], f);
+    let i = 0;
+    while (i < TRACK.length - 2 && TRACK[i + 1][0] <= beat) i++;
+    const f = smooth(clamp((beat - TRACK[i][0]) / (TRACK[i + 1][0] - TRACK[i][0])));
+    const k = (n) => lerp(TRACK[i][n + 1], TRACK[i + 1][n + 1], f);
     const aspect = W / H;
     const phone = aspect < 0.9;
     const d = k(2) * Math.max(1, 0.72 / aspect) * site.zoom;
@@ -282,15 +342,35 @@ export function createScene(canvas) {
     camera.lookAt(0, ty, 0);
     camera.setViewOffset(W, H, -(phone ? 0 : k(4)) * W, -(phone ? k(6) : k(5)) * H, W, H);
 
-    const s = ease(clamp((performance.now() - born) / 450));
-    site.g.scale.setScalar(lerp(0.9, 1, s));
-    site.g.position.y = (1 - s) * -0.5;
+    const grow = ease(clamp((performance.now() - born) / 450));
+    site.g.scale.setScalar(lerp(0.9, 1, grow));
+    site.g.position.y = (1 - grow) * -0.5;
     setInstall(site.arr, q);
     site.tick?.(q);
+
+    // Subsidy story: the price appears over the people, then each cheque flies in
+    // and they jump. Everything leaves before the calculator.
+    const out = 1 - clamp((beat - 4.62) / 0.12);
+    const fly = (m, rest, from, t) => {
+      const e = ease(clamp(Math.min(t, out)));
+      m.visible = e > 0;
+      m.position.set(lerp(from[0], rest[0], e), lerp(from[1], rest[1], e), lerp(from[2], rest[2], e));
+      m.scale.setScalar(lerp(0.4, 1, e));
+      m.quaternion.copy(camera.quaternion);
+    };
+    // Cards sit above the people, spread along the camera's right so they never overlap.
+    const { x, z } = site.crowd.position;
+    const rx = Math.cos(az) * 1.22, rz = -Math.sin(az) * 1.22;
+    const r0 = [x, 4.75, z + 0.2], r1 = [x - rx, 3.55, z + 0.4 - rz], r2 = [x + rx, 3.55, z + 0.4 + rz];
+    fly(site.cards[0], r0, [r0[0], r0[1] + 1.5, r0[2]], s / 0.12);
+    fly(site.cards[1], r1, [-11, 12, 6], (s - 0.2) / 0.22);
+    fly(site.cards[2], r2, [11, 12, 6], (s - 0.55) / 0.22);
+    const hop = (at) => Math.sin(Math.PI * clamp((s - at) / 0.12));
+    site.crowd.position.y = 0.3 * (hop(0.42) + hop(0.77));
     renderer.render(scene, camera);
   }
 
   setVariant('home');
   resize();
-  return { setVariant, update, resize, busy };
+  return { setVariant, setSubsidy, update, resize, busy };
 }

@@ -19,32 +19,20 @@
   <link rel="icon" type="image/png" href="assets/logo-mark.png">
   <link rel="preload" as="image" href="assets/seq/desk/00.webp" media="(min-aspect-ratio: 9/10)">
   <link rel="preload" as="image" href="assets/seq/phone/00.webp" media="(max-aspect-ratio: 9/10)">
-  <link rel="stylesheet" href="site.css?v=6">
-  <link rel="stylesheet" href="style.css?v=6">
-  <script type="module" src="site.js?v=6"></script>
-  <script type="module" src="main.js?v=6"></script>
+  <link rel="stylesheet" href="site.css?v=10">
+  <link rel="stylesheet" href="home.css?v=10">
+  <script type="module" src="site.js?v=10"></script>
+  <script type="module" src="story.js?v=10"></script>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "TN Solar Solution",
-    "description": "Rooftop solar installation for homes, businesses and farms across Tamil Nadu.",
-    "url": "https://tnsolarsolution.com/",
-    "logo": "https://tnsolarsolution.com/assets/tn-solar-logo.png",
-    "image": "https://tnsolarsolution.com/assets/home-after.webp",
-    "telephone": "+91-6374078085",
-    "email": "office@tnsolarsolution.com",
-    "address": { "@type": "PostalAddress", "streetAddress": "111/A28", "addressLocality": "Perambalur", "addressRegion": "Tamil Nadu", "addressCountry": "IN" },
-    "areaServed": "Tamil Nadu"
-  }
+  {"@context": "https://schema.org", "@type": "LocalBusiness", "name": "TN Solar Solution", "description": "Rooftop solar for homes, businesses and farms across Tamil Nadu. Up to ₹1,00,000 in home subsidy, free site visit, installed in days.", "url": "https://tnsolarsolution.com/", "logo": "https://tnsolarsolution.com/assets/tn-solar-logo.png", "image": "https://tnsolarsolution.com/assets/home-after.webp", "telephone": "+91-6374078085", "email": "office@tnsolarsolution.com", "address": {"@type": "PostalAddress", "streetAddress": "111/A28", "addressLocality": "Perambalur", "addressRegion": "Tamil Nadu", "addressCountry": "IN"}, "areaServed": "Tamil Nadu"}
   </script>
 </head>
-<body>
-  <a class="skip" href="#who">Skip to content</a>
-  <div class="sky" aria-hidden="true"></div>
-  <div class="sun" id="sun" aria-hidden="true"></div>
-  <canvas id="stage" aria-hidden="true"></canvas>
-  <div class="film" id="filmWrap" aria-hidden="true"><canvas id="film"></canvas></div>
+<body data-segment="home" data-scene="hero">
+  <a class="skip" href="#choose">Skip to content</a>
+  <div class="stage" id="stage" aria-hidden="true">
+    <canvas id="film" class="on"></canvas>
+  </div>
+  <div class="scrim" aria-hidden="true"></div>
 
   <header class="nav">
     <a class="brand" href="./" aria-label="TN Solar Solution, home">
@@ -52,13 +40,13 @@
       <span>TN Solar Solution</span>
     </a>
     <nav class="nav-links" aria-label="Main">
-      <a href="residential-solar/">Homes</a>
-      <a href="commercial-solar/">Businesses</a>
-      <a href="agricultural-solar/">Farms</a>
-      <a href="subsidy/">Subsidy</a>
-      <a href="solar-calculator/">Calculator</a>
-      <a href="projects/">Projects</a>
-      <a href="about/">About</a>
+          <a href="residential-solar/">Homes</a>
+          <a href="commercial-solar/">Businesses</a>
+          <a href="agricultural-solar/">Farms</a>
+          <a href="subsidy/">Subsidy</a>
+          <a href="solar-calculator/">Calculator</a>
+          <a href="projects/">Projects</a>
+          <a href="about/">About</a>
     </nav>
     <div class="nav-end">
       <a class="lang" href="ta/" lang="ta" hreflang="ta">தமிழ்</a>
@@ -82,152 +70,154 @@
     </div>
   </header>
 
-  <aside class="meter" id="meter" aria-hidden="true">
-    <span id="meterLabel">Bill a month</span>
-    <strong id="meterValue">₹0</strong>
-  </aside>
-
-  <main id="top">
-    <section class="beat beat--hero" id="top-hero" data-beat aria-labelledby="h-hero">
-      <div class="hero-text">
-        <p class="badge"><b>Trusted</b> on 178 rooftops in 32 districts</p>
-        <h1 id="h-hero">Solar for every roof in <span lang="ta">தமிழ்நாடு</span></h1>
-        <p class="lede">Homes, businesses and farms across Tamil Nadu cut their power bills by up to 90% with us. <span class="lede-more">Scroll down and watch it happen on a roof like yours.</span></p>
-        <a class="btn" href="#who">See how it works <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 3v9M4 8.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
-      </div>
-      <p class="film-caption" id="filmCaption" aria-hidden="true">Scroll to put solar on this roof</p>
-    </section>
-
-    <section class="beat" id="who" data-beat aria-labelledby="h-who">
-      <div class="panel">
-        <h2 id="h-who">First, what are we powering?</h2>
-        <p class="who-note">We started with a home. Tap another and the island, the prices and the subsidy all change to match.</p>
-        <div class="choices" role="group" aria-labelledby="h-who">
-          <button type="button" data-segment="home" aria-pressed="true"><b>Home</b><span>Up to ₹1,00,000 subsidy</span></button>
-          <button type="button" data-segment="business" aria-pressed="false"><b>Business</b><span>Shops, factories, schools</span></button>
-          <button type="button" data-segment="farm" aria-pressed="false"><b>Farm</b><span>Solar pumps, PM-KUSUM</span></button>
+  <main>
+    <section class="ch ch--hero" data-ch="hero" aria-labelledby="h-hero">
+      <div class="ch-ui">
+        <div class="hero-text">
+          <p class="badge"><b>Trusted</b> on 178 rooftops in 32 districts</p>
+          <h1 id="h-hero">Solar for every roof in <span>தமிழ்நாடு</span></h1>
+          <p class="lede">Cut your power bill by up to 90%.</p>
+          <a class="btn" href="#choose">See how it works <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 3v9M4 8.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
         </div>
-        <a class="btn" href="#problem"><span id="whoGo">Continue with my home</span> <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 3v9M4 8.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+        <p class="film-caption" id="filmCaption" aria-hidden="true">Scroll to put solar on this roof</p>
       </div>
     </section>
 
-    <section class="beat beat--tall beat--short beat--right" id="problem" data-beat aria-labelledby="h-problem">
-      <div class="panel">
-        <h2 id="h-problem" data-copy="problemTitle"></h2>
-        <p data-copy="problemBody"></p>
-        <p class="hint">Keep scrolling. Watch the bill climb at the top of the screen.</p>
-      </div>
-    </section>
-
-    <section class="beat beat--tall beat--install" id="how" data-beat aria-labelledby="h-how">
-      <div class="panel">
-        <h2 id="h-how">Then the panels go up</h2>
-        <p id="howLine">Keep scrolling. Every panel that lands takes a slice off the bill.</p>
-        <ol class="steps" id="steps">
-          <li>Free site visit and roof check</li>
-          <li>System design and subsidy application</li>
-          <li>Panels and inverter installed</li>
-          <li>Net meter fitted, system switched on</li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="beat beat--tall" id="subsidy" data-beat aria-labelledby="h-subsidy">
-      <div class="panel">
-        <h2 id="h-subsidy" data-copy="subsidyTitle"></h2>
-        <p data-copy="subsidyBody"></p>
-        <div class="split">
-          <div class="split-bar" aria-hidden="true"><i id="barCentre"></i><i id="barState"></i></div>
-          <dl>
-            <div><dt id="sPriceLabel">System price</dt><dd id="sPrice"></dd></div>
-            <div class="split-row" id="rowCentre"><dt></dt><dd></dd></div>
-            <div class="split-row split-row--state" id="rowState"><dt></dt><dd></dd></div>
-            <div class="split-pay"><dt id="sPayLabel">You pay</dt><dd id="sPay"></dd></div>
-          </dl>
-        </div>
-        <a class="text-link" href="subsidy/">Read the full subsidy guide</a>
-      </div>
-    </section>
-
-    <section class="beat beat--right" id="calculator" data-beat aria-labelledby="h-calc">
-      <div class="panel">
-        <h2 id="h-calc" data-copy="billLabel"></h2>
-        <div id="billBox">
-          <output class="fig" id="billOut" for="bill"></output>
-          <input type="range" id="bill" aria-labelledby="h-calc">
-        </div>
-        <div class="choices choices--row" id="pumpBox" role="group" aria-labelledby="h-calc" hidden>
-          <button type="button" data-hp="3" aria-pressed="false"><b>3 HP</b></button>
-          <button type="button" data-hp="5" aria-pressed="true"><b>5 HP</b></button>
-          <button type="button" data-hp="7.5" aria-pressed="false"><b>7.5 HP</b></button>
-          <button type="button" data-hp="10" aria-pressed="false"><b>10 HP</b></button>
-        </div>
-        <dl class="results" id="results" aria-live="polite">
-          <div><dt></dt><dd></dd></div>
-          <div><dt></dt><dd></dd></div>
-          <div><dt></dt><dd></dd></div>
-          <div><dt></dt><dd></dd></div>
-        </dl>
-        <p class="hint" id="calcHint"></p>
-      </div>
-    </section>
-
-    <section class="beat beat--proof" id="proof" data-beat aria-labelledby="h-proof">
-      <div class="panel">
-        <div>
-          <h2 id="h-proof">178 rooftops, 32 districts, one team</h2>
-          <p>Founded and led by women in Perambalur. We install across Tamil Nadu and Karaikal, file the subsidy and net-metering paperwork, and stay on call after the system is switched on.</p>
-          <dl class="stats">
-            <div><dd>178</dd><dt>installations</dt></div>
-            <div><dd>647 kW</dd><dt>installed capacity</dt></div>
-            <div><dd>32</dd><dt>districts served</dt></div>
-          </dl>
-          <ul class="certs">
-            <li>MNRE approved</li>
-            <li>PM Surya Ghar empanelled</li>
-            <li>ISO 9001:2015</li>
-            <li>ALMM-compliant panels</li>
-          </ul>
-        </div>
-        <div class="quotes">
-          <figure>
-            <blockquote>Very competitive price but customer service was also first class. Everything was installed within 2 weeks of placing the deposit.</blockquote>
-            <figcaption>Senthil Kumar, business owner, Coimbatore. Verified on Google.</figcaption>
-          </figure>
-          <figure>
-            <blockquote>The quality of their solar PV proposal, communication and information was miles ahead of the rest.</blockquote>
-            <figcaption>Muthusamy, homeowner, Chennai. Verified on Google.</figcaption>
-          </figure>
-          <a class="text-link" href="projects/">See all 178 projects by district</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="beat" id="quote" data-beat aria-labelledby="h-quote">
-      <div class="panel">
-        <h2 id="h-quote">Last step. Book your free site visit.</h2>
-        <p id="summary"></p>
-        <form id="lead">
-          <label>Your name <input name="name" autocomplete="name" required></label>
-          <label>District
-            <select name="district" id="district" required><option value="">Choose your district</option></select>
-          </label>
-          <details class="preview">
-            <summary>What gets sent, and what happens next</summary>
-            <pre id="preview"></pre>
-            <ol class="next">
-              <li>We reply on WhatsApp, usually within a few hours.</li>
-              <li>An engineer visits, checks your roof and past bills. The visit is free.</li>
-              <li>You get a clear quote with the subsidy worked out, within 48 hours.</li>
-            </ol>
-          </details>
-          <div class="actions">
-            <button class="btn" type="submit">Open in WhatsApp <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button>
-            <a class="btn btn--ghost" href="tel:+916374078085">Call us <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+    <section class="ch ch--choose" id="choose" data-ch="choose" aria-labelledby="h-choose">
+      <div class="ch-ui">
+        <div class="center">
+          <h2 id="h-choose">What are we powering?</h2>
+          <div class="tiles" role="group" aria-labelledby="h-choose">
+            <button type="button" data-segment="home" aria-pressed="true"><img src="assets/home-after-sm.webp" alt="" loading="lazy"><b>Home</b><span>Up to ₹1,00,000 subsidy</span></button>
+            <button type="button" data-segment="business" aria-pressed="false"><img src="assets/scenes/business-after.webp" alt="" loading="lazy"><b>Business</b><span>40% tax write-off</span></button>
+            <button type="button" data-segment="farm" aria-pressed="false"><img src="assets/scenes/farm-after.webp" alt="" loading="lazy"><b>Farm</b><span>PM-KUSUM solar pumps</span></button>
           </div>
-          <p class="hint status" id="leadStatus" role="status"></p>
-          <p class="hint">Nothing is sent until you press send in WhatsApp. Phone: +91 63740 78085.</p>
-        </form>
+          <a class="btn" href="#bill"><span id="chooseGo">Continue with my home</span> <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 3v9M4 8.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="ch ch--bill" id="bill" data-ch="bill" aria-labelledby="billH">
+      <div class="ch-ui">
+        <div class="caption">
+          <h2 id="billH">This is what the grid takes.</h2>
+          <p class="big" id="billCount" aria-hidden="true"></p>
+          <p class="line" id="billLine">every two months, and it keeps rising</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ch ch--install" id="install" data-ch="install" aria-labelledby="h-install">
+      <div class="ch-ui">
+        <div class="caption caption--top">
+          <h2 id="h-install">Then we come up to your roof.</h2>
+          <p class="line">Tap a point</p>
+        </div>
+        <button type="button" class="spot" aria-expanded="false"><span class="spot-dot" aria-hidden="true"></span><span class="spot-card"><b class="spot-t"></b><span class="spot-d"></span></span></button>
+        <button type="button" class="spot" aria-expanded="false"><span class="spot-dot" aria-hidden="true"></span><span class="spot-card"><b class="spot-t"></b><span class="spot-d"></span></span></button>
+        <button type="button" class="spot" aria-expanded="false"><span class="spot-dot" aria-hidden="true"></span><span class="spot-card"><b class="spot-t"></b><span class="spot-d"></span></span></button>
+        <button type="button" class="spot" aria-expanded="false"><span class="spot-dot" aria-hidden="true"></span><span class="spot-card"><b class="spot-t"></b><span class="spot-d"></span></span></button>
+      </div>
+    </section>
+
+    <section class="ch ch--switch" data-ch="switch" aria-labelledby="h-switch">
+      <div class="ch-ui">
+        <div class="caption">
+          <h2 id="h-switch">Switched on.</h2>
+          <p class="big"><span id="units" data-to="360">360</span> <small class="units-label">units a month</small></p>
+          <p class="line" id="switchLine">The inverter turns sunlight into power for your home.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ch ch--subsidy" id="subsidy" data-ch="subsidy" aria-labelledby="subH">
+      <div class="ch-ui">
+        <div class="caption caption--side">
+          <h2 id="subH">You don&#x27;t pay it alone.</h2>
+          <ol class="cheques">
+          <li class="cheque"><span class="cheque-t"></span><b class="cheque-v"></b><span class="cheque-s"></span></li>
+          <li class="cheque"><span class="cheque-t"></span><b class="cheque-v"></b><span class="cheque-s"></span></li>
+          <li class="cheque"><span class="cheque-t"></span><b class="cheque-v"></b><span class="cheque-s"></span></li>
+          <li class="cheque cheque--total"><span class="cheque-t"></span><b class="cheque-v"></b><span class="cheque-s"></span></li>
+          </ol>
+          <a class="text-link" href="subsidy/">Read the subsidy guide</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="ch ch--calc" id="calculator" data-ch="calc" aria-labelledby="calcH">
+      <div class="ch-ui">
+        <div class="glass calc">
+          <h2 id="calcH">Your two-month bill</h2>
+          <div id="billBox">
+            <output class="fig" id="billOut" for="bill"></output>
+            <input type="range" id="bill" aria-labelledby="calcH">
+          </div>
+          <div class="hp" id="pumpBox" role="group" aria-labelledby="calcH" hidden>
+            <button type="button" data-hp="3" aria-pressed="false">3 HP</button>
+            <button type="button" data-hp="5" aria-pressed="true">5 HP</button>
+            <button type="button" data-hp="7.5" aria-pressed="false">7.5 HP</button>
+            <button type="button" data-hp="10" aria-pressed="false">10 HP</button>
+          </div>
+          <p class="hint" id="calcHint">Drag to set your bill</p>
+          <dl class="results" id="results" aria-live="polite">
+            <div><dt></dt><dd></dd></div><div><dt></dt><dd></dd></div><div><dt></dt><dd></dd></div><div><dt></dt><dd></dd></div>
+          </dl>
+          <p class="hint" id="calcNote"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ch ch--dusk" data-ch="dusk" aria-labelledby="h-dusk">
+      <div class="ch-ui">
+        <div class="caption">
+          <h2 id="h-dusk">By evening, the roof has done its work.</h2>
+          <p class="pill"><span id="duskLabel">Your bill with solar</span> <b id="duskValue"></b> <span id="duskPer"></span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ch ch--proof" data-ch="proof" aria-labelledby="h-proof">
+      <div class="ch-ui">
+        <div class="caption">
+          <h2 id="h-proof">178 rooftops. 32 districts. One team.</h2>
+          <dl class="counts">
+            <div><dd><span data-count="178">178</span></dd><dt>installations</dt></div>
+            <div><dd><span data-count="647">647</span> kW</dd><dt>installed</dt></div>
+            <div><dd><span data-count="32">32</span></dd><dt>districts</dt></div>
+          </dl>
+          <figure class="review"><blockquote>Very competitive price but customer service was also first class.</blockquote><figcaption>Senthil Kumar, business owner, Coimbatore. Verified on Google.</figcaption></figure>
+          <p class="line">Founded and led by women in Perambalur. <a class="text-link text-link--light" href="projects/">See every project</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ch ch--quote" id="quote" data-ch="quote" aria-labelledby="h-quote">
+      <div class="ch-ui">
+        <div class="glass">
+          <h2 id="h-quote">Book your free site visit.</h2>
+          <form id="lead">
+            <label>Your name <input name="name" autocomplete="name" required></label>
+            <label>District
+              <select name="district" id="district" required><option value="">Choose your district</option></select>
+            </label>
+            <details class="preview">
+              <summary>See the message</summary>
+              <pre id="preview"></pre>
+              <ol class="next">
+              <li>We reply on WhatsApp, usually within a few hours.</li>
+              <li>An engineer visits and checks your roof and bills. Free.</li>
+              <li>You get a clear quote within 48 hours.</li>
+              </ol>
+            </details>
+            <div class="actions">
+              <button class="btn" type="submit">Open in WhatsApp <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button>
+              <a class="btn btn--ghost" href="tel:+916374078085">Call us <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+            </div>
+            <p class="hint status" id="leadStatus" role="status"></p>
+            <p class="hint">Nothing is sent until you press send in WhatsApp. +91 63740 78085</p>
+          </form>
+        </div>
       </div>
     </section>
   </main>

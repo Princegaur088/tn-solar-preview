@@ -14,6 +14,14 @@ document.querySelectorAll('[data-wa]').forEach((a) => {
   a.rel = 'noopener';
 });
 
+// Before/after photos: drag the slider to reveal the second photo.
+document.querySelectorAll('[data-compare]').forEach((fig) => {
+  const input = fig.querySelector('input[type="range"]');
+  const set = () => fig.style.setProperty('--pos', `${input.value}%`);
+  input.addEventListener('input', set);
+  set();
+});
+
 document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 
 // Google Tag Manager from the current site, only on the real domain so previews

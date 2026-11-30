@@ -41,6 +41,28 @@ main { display: block; }
 .photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .photo figcaption { padding-top: 0.5rem; font-size: 0.88rem; color: var(--muted); }
 
+/* Before/after photo. Markup:
+   <figure class="compare" data-compare>
+     <img src="before" alt="..."> <img src="after" alt="...">
+     <input type="range" min="0" max="100" value="50" aria-label="...">
+     <figcaption><span>Before</span><span>After</span></figcaption>
+   </figure> */
+.compare { position: relative; margin: 0; border-radius: 22px; overflow: hidden; --pos: 50%; aspect-ratio: 16 / 9; max-width: 100%; background: var(--wash); }
+.compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.compare img + img { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.compare::after { content: ''; position: absolute; top: 0; bottom: 0; left: var(--pos); width: 3px; translate: -50% 0; background: #fff; box-shadow: 0 0 12px rgba(0, 0, 0, 0.4); pointer-events: none; }
+.compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.compare input:focus-visible + figcaption { outline: 3px solid var(--sun); }
+.compare figcaption { position: absolute; inset: auto 0.8rem 0.8rem; display: flex; justify-content: space-between; pointer-events: none; }
+.compare figcaption span { padding: 0.25rem 0.7rem; border-radius: 999px; background: rgba(10, 17, 30, 0.7); color: #fff; font-size: 0.88rem; font-weight: 600; }
+.compare::before { content: '⟷'; position: absolute; z-index: 1; top: 50%; left: var(--pos); translate: -50% -50%; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: #fff; color: var(--brand); font-weight: 700; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3); pointer-events: none; }
+
+/* Full-bleed photo hero: the photo is the message, a few words sit on it. */
+.page-hero--full { min-height: min(88vh, 52rem); display: grid; align-items: end; padding-bottom: clamp(2.5rem, 7vh, 4.5rem); }
+.page-hero--full::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10, 17, 30, 0.25) 0%, rgba(10, 17, 30, 0) 30%, rgba(10, 17, 30, 0.75) 100%); }
+.page-hero--full .page-hero__img { object-position: center 60%; }
+.page-hero--full h1, .page-hero--full .lead, .page-hero--full .crumbs, .page-hero--full .crumbs a { color: #fff; text-shadow: 0 2px 20px rgba(0, 0, 0, 0.35); }
+
 /* Big numbers with a label underneath. Use for real figures only. */
 .facts { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; }
 .facts dd { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; font-stretch: 80%; line-height: 1; color: var(--brand); font-variant-numeric: tabular-nums; }

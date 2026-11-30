@@ -1,5 +1,5 @@
 /* Shared base for every page: brand tokens, type, nav, buttons, forms, footer.
-   The homepage adds style.css on top; inner pages add page.css. */
+   The homepage adds home.css on top; inner pages add page.css. */
 :root {
   /* TN Solar brand: blue, deep navy and white from the logo; sun yellow as the one warm accent. */
   --ink: #0a111e;

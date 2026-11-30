@@ -299,6 +299,13 @@ function paint() {
     const on = key === base || key === over;
     img.classList.toggle('on', on);
     if (on) want(key);
+    // Only the revealed photo keeps a wipe or fade; every other photo starts clean.
+    if (key !== over) { img.style.clipPath = ''; img.style.opacity = ''; }
+  }
+  // Start loading the next two chapters' photos so they are ready on arrival.
+  for (const next of chapters.slice(active + 1, active + 3)) {
+    const sc = SCENES[next.dataset.ch][seg];
+    for (const k of [].concat(sc)) if (k !== 'film') want(k);
   }
   film.classList.toggle('on', showFilm);
   const zoom = reduce ? 1 : 1 + 0.08 * ease(p);

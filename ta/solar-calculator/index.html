@@ -17,9 +17,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wdth,wght@75..125,100..800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="../../assets/logo-mark.png">
-  <link rel="stylesheet" href="../../site.css?v=6">
-  <link rel="stylesheet" href="../../page.css?v=6">
-  <script type="module" src="../../site.js?v=6"></script>
+  <link rel="stylesheet" href="../../site.css?v=11">
+  <link rel="stylesheet" href="../../page.css?v=11">
+  <script type="module" src="../../site.js?v=11"></script>
   <style>
     [hidden] { display: none !important; }
     .calc h3 { margin-bottom: 0.8rem; }
@@ -82,11 +82,12 @@
   </header>
 
   <main id="main">
-    <section class="page-hero" aria-labelledby="h1">
+    <section class="page-hero page-hero--full" aria-labelledby="h1">
+      <img class="page-hero__img" src="../../assets/scenes/home-dusk.webp" alt="அந்திப் பொழுதில் ஒரு இரண்டு மாடி தமிழ்நாட்டு வீட்டின் ஓவியம். கூரையில் சோலார் பேனல்கள், ஜன்னல்களில் விளக்கு வெளிச்சம்." width="2000" height="1131" fetchpriority="high">
       <div class="wrap">
         <p class="crumbs"><a href="../">முகப்பு</a> / சேமிப்புக் கணக்கீடு</p>
         <h1 id="h1">சோலார் சேமிப்புக் கணக்கீடு</h1>
-        <p class="lead">உங்கள் மின் கட்டணத்தைக் குறிப்பிடுங்கள். மதிப்பீட்டு சிஸ்டம் அளவு, மானியத்துக்குப் பிறகு விலை, மாதச் சேமிப்பு ஆகியவற்றைப் பாருங்கள். உண்மையான தொகைகளை எங்கள் பொறியாளர் இலவச நேரடி ஆய்வின்போது உறுதி செய்வார்.</p>
+        <p class="lead">ஒரு ஸ்லைடரை நகர்த்துங்கள். சிஸ்டம் அளவு, மானியத்துக்குப் பிறகு விலை, மாதச் சேமிப்பு எல்லாம் உடனே தெரியும்.</p>
         <div class="actions">
           <a class="btn" href="#h-calc">மதிப்பீட்டைத் தொடங்குங்கள் <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
           <a class="btn btn--ghost" data-wa="Hi TN Solar Solution, I would like a free site visit to check my solar savings." href="https://wa.me/916374078085">WhatsApp-ல் பேசுங்கள் <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
@@ -98,7 +99,7 @@
       <div class="wrap">
         <div class="band-head">
           <h2 id="h-calc">உங்கள் மதிப்பீட்டைக் கணக்கிடுங்கள்</h2>
-          <p class="lead">சிஸ்டம் யாருக்கு என்பதை முதலில் தேர்ந்தெடுங்கள். பிறகு உங்கள் மின் கட்டணம் அல்லது பம்ப் அளவைக் குறிப்பிடுங்கள். நீங்கள் மாற்றும்போதே முடிவும் மாறும்.</p>
+          <p class="lead">வீடு, வணிகம் அல்லது விவசாயம் என்று தேர்ந்தெடுங்கள். பிறகு உங்கள் மின் கட்டணம் அல்லது பம்ப் அளவைக் குறிப்பிடுங்கள்.</p>
         </div>
         <div class="card calc">
           <div class="duo duo--top">
@@ -146,14 +147,14 @@
                   <div><dt>மதிப்பீட்டு விலை, பொருத்துதலுடன்</dt><dd id="rCost"></dd></div>
                   <div data-show="home"><dt>மத்திய மானியம், PM Surya Ghar</dt><dd id="rCentral"></dd></div>
                   <div data-show="home"><dt>தமிழ்நாடு கூடுதல் மானியம், G.O. 102</dt><dd id="rState"></dd></div>
-                  <div data-show="business"><dt>முதல் ஆண்டு வரிக் கழிவு, 40% விரைவுத் தேய்மானம் (accelerated depreciation)</dt><dd id="rWriteOff"></dd></div>
+                  <div data-show="business"><dt>முதல் ஆண்டுக் கழிவு, 40% விரைவுத் தேய்மானம் (accelerated depreciation)</dt><dd id="rWriteOff"></dd></div>
                   <div class="key"><dt id="rNetLabel">மானியத்துக்குப் பிறகு விலை</dt><dd id="rNet"></dd></div>
                   <div class="key"><dt>மதிப்பீட்டுச் சேமிப்பு</dt><dd id="rSave"></dd></div>
                   <div><dt>சோலாருக்குப் பிறகு மின் கட்டணம்</dt><dd id="rAfter"></dd></div>
                   <div><dt>முதலீடு திரும்பும் காலம்</dt><dd id="rPayback"></dd></div>
                 </dl>
                 <p class="hint" data-show="home">எல்லாத் தொகைகளும் மதிப்பீடுகளே. மானியத் தொகைகள் இலவச நேரடி ஆய்வின்போது உறுதி செய்யப்படும்.</p>
-                <p class="hint" data-show="business">எல்லாத் தொகைகளும் மதிப்பீடுகளே. வரிக் கழிவு ரொக்க மானியம் அல்ல. முதலீடு திரும்பும் காலக் கணக்கில் அது சேர்க்கப்படவில்லை. சரியான வரி விளைவை உங்கள் ஆடிட்டரிடம் கேளுங்கள்.</p>
+                <p class="hint" data-show="business">எல்லாத் தொகைகளும் மதிப்பீடுகளே, இந்தக் கழிவு ரொக்க மானியம் அல்ல. முதலீடு திரும்பும் காலக் கணக்கில் அது சேர்க்கப்படவில்லை, சரியான வரி விளைவை உங்கள் ஆடிட்டரிடம் கேளுங்கள்.</p>
 
                 <dl class="result" data-show="farm" hidden>
                   <div class="key"><dt>பம்ப்</dt><dd id="rHp"></dd></div>
@@ -162,7 +163,7 @@
                   <div class="key"><dt>உங்கள் பங்கு</dt><dd id="rKFarmer"></dd></div>
                   <div><dt>விலை</dt><dd>இலவச இட ஆய்வுக்குப் பிறகு விலைப்புள்ளி தரப்படும்</dd></div>
                 </dl>
-                <p class="hint" data-show="farm" hidden>PM-KUSUM (விவசாயிகளுக்கான சோலார் பம்ப் திட்டம்) கீழ், அரசு நிர்ணயித்த அடிப்படை விலையில் (benchmark cost) ஒவ்வொருவரின் பங்கு. உங்கள் பங்கில் ஒரு பகுதியை வங்கிக் கடனாகப் பெறலாம். தமிழ்நாட்டில் விவசாயியின் சரியான பங்கு இட ஆய்வின்போது உறுதி செய்யப்படும்.</p>
+                <p class="hint" data-show="farm" hidden>PM-KUSUM (விவசாயிகளுக்கான சோலார் பம்ப் திட்டம்) கீழ், அரசு நிர்ணயித்த அடிப்படை விலையில் (benchmark cost) ஒவ்வொருவரின் பங்கு, உங்கள் பங்கில் ஒரு பகுதியை வங்கிக் கடனாகப் பெறலாம். தமிழ்நாட்டில் விவசாயியின் சரியான பங்கு இட ஆய்வின்போது உறுதி செய்யப்படும்.</p>
               </div>
               <div class="actions" style="margin-top: 1.4rem">
                 <a class="btn" id="waEstimate" data-wa="Hi TN Solar Solution, I used your savings calculator." href="https://wa.me/916374078085" target="_blank" rel="noopener">இந்த மதிப்பீட்டை WhatsApp-ல் அனுப்புங்கள் <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
@@ -174,20 +175,20 @@
     </section>
 
     <section class="band" aria-labelledby="h-how">
-      <div class="wrap">
-        <div class="band-head">
-          <h2 id="h-how">மதிப்பீடு எப்படிக் கணக்கிடப்படுகிறது</h2>
-          <p class="lead">எங்கள் வெளியிட்ட விலைப் பட்டியலில் உள்ள அதே தொகைகளையே இந்தக் கணக்கீடு பயன்படுத்துகிறது. ஆனால் உங்கள் கூரையை நேரில் பார்ப்பதற்கு இது மாற்று அல்ல.</p>
+      <div class="wrap duo">
+        <div>
+          <div class="band-head">
+            <h2 id="h-how">மதிப்பீடு எப்படிக் கணக்கிடப்படுகிறது</h2>
+            <p>உங்கள் மாத மின் கட்டணத்தை, ஒவ்வொரு kW-ம் சேமிக்கும் தொகையால் வகுக்கிறோம். வீட்டுக் கட்டணம் இரண்டு மாதத்துக்கானது, அதனால் முதலில் அதைப் பாதியாக்குகிறோம்.</p>
+          </div>
+          <dl class="facts" style="margin-top: 1.5rem">
+            <div style="display: flex; flex-direction: column-reverse; gap: 0.3rem"><dt>ஒவ்வொரு kW-ம் மாதத்துக்குத் தரும் யூனிட்டுகள்</dt><dd>120</dd></div>
+            <div style="display: flex; flex-direction: column-reverse; gap: 0.3rem"><dt>வீட்டில் ஒரு kW-க்கு மாதச் சேமிப்பு, மதிப்பீடு</dt><dd>₹1,000</dd></div>
+            <div style="display: flex; flex-direction: column-reverse; gap: 0.3rem"><dt>சேமிப்பாக நாங்கள் கணக்கிடும் அதிகபட்சக் கட்டணப் பகுதி</dt><dd>90%</dd></div>
+          </dl>
+          <p class="note" style="margin-top: 1.5rem">இது ஒரு மதிப்பீடு மட்டுமே. நிழல், கூரையில் உள்ள இடம், உங்கள் அனுமதிக்கப்பட்ட மின் சுமை ஆகியவை இதை மாற்றும்.</p>
         </div>
-        <ul class="points">
-          <li><b>சிஸ்டம் அளவு</b>ஒரு kW பேனல் ஒரு வீட்டுக்கு மாதத்துக்குச் சுமார் ₹1,000 சேமிக்கும். ஒரு வணிகத்துக்குச் சுமார் ₹1,100 சேமிக்கும், ஏனெனில் வணிக மின்சாரத்துக்கு ஒரு யூனிட் விலை அதிகம். உங்கள் மாத மின் கட்டணத்தை அந்தத் தொகையால் வகுக்கிறோம். வீட்டுக் கட்டணம் இரண்டு மாதத்துக்கானது என்பதால், முதலில் அதைப் பாதியாக்குகிறோம்.</li>
-          <li><b>யூனிட்டுகள்</b>ஒவ்வொரு kW-ம் மாதத்துக்குச் சுமார் 120 யூனிட் உற்பத்தி செய்யும். 3 kW சிஸ்டம் சுமார் 360 யூனிட் தரும். இது பெரும்பாலான 3 முதல் 4 BHK வீடுகளுக்குப் போதுமானது.</li>
-          <li><b>விலை</b>விலைகள் எங்கள் வெளியிட்ட பேக்கேஜ்களிலிருந்து எடுக்கப்படுகின்றன. அவற்றுக்கு இடைப்பட்ட அல்லது அவற்றைத் தாண்டிய அளவுகளுக்கு, அருகில் உள்ள வெளியிட்ட விலைகளை வைத்து நேர்கோட்டு முறையில் கணக்கிடுகிறது.</li>
-          <li><b>மானியம்</b>வீடுகளுக்கு மத்திய அரசின் PM Surya Ghar (பிரதமரின் சூரிய வீடு இலவச மின்சாரத் திட்டம்) மானியமும், G.O. 102 (தமிழ்நாடு அரசாணை) கீழ் தமிழ்நாடு கூடுதல் மானியமும் கிடைக்கும். வணிகங்களுக்கு ரொக்க மானியம் இல்லை. ஆனால் செலவில் 40% தொகையை முதல் ஆண்டிலேயே லாபத்தில் கழித்துக்கொள்ளலாம்.</li>
-          <li><b>சேமிப்பு</b>சேமிப்பு உங்கள் கட்டணத்தில் அதிகபட்சம் 90% வரை மட்டுமே கணக்கிடப்படுகிறது. சரியான அளவிலான சிஸ்டம் பொதுவாகக் கட்டணத்தில் 80 முதல் 90% வரை ஈடுசெய்யும்.</li>
-          <li><b>முதலீடு திரும்பும் காலம்</b>மானியத்துக்குப் பிறகு உள்ள விலையை ஒரு ஆண்டுச் சேமிப்பால் வகுத்தால் கிடைப்பது. மின் கட்டண விகித மாற்றங்களை இது கணக்கில் கொள்ளவில்லை.</li>
-        </ul>
-        <p class="note">இது ஒரு மதிப்பீடு மட்டுமே. கூரையில் உள்ள இடம், நிழல், உங்கள் அனுமதிக்கப்பட்ட மின் சுமை, நீங்கள் மின்சாரம் பயன்படுத்தும் விதம் ஆகியவை முடிவை மாற்றும். இலவச நேரடி ஆய்வில் சரியான தொகை தெரியும்.</p>
+        <figure class="photo"><img src="../../assets/scenes/meter.webp" alt="சுவரில் உள்ள ஒரு மின் மீட்டரின் அருகாமைப் படம்" width="2000" height="1131" loading="lazy"><figcaption>மாதிரிப் படம்.</figcaption></figure>
       </div>
     </section>
 
@@ -195,7 +196,7 @@
       <div class="wrap">
         <div class="band-head">
           <h2 id="h-prices">கணக்கீட்டுக்குப் பின்னால் உள்ள விலைகள்</h2>
-          <p>இருபக்க (bifacial) 540 W பேனல்களுடன் வீடுகளுக்கான பேக்கேஜ்கள். இவை தோராய விலைகள். கூரையின் வகை, இடத்தின் நிலைமைகளைப் பொறுத்து மாறும். மானியத் தொகைகள் இலவச நேரடி ஆய்வின்போது உறுதி செய்யப்படும்.</p>
+          <p>இருபக்க (bifacial) 540 W பேனல்களுடன் வீடுகளுக்கான பேக்கேஜ்கள். இவை தோராய விலைகள், கூரை, இடத்தைப் பொறுத்து மாறும்; மானியம் நேரடி ஆய்வின்போது உறுதி செய்யப்படும்.</p>
         </div>
         <div class="table-scroll">
           <table>
@@ -209,21 +210,19 @@
             </tbody>
           </table>
         </div>
-        <p>வணிகங்களுக்கு, எங்கள் வணிக விலை வரம்புகளை வைத்து இந்தக் கணக்கீடு நேர்கோட்டு முறையில் கணக்கிடுகிறது: 5 முதல் 10 kW-க்கு ₹3,00,000 முதல் ₹5,00,000, 20 முதல் 40 kW-க்கு ₹9,50,000 முதல் ₹17,00,000, 50 முதல் 95 kW-க்கு ₹21,00,000 முதல் ₹37,00,000. விவசாயப் பம்புகளுக்கு இலவச இட ஆய்வுக்குப் பிறகு விலைப்புள்ளி தரப்படும்.</p>
-        <p><a class="text-link" href="../price-transparency/">முழு விலைப் பட்டியலைப் பாருங்கள்</a> · <a class="text-link" href="../subsidy/">மானிய வழிகாட்டியைப் படியுங்கள்</a></p>
+        <p class="hint">வணிகங்களுக்குத் தோராய விலை: 5 முதல் 10 kW-க்கு ₹3,00,000 முதல் ₹5,00,000, 20 முதல் 40 kW-க்கு ₹9,50,000 முதல் ₹17,00,000, 50 முதல் 95 kW-க்கு ₹21,00,000 முதல் ₹37,00,000. விவசாயப் பம்புகளுக்கு இலவச இட ஆய்வுக்குப் பிறகு விலைப்புள்ளி தரப்படும்.</p>
+        <p><a class="text-link" href="../price-transparency/">முழு விலைப் பட்டியல்</a> · <a class="text-link" href="../subsidy/">மானிய வழிகாட்டி</a></p>
       </div>
     </section>
 
     <section class="band" aria-labelledby="h-visit">
       <div class="wrap duo">
+        <figure class="photo"><img src="../../assets/scenes/roof.webp" alt="நீலச் சீருடை அணிந்த இரண்டு தொழில்நுட்பப் பணியாளர்கள் தட்டையான மொட்டைமாடியில் சோலார் பேனல்களைப் பொருத்துகிறார்கள்" width="2000" height="1131" loading="lazy"><figcaption>மாதிரிப் படம்.</figcaption></figure>
         <div class="prose">
-          <h2 id="h-visit">சரியான தொகையை நேரடி ஆய்வு தரும்</h2>
-          <p>ஒரு பொறியாளர் உங்கள் கூரையையும் முந்தைய மின் கட்டணங்களையும் ஆய்வு செய்வார். பிறகு தெளிவான விலை, கணக்கிட்ட மானியம், எதிர்பார்க்கும் சேமிப்பு ஆகியவற்றுடன் ஒரு சிஸ்டம் வடிவமைப்பு உங்களுக்குக் கிடைக்கும்.</p>
-          <p>ஒவ்வொரு விலைப்புள்ளியிலும் பேனல்கள், இன்வர்ட்டர், பேனல் தாங்கு ஸ்ட்ரக்சர், வயரிங், பொருத்துதல், நெட் மீட்டரிங், அரசுக் கட்டணங்களும் அனுமதிகளும் அடங்கும். மானிய ஆவணப் பணிகளும் கூடுதல் கட்டணம் இல்லாமல் செய்து தரப்படும்.</p>
-          <p>நேரடி ஆய்வு இலவசம். விலைப்புள்ளிக்கு எந்தக் கட்டாயமும் இல்லை.</p>
+          <h2 id="h-visit">சரியான தொகையை இலவச நேரடி ஆய்வு தரும்</h2>
+          <p>ஒரு பொறியாளர் உங்கள் கூரையையும் முந்தைய மின் கட்டணங்களையும் பார்ப்பார். விலைப்புள்ளியில் பேனல்கள், இன்வர்ட்டர், வயரிங், பொருத்துதல், நெட் மீட்டரிங், அனுமதிகள், மானிய ஆவணப் பணிகள் எல்லாம் அடங்கும்.</p>
           <p><a class="text-link" href="../contact/">இலவச நேரடி ஆய்வுக்குப் பதிவு செய்யுங்கள்</a></p>
         </div>
-        <figure class="photo"><img src="../../assets/photos/home-blue.webp" alt="நீல நிறச் சுவரும், தட்டையான கூரையில் சோலார் பேனல்களும் உள்ள ஒரு தமிழ்நாட்டு வீடு" width="2000" height="1131" loading="lazy"><figcaption>மாதிரிப் படம்.</figcaption></figure>
       </div>
     </section>
 
@@ -231,7 +230,7 @@
       <div class="wrap cta">
         <div class="band-head">
           <h2 id="h-cta">உங்கள் கூரை எவ்வளவு சேமிக்கும் என்று தெரிந்துகொள்ளுங்கள்</h2>
-          <p>எங்கள் பொறியாளர் நேரில் வந்து, உங்கள் கூரையையும் முந்தைய மின் கட்டணங்களையும் பார்ப்பார். மானியம் கணக்கிட்ட தெளிவான விலைப்புள்ளியைத் தருவார். நேரடி ஆய்வு இலவசம்.</p>
+          <p>மானியம் கணக்கிட்ட தெளிவான விலைப்புள்ளி. நேரடி ஆய்வு இலவசம்.</p>
         </div>
         <div class="actions">
           <a class="btn" href="../contact/">இலவச நேரடி ஆய்வுக்குப் பதிவு செய்யுங்கள் <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>

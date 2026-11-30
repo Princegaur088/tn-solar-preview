@@ -17,18 +17,29 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wdth,wght@75..125,100..800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="../assets/logo-mark.png">
-  <link rel="stylesheet" href="../site.css?v=6">
-  <link rel="stylesheet" href="../page.css?v=6">
-  <script type="module" src="../site.js?v=6"></script>
+  <link rel="stylesheet" href="../site.css?v=11">
+  <link rel="stylesheet" href="../page.css?v=11">
+  <script type="module" src="../site.js?v=11"></script>
   <style>
-    .bars { list-style: none; display: grid; gap: 0.45rem; max-width: 52rem; }
-    .bars li { display: grid; grid-template-columns: 8.5rem 1fr; gap: 0.75rem; align-items: center; font-size: 0.95rem; }
+    .bars { list-style: none; display: grid; gap: 0.45rem; }
+    .bars li { display: grid; grid-template-columns: 8.5rem 1fr; gap: 0.75rem; align-items: center; font-size: 0.95rem; border-radius: 8px; transition: background 0.3s; }
+    .bars li.on { background: #fff3c4; font-weight: 700; }
     .bars .bar { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
-    .bars .bar span { flex: none; height: 0.9rem; min-width: 4px; width: calc((100% - 2.5rem) * var(--w)); border-radius: 0 6px 6px 0; background: var(--brand); }
+    .bars .bar span { flex: none; height: 0.9rem; min-width: 4px; width: calc((100% - 2.5rem) * var(--w)); border-radius: 0 6px 6px 0; background: var(--brand); transform-origin: left; }
+    .bars li.on .bar span { background: var(--sun); }
     .bars b { font-variant-numeric: tabular-nums; }
-    .stack { display: grid; gap: 1.25rem; }
+    @media (prefers-reduced-motion: no-preference) {
+      .bars .bar span { transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: calc(var(--i) * 25ms); }
+      .bars:not(.in) .bar span { transform: scaleX(0); }
+    }
+    .finder { position: sticky; top: 6rem; display: grid; gap: 1rem; }
+    .finder form { max-width: 22rem; }
+    .pick { min-height: 4.5rem; font-size: 1.1rem; }
+    .pick b { display: block; font-size: clamp(2.4rem, 5vw, 3.4rem); font-stretch: 80%; line-height: 1; color: var(--brand); font-variant-numeric: tabular-nums; }
     .facts > div { display: flex; flex-direction: column-reverse; gap: 0.3rem; }
+    .stack { display: grid; gap: 1.25rem; }
     .table-scroll caption { padding: 0.8rem 1rem 0; text-align: left; }
+    @media (max-width: 860px) { .finder { position: static; } }
     @media (max-width: 480px) { .bars li { grid-template-columns: 7.4rem 1fr; gap: 0.5rem; font-size: 0.9rem; } }
   </style>
 </head>
@@ -71,92 +82,109 @@
   </header>
 
   <main id="main">
-    <section class="page-hero" aria-labelledby="h1">
+    <section class="page-hero page-hero--full" aria-labelledby="h1">
+      <picture>
+        <source media="(max-width: 600px)" srcset="../assets/scenes/home-dusk-phone.webp">
+        <img class="page-hero__img" src="../assets/scenes/home-dusk.webp" width="2000" height="1131" alt="Illustration of a two-storey Tamil Nadu home at dusk with solar panels on the roof and lit windows" fetchpriority="high">
+      </picture>
       <div class="wrap">
         <p class="crumbs"><a href="../">Home</a> / Projects</p>
-        <h1 id="h1">178 solar systems installed across Tamil Nadu</h1>
-        <p class="lead">Rooftop systems in 32 districts, from Vellore to Kanniyakumari. Here is where we have worked and what sizes our customers chose.</p>
+        <h1 id="h1"><span data-total="installs">178</span> solar systems across Tamil Nadu</h1>
+        <p class="lead">647 kW installed in 32 districts, from Vellore to Kanniyakumari.</p>
         <div class="actions">
           <a class="btn" href="../contact/">Book a free site visit <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
-          <a class="btn btn--ghost" data-wa="Hi TN Solar Solution, I saw your projects page and would like a free site visit." href="https://wa.me/916374078085">Chat on WhatsApp <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+          <a class="btn btn--glass" data-wa="Hi TN Solar Solution, I saw your projects page and would like a free site visit." href="https://wa.me/916374078085">Chat on WhatsApp <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
         </div>
       </div>
     </section>
 
-    <section class="band" aria-labelledby="h-numbers">
+    <section class="band band--ink" aria-labelledby="h-numbers">
       <div class="wrap">
-        <div class="band-head">
-          <h2 id="h-numbers">Our track record in numbers</h2>
-          <p class="lead">Counted from our list of completed installations.</p>
-        </div>
+        <h2 id="h-numbers">Our track record</h2>
         <dl class="facts">
           <div><dt>installations</dt><dd data-total="installs">178</dd></div>
           <div><dt>installed in total</dt><dd><span data-total="kw">647.24</span> kW</dd></div>
-          <div><dt>districts</dt><dd data-total="districts">32</dd></div>
+          <div><dt>districts, with Karaikal</dt><dd data-total="districts">32</dd></div>
           <div><dt>the most common size</dt><dd>3 kW</dd></div>
         </dl>
-        <p>The 32 districts are 31 in Tamil Nadu plus Karaikal.</p>
       </div>
     </section>
 
     <section class="band band--wash" aria-labelledby="h-districts">
-      <div class="wrap">
-        <div class="band-head">
+      <div class="wrap duo duo--top">
+        <div class="finder">
           <h2 id="h-districts">Where we have installed</h2>
-          <p>Every district on our list, ranked by number of installations. Vellore has the most, then our home district of Perambalur, then Chennai.</p>
+          <form id="find" hidden>
+            <label>Find your district
+              <select id="district"><option value="">Choose a district</option></select>
+            </label>
+          </form>
+          <p class="pick" id="pick" aria-live="polite"></p>
         </div>
         <div id="district-bars">
           <p>Vellore 44, Perambalur 20, Chennai 19, Tiruchirappalli 12, Kanchipuram 11, Thiruvallur 11, Chengalpattu 8, Tiruvannamalai 8, Coimbatore 8, Ranipet 6, Namakkal 5, Thanjavur 2, Madurai 2, Kallakurichi 2, Dindigul 2, Karur 2, and 1 each in The Nilgiris, Ariyalur, Tiruppur, Theni, Tirunelveli, Salem, Viluppuram, Pudukkottai, Kanniyakumari, Thiruvarur, Nagapattinam, Tirupathur, Virudhunagar, Karaikal, Erode and Ramanathapuram.</p>
         </div>
-        <p class="hint">Bar length shows the number of installations in each district.</p>
       </div>
     </section>
 
     <section class="band" aria-labelledby="h-sizes">
       <div class="wrap duo duo--top">
-        <div class="prose">
-          <h2 id="h-sizes">System sizes</h2>
-          <p>Most of our customers chose a 3 kW system: <span data-total="size-1">98</span> of <span data-total="installs">178</span>. A 3 kW system makes roughly 360 units a month, which is enough for most 3 to 4 BHK homes.</p>
-          <p>Some customers needed more: <span data-total="size-3">18</span> systems are above 5 kW, the largest about 14 kW. We size each system from your roof and your past bills.</p>
+        <figure class="photo">
+          <img src="../assets/scenes/roof.webp" width="2000" height="1131" loading="lazy" alt="Illustration of two technicians in navy uniforms fixing solar panels on a terrace">
+          <figcaption>Illustration.</figcaption>
+        </figure>
+        <div class="stack">
+          <h2 id="h-sizes">Most systems are 3 kW</h2>
+          <p>A 3 kW system makes about 360 units a month, enough for most 3 to 4 BHK homes.</p>
+          <div class="table-scroll">
+            <table>
+              <caption class="hint">Installations by system size</caption>
+              <thead><tr><th scope="col">System size</th><th scope="col" class="num">Installations</th></tr></thead>
+              <tbody>
+                <tr><td>Under 3 kW</td><td class="num" data-total="size-0">7</td></tr>
+                <tr><td>Exactly 3 kW</td><td class="num" data-total="size-1">98</td></tr>
+                <tr><td>Above 3 kW, up to 5 kW</td><td class="num" data-total="size-2">55</td></tr>
+                <tr><td>Above 5 kW</td><td class="num" data-total="size-3">18</td></tr>
+              </tbody>
+            </table>
+          </div>
           <p><a class="text-link" href="../solar-calculator/">Estimate the size you need</a></p>
-        </div>
-        <div class="table-scroll">
-          <table>
-            <caption class="hint">Installations by system size</caption>
-            <thead><tr><th scope="col">System size</th><th scope="col" class="num">Installations</th></tr></thead>
-            <tbody>
-              <tr><td>Under 3 kW</td><td class="num" data-total="size-0">7</td></tr>
-              <tr><td>Exactly 3 kW</td><td class="num" data-total="size-1">98</td></tr>
-              <tr><td>Above 3 kW, up to 5 kW</td><td class="num" data-total="size-2">55</td></tr>
-              <tr><td>Above 5 kW</td><td class="num" data-total="size-3">18</td></tr>
-            </tbody>
-          </table>
         </div>
       </div>
     </section>
 
     <section class="band band--wash" aria-labelledby="h-photos">
-      <div class="wrap stack">
-        <div class="band-head">
-          <h2 id="h-photos">Photos of each installation</h2>
-          <p>We are adding photos of our installations to this page. Until then, you are welcome to ask us on WhatsApp about installations in your district.</p>
+      <div class="wrap duo">
+        <div>
+          <figure class="compare" data-compare>
+            <img src="../assets/home-before-sm.webp" width="1200" height="679" loading="lazy" alt="Illustration of a two-storey Tamil Nadu home without solar panels">
+            <img src="../assets/home-after-sm.webp" width="1200" height="679" loading="lazy" alt="Illustration of the same home with solar panels on the roof">
+            <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the home without and with solar panels">
+            <figcaption><span>Before</span><span>After</span></figcaption>
+          </figure>
+          <p class="hint">Illustration. Drag to compare.</p>
         </div>
-        <p class="note">Photos of each installation are being added. Any pictures elsewhere on this site marked "Illustration" are not customer projects.</p>
-        <div class="actions">
-          <a class="btn btn--ghost" data-wa="Hi TN Solar Solution, can you share photos of installations near my district?" href="https://wa.me/916374078085">Ask for photos on WhatsApp <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+        <div class="stack">
+          <h2 id="h-photos">Real installation photos are coming</h2>
+          <p class="note">Photos of our installations are being added. Pictures marked "Illustration" are not customer projects.</p>
+          <div class="actions">
+            <a class="btn btn--ghost" data-wa="Hi TN Solar Solution, can you share photos of installations near my district?" href="https://wa.me/916374078085">Ask for photos near you <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="band" aria-labelledby="h-reviews">
       <div class="wrap">
-        <div class="band-head"><h2 id="h-reviews">What two customers said</h2><p>Reviews verified on Google.</p></div>
+        <div class="band-head"><h2 id="h-reviews">What two customers said</h2><p class="hint">Reviews verified on Google.</p></div>
         <div class="duo duo--top">
           <figure class="quote">
+            <dl class="facts"><div><dt>lead time</dt><dd>5 days</dd></div></dl>
             <blockquote>After much research and talking with various suppliers, we decided to go with TN Solar Solution. From the get go, the quality of their solar PV proposal, communication and information was miles ahead of the rest. Topped with the rapid installation and lead time only 5 days and a very competitive price on the system we purchased I could not fault the teams.</blockquote>
             <figcaption>Muthusamy, homeowner, Chennai</figcaption>
           </figure>
           <figure class="quote">
+            <dl class="facts"><div><dt>deposit to installed</dt><dd>2 weeks</dd></div></dl>
             <blockquote>Great company to deal with. Very competitive price but customer service was also first class. Everything was installed within 2 weeks of placing the deposit. TN solar Solution team was always available to answer the various questions I had. Highly recommend for anyone interested in having solar pv panels installed.</blockquote>
             <figcaption>Senthil Kumar, business owner, Coimbatore</figcaption>
           </figure>
@@ -168,7 +196,7 @@
       <div class="wrap cta">
         <div class="band-head">
           <h2 id="h-cta">Be one of the next installations</h2>
-          <p>Our engineer visits, checks your roof and past bills, and gives you a clear quote with the subsidy worked out. Subsidy amounts are confirmed on the visit. The visit is free.</p>
+          <p>A free visit: our engineer checks your roof and bills. Subsidy amounts are confirmed there.</p>
         </div>
         <div class="actions">
           <a class="btn" href="../contact/">Book a free site visit <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
@@ -213,7 +241,7 @@
   </footer>
 
   <script type="module">
-    // Builds the district bars from the project list and checks the totals written in the HTML.
+    // Builds the district bars and the district finder from the project list, and checks the totals written in the HTML.
     try {
       const res = await fetch('../data/projects.json');
       if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -243,7 +271,8 @@
       const max = ranked[0][1];
       const list = document.createElement('ol');
       list.className = 'bars';
-      for (const [name, count] of ranked) {
+      const items = new Map();
+      ranked.forEach(([name, count], i) => {
         const li = document.createElement('li');
         const label = document.createElement('span');
         label.textContent = name;
@@ -252,13 +281,47 @@
         const fill = document.createElement('span');
         fill.setAttribute('aria-hidden', 'true');
         fill.style.setProperty('--w', count / max);
+        fill.style.setProperty('--i', i);
         const num = document.createElement('b');
         num.textContent = count;
         bar.append(fill, num);
         li.append(label, bar);
         list.append(li);
-      }
+        items.set(name, li);
+      });
       document.getElementById('district-bars').replaceChildren(list);
+
+      // Bars grow in when they scroll into view (CSS skips this for reduced motion).
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(([entry]) => {
+          if (entry.isIntersecting) { list.classList.add('in'); io.disconnect(); }
+        }, { threshold: 0.15 });
+        io.observe(list);
+      } else {
+        list.classList.add('in');
+      }
+
+      // District finder: choose a district, its bar lights up and the count is announced.
+      const form = document.getElementById('find');
+      const select = document.getElementById('district');
+      const pick = document.getElementById('pick');
+      for (const name of [...byDistrict.keys()].sort((a, b) => a.localeCompare(b))) {
+        select.append(new Option(name, name));
+      }
+      const show = (name) => {
+        for (const li of items.values()) li.classList.remove('on');
+        if (!name) { pick.replaceChildren(); return; }
+        const n = byDistrict.get(name);
+        const big = document.createElement('b');
+        big.textContent = n;
+        pick.replaceChildren(big, `${n === 1 ? 'installation' : 'installations'} in ${name}`);
+        const li = items.get(name);
+        li.classList.add('on');
+        if (matchMedia('(min-width: 861px)').matches) li.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      };
+      select.addEventListener('change', () => show(select.value));
+      form.addEventListener('submit', (e) => e.preventDefault());
+      form.hidden = false;
     } catch (err) {
       console.warn('Projects page: could not load project data, showing the written list.', err);
     }

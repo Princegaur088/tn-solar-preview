@@ -17,9 +17,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wdth,wght@75..125,100..800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="../assets/logo-mark.png">
-  <link rel="stylesheet" href="../site.css?v=6">
-  <link rel="stylesheet" href="../page.css?v=6">
-  <script type="module" src="../site.js?v=6"></script>
+  <link rel="stylesheet" href="../site.css?v=11">
+  <link rel="stylesheet" href="../page.css?v=11">
+  <script type="module" src="../site.js?v=11"></script>
   <style>
     [hidden] { display: none !important; }
     .calc h3 { margin-bottom: 0.8rem; }
@@ -82,11 +82,12 @@
   </header>
 
   <main id="main">
-    <section class="page-hero" aria-labelledby="h1">
+    <section class="page-hero page-hero--full" aria-labelledby="h1">
+      <img class="page-hero__img" src="../assets/scenes/home-dusk.webp" alt="Illustration of a two-storey Tamil Nadu home at dusk, with solar panels on the roof and lit windows" width="2000" height="1131" fetchpriority="high">
       <div class="wrap">
         <p class="crumbs"><a href="../">Home</a> / Savings calculator</p>
         <h1 id="h1">Solar savings calculator</h1>
-        <p class="lead">Set your electricity bill and see an estimated system size, price after subsidy and monthly saving. Our engineer confirms the real figures on a free site visit.</p>
+        <p class="lead">Move one slider to see your system size, price after subsidy and monthly saving.</p>
         <div class="actions">
           <a class="btn" href="#h-calc">Start the estimate <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
           <a class="btn btn--ghost" data-wa="Hi TN Solar Solution, I would like a free site visit to check my solar savings." href="https://wa.me/916374078085">Chat on WhatsApp <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
@@ -98,7 +99,7 @@
       <div class="wrap">
         <div class="band-head">
           <h2 id="h-calc">Work out your estimate</h2>
-          <p class="lead">Choose who the system is for, then set your bill or pump size. The result changes as you go.</p>
+          <p class="lead">Pick home, business or farm, then set your bill or pump.</p>
         </div>
         <div class="card calc">
           <div class="duo duo--top">
@@ -153,7 +154,7 @@
                   <div><dt>Payback</dt><dd id="rPayback"></dd></div>
                 </dl>
                 <p class="hint" data-show="home">All figures are estimates. Subsidy amounts are confirmed on the free site visit.</p>
-                <p class="hint" data-show="business">All figures are estimates. The write-off is not a cash subsidy and the payback does not count it. Ask your accountant for the exact tax effect.</p>
+                <p class="hint" data-show="business">All figures are estimates, and the payback leaves out the write-off, which is not a cash subsidy. Ask your accountant for the exact tax effect.</p>
 
                 <dl class="result" data-show="farm" hidden>
                   <div class="key"><dt>Pump</dt><dd id="rHp"></dd></div>
@@ -162,7 +163,7 @@
                   <div class="key"><dt>Your share</dt><dd id="rKFarmer"></dd></div>
                   <div><dt>Price</dt><dd>Quoted after a free site survey</dd></div>
                 </dl>
-                <p class="hint" data-show="farm" hidden>Shares of the benchmark cost under PM-KUSUM. Part of your share can be a bank loan. The exact Tamil Nadu farmer share is confirmed on the survey.</p>
+                <p class="hint" data-show="farm" hidden>Shares of the PM-KUSUM benchmark cost, and part of your share can be a bank loan. The exact Tamil Nadu farmer share is confirmed on the survey.</p>
               </div>
               <div class="actions" style="margin-top: 1.4rem">
                 <a class="btn" id="waEstimate" data-wa="Hi TN Solar Solution, I used your savings calculator." href="https://wa.me/916374078085" target="_blank" rel="noopener">Send this estimate on WhatsApp <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
@@ -174,28 +175,28 @@
     </section>
 
     <section class="band" aria-labelledby="h-how">
-      <div class="wrap">
-        <div class="band-head">
-          <h2 id="h-how">How the estimate is worked out</h2>
-          <p class="lead">The calculator uses the same figures as our published price list. It does not replace a look at your roof.</p>
+      <div class="wrap duo">
+        <div>
+          <div class="band-head">
+            <h2 id="h-how">How the estimate works</h2>
+            <p>Your monthly bill, divided by what each kW saves. Home bills are halved first, as they cover two months.</p>
+          </div>
+          <dl class="facts" style="margin-top: 1.5rem">
+            <div style="display: flex; flex-direction: column-reverse; gap: 0.3rem"><dt>units a month from each kW</dt><dd>120</dd></div>
+            <div style="display: flex; flex-direction: column-reverse; gap: 0.3rem"><dt>saved a month per kW at home, estimate</dt><dd>₹1,000</dd></div>
+            <div style="display: flex; flex-direction: column-reverse; gap: 0.3rem"><dt>most of the bill we count as saved</dt><dd>90%</dd></div>
+          </dl>
+          <p class="note" style="margin-top: 1.5rem">An estimate only. Shade, roof space and your sanctioned load change it.</p>
         </div>
-        <ul class="points">
-          <li><b>System size</b>A kW of panels saves a home about ₹1,000 a month and a business about ₹1,100, because business power costs more a unit. We divide your monthly bill by that figure. Home bills are halved first, since they cover two months.</li>
-          <li><b>Units</b>Each kW makes about 120 units a month. A 3 kW system makes roughly 360 units, enough for most 3 to 4 BHK homes.</li>
-          <li><b>Price</b>Prices come from our published packages. For sizes between or beyond them, the calculator draws a straight line between the nearest published prices.</li>
-          <li><b>Subsidy</b>Homes get the central PM Surya Ghar subsidy plus the Tamil Nadu top-up under G.O. 102. Businesses get no cash subsidy but can write off 40% of the cost in the first year.</li>
-          <li><b>Saving</b>The saving is capped at 90% of your bill. A correctly sized system typically offsets 80 to 90% of it.</li>
-          <li><b>Payback</b>The price after subsidy divided by a year of savings. It does not allow for tariff changes.</li>
-        </ul>
-        <p class="note">This is an estimate. Roof space, shade, your sanctioned load and the way you use power all change the result. The free site visit gives you the exact figure.</p>
+        <figure class="photo"><img src="../assets/scenes/meter.webp" alt="Close-up of an electricity meter on a wall" width="2000" height="1131" loading="lazy"><figcaption>Illustration.</figcaption></figure>
       </div>
     </section>
 
     <section class="band band--wash" aria-labelledby="h-prices">
       <div class="wrap">
         <div class="band-head">
-          <h2 id="h-prices">The prices behind the calculator</h2>
-          <p>Home packages with bifacial 540 W panels. Prices are indicative and vary by roof type and site conditions. Subsidy amounts are confirmed on the free site visit.</p>
+          <h2 id="h-prices">The prices behind it</h2>
+          <p>Home packages, bifacial 540 W panels. Indicative prices that vary by roof and site; subsidy confirmed on the visit.</p>
         </div>
         <div class="table-scroll">
           <table>
@@ -209,21 +210,19 @@
             </tbody>
           </table>
         </div>
-        <p>For businesses the calculator draws a straight line through our commercial bands:₹3,00,000 to ₹5,00,000 for 5 to 10 kW, ₹9,50,000 to ₹17,00,000 for 20 to 40 kW, and ₹21,00,000 to ₹37,00,000 for 50 to 95 kW. Farm pumps are quoted after a free site survey.</p>
-        <p><a class="text-link" href="../price-transparency/">See the full price list</a> · <a class="text-link" href="../subsidy/">Read the subsidy guide</a></p>
+        <p class="hint">Businesses, indicative: ₹3,00,000 to ₹5,00,000 for 5 to 10 kW, ₹9,50,000 to ₹17,00,000 for 20 to 40 kW, ₹21,00,000 to ₹37,00,000 for 50 to 95 kW. Farm pumps are quoted after a free survey.</p>
+        <p><a class="text-link" href="../price-transparency/">Full price list</a> · <a class="text-link" href="../subsidy/">Subsidy guide</a></p>
       </div>
     </section>
 
     <section class="band" aria-labelledby="h-visit">
       <div class="wrap duo">
+        <figure class="photo"><img src="../assets/scenes/roof.webp" alt="Two technicians in navy uniforms fixing solar panels on a flat terrace" width="2000" height="1131" loading="lazy"><figcaption>Illustration.</figcaption></figure>
         <div class="prose">
-          <h2 id="h-visit">The site visit gives you the exact figure</h2>
-          <p>An engineer studies your roof and your past electricity bills. You then get a system design with a clear price, the subsidy worked out and your projected savings.</p>
-          <p>Every quote includes panels, inverter, structure, wiring, installation, net metering, government fees and permits, and the subsidy paperwork at no extra charge.</p>
-          <p>The visit is free and the quote carries no obligation.</p>
+          <h2 id="h-visit">A free visit gives the exact figure</h2>
+          <p>An engineer checks your roof and past bills. The quote covers panels, inverter, wiring, installation, net metering, permits and subsidy paperwork.</p>
           <p><a class="text-link" href="../contact/">Book a free site visit</a></p>
         </div>
-        <figure class="photo"><img src="../assets/photos/home-blue.webp" alt="A Tamil Nadu house with a blue wall and solar panels on its flat roof" width="2000" height="1131" loading="lazy"><figcaption>Illustration.</figcaption></figure>
       </div>
     </section>
 
@@ -231,7 +230,7 @@
       <div class="wrap cta">
         <div class="band-head">
           <h2 id="h-cta">Find out what your roof can save</h2>
-          <p>Our engineer visits, checks your roof and past bills, and gives you a clear quote with the subsidy worked out. The visit is free.</p>
+          <p>A clear quote with the subsidy worked out. The visit is free.</p>
         </div>
         <div class="actions">
           <a class="btn" href="../contact/">Book a free site visit <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>

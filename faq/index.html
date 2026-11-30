@@ -17,13 +17,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wdth,wght@75..125,100..800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="../assets/logo-mark.png">
-  <link rel="stylesheet" href="../site.css?v=6">
-  <link rel="stylesheet" href="../page.css?v=6">
-  <script type="module" src="../site.js?v=6"></script>
+  <link rel="stylesheet" href="../site.css?v=11">
+  <link rel="stylesheet" href="../page.css?v=11">
+  <script type="module" src="../site.js?v=11"></script>
   <style>
     .faq a { color: var(--brand); font-weight: 600; text-underline-offset: 0.25em; }
     .faq ul { padding-left: 1.2rem; display: grid; gap: 0.3rem; }
-    .jump { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; }
+    /* Keep dt before dd in the markup, show the number above its label. */
+    .facts > div { display: flex; flex-direction: column-reverse; gap: 0.35rem; }
+    .table-scroll caption { caption-side: bottom; padding: 0.6rem 1rem; text-align: left; }
   </style>
   <script type="application/ld+json">
 {
@@ -35,39 +37,39 @@
       "name": "How much subsidy can I get for my home?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Homes can claim two subsidies. The central PM Surya Ghar subsidy is ₹30,000 for 1 kW, ₹60,000 for 2 kW and ₹78,000 for 3 kW and above. The Tamil Nadu top-up under G.O. 102 adds ₹5,000 for 1 kW, ₹10,000 for 2 kW and ₹22,000 for 3 kW and above. Together that is ₹35,000, ₹70,000 or ₹1,00,000. Neither subsidy rises above 3 kW. Amounts follow current schemes and can change, so we confirm yours on the free site visit."
+        "text": "Up to ₹1,00,000 for 3 kW and above: ₹78,000 from PM Surya Ghar plus ₹22,000 from the Tamil Nadu top-up under G.O. 102. Schemes can change, so we confirm yours on the site visit."
       }
     },
     {
       "@type": "Question",
-      "name": "Who can get the Tamil Nadu top-up?",
+      "name": "Who gets the Tamil Nadu top-up?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It is for grid-connected rooftop solar on homes, installed through an empanelled vendor. You must be registered on the PM Surya Ghar portal on or after 5 Aug 2026. It is reported to be limited to the first 1,00,000 applicants and paid by direct benefit transfer through TEDA."
+        "text": "Homes with grid-connected rooftop solar from an empanelled vendor, registered on the PM Surya Ghar portal on or after 5 Aug 2026. It is reported to be limited to the first 1,00,000 applicants and paid through TEDA."
       }
     },
     {
       "@type": "Question",
-      "name": "How is the subsidy paid, and who does the paperwork?",
+      "name": "Who does the subsidy paperwork?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "You apply on the national PM Surya Ghar portal, pmsuryaghar.gov.in, choose your distribution company and use an empanelled vendor. We are a PM Surya Ghar empanelled vendor and do the subsidy paperwork at no extra charge. The central subsidy is paid into your bank account after installation and inspection, so you pay the full price first."
+        "text": "We do, on pmsuryaghar.gov.in, as an empanelled vendor at no extra charge. You pay the full price first; the subsidy reaches your bank after installation and inspection."
       }
     },
     {
       "@type": "Question",
-      "name": "How much does a home system cost?",
+      "name": "What does a home system cost?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Our indicative prices with bifacial 540 W panels are ₹1,60,000 for 2 kW, ₹2,20,000 for 3 kW and ₹3,40,000 for 5 kW. After both subsidies, a 3 kW home pays about ₹1,20,000. That is an estimate. Prices vary with roof type and site conditions and are confirmed after the site visit."
+        "text": "Indicative prices are ₹1,60,000 for 2 kW, ₹2,20,000 for 3 kW and ₹3,40,000 for 5 kW. They vary with the roof and are confirmed after the site visit."
       }
     },
     {
       "@type": "Question",
-      "name": "How much will I save on my bill?",
+      "name": "How much will I save?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A correctly sized system typically offsets 80 to 90% of the bill. A 3 kW system makes roughly 360 units a month, enough for most 3 to 4 BHK homes. These are estimates. On the site visit we work out your savings from your past bills."
+        "text": "Typically 80 to 90% of the bill, if the system is sized right. We estimate yours from your two-month bill on the site visit."
       }
     },
     {
@@ -75,15 +77,7 @@
       "name": "What is included in the price?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "There are no hidden costs. The quote includes: panels, inverter, mounting structure and wiring; installation and net metering; government fees and permits; subsidy paperwork at no extra charge; transport and logistics."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Which electricity bill should I send you?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Tamil Nadu home bills come every two months, so send the full two-month bill. When you compare it with monthly figures on this site, halve it first."
+        "text": "Panels, inverter, structure, wiring, installation, net metering, fees, permits, transport and subsidy paperwork. No hidden costs."
       }
     },
     {
@@ -91,15 +85,7 @@
       "name": "How long does installation take?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Usually 5 to 14 days from the deposit, depending on the size of the system. Home systems are usually installed within days of design approval, and customers have reported as little as 5 days."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What size system does my home need?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "3 kW is our most common size, chosen in 98 of our 178 installations. As a rough guide, 2 kW suits a bill of about ₹1,500 to ₹2,000 a month, 3 kW about ₹2,500 to ₹3,500, and 5 kW about ₹4,500 to ₹6,000. These are estimates. Our engineer sizes the system on the site visit."
+        "text": "Usually 5 to 14 days from the deposit, depending on size."
       }
     },
     {
@@ -107,55 +93,39 @@
       "name": "Which panels and parts do you use?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "TOPCon and bifacial panels from reputed brands, ALMM-compliant, with branded inverters, Polycab wiring and proper earthing. We are MNRE approved and ISO 9001:2015 certified."
+        "text": "ALMM-compliant TOPCon and bifacial panels, branded inverters, Polycab wiring and proper earthing. We are MNRE approved and ISO 9001:2015 certified."
       }
     },
     {
       "@type": "Question",
-      "name": "Do you work in my district?",
+      "name": "What about nights and cloudy days?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "We are based in Perambalur and have installed 178 systems in 32 districts: 31 in Tamil Nadu plus Karaikal. Send us your district on WhatsApp and we will tell you when we can visit."
+        "text": "You stay on the grid, and extra daytime units earn bill credit through net metering, up to your sanctioned load. We handle the TNPDCL paperwork; network charges apply."
       }
     },
     {
       "@type": "Question",
-      "name": "What happens at night or on cloudy days?",
+      "name": "What about warranty and maintenance?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Your home stays on the grid. Extra units made in the day are exported for bill credit through net metering, and the team completes the TNPDCL net-metering formalities for you. Domestic consumers can use net metering up to their sanctioned load. Network charges apply."
+        "text": "Panels have a 25-year performance warranty and inverters 5 to 10 years. Care is occasional cleaning and an annual health check."
       }
     },
     {
       "@type": "Question",
-      "name": "What maintenance does a solar system need?",
+      "name": "Is there a subsidy for businesses?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Very little. The panels need occasional cleaning and the system needs an annual health check. Our local team handles service."
+        "text": "No cash subsidy, but a business can write off 40% of the cost against profit in year one through accelerated depreciation. Ask your accountant for the exact tax effect."
       }
     },
     {
       "@type": "Question",
-      "name": "What warranty do I get?",
+      "name": "Is there help for farm pumps?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Panels carry a 25-year performance warranty. Inverters carry 5 to 10 years. Extended warranty options are available."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is there a subsidy for shops, offices and factories?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "There is no cash subsidy for businesses. Instead, a business can claim accelerated depreciation: 40% of the system cost written off against profit in the first year, and the rest in later years. The exact tax effect depends on your business, so ask your accountant. We install commercial systems from 5 to 95 kW, with a real-time monitoring dashboard and a dedicated account manager."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is there help for solar pumps on farms?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes, through PM-KUSUM, which runs until 31 Mar 2027. Component B covers new standalone solar pumps. Component C solarises existing grid pumps. The central share is 30% of the benchmark cost and the state share is at least 30%. The farmer pays the rest, and part of that can be a bank loan. The exact farmer share in Tamil Nadu is confirmed on the site survey. Farm power for irrigation is free in Tamil Nadu, so the case for solar is about diesel costs, supply hours and standalone pumps. Farm systems are quoted after a free site survey, and we typically reply to farm enquiries within one business day."
+        "text": "Under PM-KUSUM, extended to 31 Mar 2027, the centre pays 30% of the benchmark cost and the state at least 30%; the farmer pays the rest, partly by bank loan if needed. We confirm your exact share on a free site survey."
       }
     }
   ]
@@ -201,164 +171,130 @@
   </header>
 
   <main id="main">
-    <section class="page-hero" aria-labelledby="h1">
+    <section class="page-hero page-hero--full" aria-labelledby="h1">
+      <img class="page-hero__img" src="../assets/scenes/family.webp" alt="Illustration of a family at the gate of a two-storey home with solar panels on the roof." width="2000" height="1131" fetchpriority="high">
       <div class="wrap">
         <p class="crumbs"><a href="../">Home</a> / Questions</p>
         <h1 id="h1">Common questions about solar</h1>
-        <p class="lead">Straight answers on subsidy, cost, installation and care. If your question is not here, ask us on WhatsApp.</p>
-        <nav class="jump" aria-label="Topics on this page">
-          <a class="text-link" href="#h-subsidy">Subsidy</a>
-          <a class="text-link" href="#h-cost">Cost and savings</a>
-          <a class="text-link" href="#h-install">Installation</a>
-          <a class="text-link" href="#h-after">After installation</a>
-          <a class="text-link" href="#h-farm">Farms and businesses</a>
-        </nav>
+        <p class="lead">Short answers on subsidy, cost, installation and care.</p>
+        <div class="actions">
+          <a class="btn" data-wa="Hi TN Solar Solution, I have a question about solar." href="https://wa.me/916374078085">Ask on WhatsApp <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+          <a class="btn btn--ghost" href="../contact/">Book a free site visit <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+        </div>
       </div>
     </section>
 
     <section class="band" aria-labelledby="h-subsidy">
-      <div class="wrap">
-        <div class="band-head"><h2 id="h-subsidy">Subsidy</h2></div>
+      <div class="wrap duo duo--top">
+        <div class="band-head">
+          <h2 id="h-subsidy">Subsidy for homes</h2>
         <div class="faq">
           <details>
             <summary>How much subsidy can I get for my home?</summary>
-            <div>
-              <p>Homes can claim two subsidies. The central PM Surya Ghar subsidy is ₹30,000 for 1 kW, ₹60,000 for 2 kW and ₹78,000 for 3 kW and above. The Tamil Nadu top-up under G.O. 102 adds ₹5,000 for 1 kW, ₹10,000 for 2 kW and ₹22,000 for 3 kW and above.</p>
-              <p>Together that is ₹35,000, ₹70,000 or ₹1,00,000. Neither subsidy rises above 3 kW. Amounts follow current schemes and can change, so we confirm yours on the free site visit.</p>
-            </div>
+            <div><p>Up to ₹1,00,000 for 3 kW and above: ₹78,000 from PM Surya Ghar plus ₹22,000 from the Tamil Nadu top-up under G.O. 102. Schemes can change, so we confirm yours on the site visit.</p></div>
           </details>
           <details>
-            <summary>Who can get the Tamil Nadu top-up?</summary>
-            <div>
-              <p>It is for grid-connected rooftop solar on homes, installed through an empanelled vendor. You must be registered on the PM Surya Ghar portal on or after 5 Aug 2026. It is reported to be limited to the first 1,00,000 applicants and paid by direct benefit transfer through TEDA.</p>
-            </div>
+            <summary>Who gets the Tamil Nadu top-up?</summary>
+            <div><p>Homes with grid-connected rooftop solar from an empanelled vendor, registered on the PM Surya Ghar portal on or after 5 Aug 2026. It is reported to be limited to the first 1,00,000 applicants and paid through TEDA.</p></div>
           </details>
           <details>
-            <summary>How is the subsidy paid, and who does the paperwork?</summary>
-            <div>
-              <p>You apply on the national PM Surya Ghar portal, pmsuryaghar.gov.in, choose your distribution company and use an empanelled vendor. We are a PM Surya Ghar empanelled vendor and do the subsidy paperwork at no extra charge.</p>
-              <p>The central subsidy is paid into your bank account after installation and inspection, so you pay the full price first. <a href="../subsidy/">Read the subsidy guide</a></p>
-            </div>
+            <summary>Who does the subsidy paperwork?</summary>
+            <div><p>We do, on pmsuryaghar.gov.in, as an empanelled vendor at no extra charge. You pay the full price first; the subsidy reaches your bank after installation and inspection. <a href="../subsidy/">Subsidy guide</a></p></div>
           </details>
+        </div>
+        </div>
+        <div>
+          <div class="table-scroll">
+            <table>
+              <caption class="hint">Confirmed on the site visit.</caption>
+              <thead><tr><th scope="col">Size</th><th scope="col" class="num">Central</th><th scope="col" class="num">Tamil Nadu</th><th scope="col" class="num">Total</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">1 kW</th><td class="num">₹30,000</td><td class="num">₹5,000</td><td class="num">₹35,000</td></tr>
+                <tr><th scope="row">2 kW</th><td class="num">₹60,000</td><td class="num">₹10,000</td><td class="num">₹70,000</td></tr>
+                <tr><th scope="row">3 kW and above</th><td class="num">₹78,000</td><td class="num">₹22,000</td><td class="num">₹1,00,000</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="band band--wash" aria-labelledby="h-cost">
       <div class="wrap">
-        <div class="band-head"><h2 id="h-cost">Cost and savings</h2></div>
+        <h2 id="h-cost">Cost and savings</h2>
+        <dl class="facts">
+          <div><dt>3 kW, indicative price</dt><dd>₹2,20,000</dd></div>
+          <div><dt>3 kW after both subsidies, estimate</dt><dd>₹1,20,000</dd></div>
+          <div><dt>Units a month from 3 kW, roughly</dt><dd>360</dd></div>
+          <div><dt>Bill offset, typical</dt><dd>80 to 90%</dd></div>
+        </dl>
         <div class="faq">
           <details>
-            <summary>How much does a home system cost?</summary>
-            <div>
-              <p>Our indicative prices with bifacial 540 W panels are ₹1,60,000 for 2 kW, ₹2,20,000 for 3 kW and ₹3,40,000 for 5 kW. After both subsidies, a 3 kW home pays about ₹1,20,000. That is an estimate. Prices vary with roof type and site conditions and are confirmed after the site visit. <a href="../price-transparency/">See all prices</a></p>
-            </div>
+            <summary>What does a home system cost?</summary>
+            <div><p>Indicative prices are ₹1,60,000 for 2 kW, ₹2,20,000 for 3 kW and ₹3,40,000 for 5 kW. They vary with the roof and are confirmed after the site visit. <a href="../price-transparency/">All prices</a></p></div>
           </details>
           <details>
-            <summary>How much will I save on my bill?</summary>
-            <div>
-              <p>A correctly sized system typically offsets 80 to 90% of the bill. A 3 kW system makes roughly 360 units a month, enough for most 3 to 4 BHK homes. These are estimates. On the site visit we work out your savings from your past bills. <a href="../solar-calculator/">Try the savings calculator</a></p>
-            </div>
+            <summary>How much will I save?</summary>
+            <div><p>Typically 80 to 90% of the bill, if the system is sized right. We estimate yours from your two-month bill on the site visit. <a href="../solar-calculator/">Savings calculator</a></p></div>
           </details>
           <details>
             <summary>What is included in the price?</summary>
-            <div>
-              <p>There are no hidden costs. The quote includes:</p>
-              <ul>
-                <li>panels, inverter, mounting structure and wiring</li>
-                <li>installation and net metering</li>
-                <li>government fees and permits</li>
-                <li>subsidy paperwork at no extra charge</li>
-                <li>transport and logistics</li>
-              </ul>
-            </div>
-          </details>
-          <details>
-            <summary>Which electricity bill should I send you?</summary>
-            <div>
-              <p>Tamil Nadu home bills come every two months, so send the full two-month bill. When you compare it with monthly figures on this site, halve it first.</p>
-            </div>
+            <div><p>Panels, inverter, structure, wiring, installation, net metering, fees, permits, transport and subsidy paperwork. No hidden costs.</p></div>
           </details>
         </div>
       </div>
     </section>
 
     <section class="band" aria-labelledby="h-install">
-      <div class="wrap">
-        <div class="band-head"><h2 id="h-install">Installation</h2></div>
+      <div class="wrap duo">
+        <div class="band-head">
+          <h2 id="h-install">Installation and care</h2>
         <div class="faq">
           <details>
             <summary>How long does installation take?</summary>
-            <div>
-              <p>Usually 5 to 14 days from the deposit, depending on the size of the system. Home systems are usually installed within days of design approval, and customers have reported as little as 5 days.</p>
-            </div>
-          </details>
-          <details>
-            <summary>What size system does my home need?</summary>
-            <div>
-              <p>3 kW is our most common size, chosen in 98 of our 178 installations. As a rough guide, 2 kW suits a bill of about ₹1,500 to ₹2,000 a month, 3 kW about ₹2,500 to ₹3,500, and 5 kW about ₹4,500 to ₹6,000. These are estimates. Our engineer sizes the system on the site visit.</p>
-            </div>
+            <div><p>Usually 5 to 14 days from the deposit, depending on size.</p></div>
           </details>
           <details>
             <summary>Which panels and parts do you use?</summary>
-            <div>
-              <p>TOPCon and bifacial panels from reputed brands, ALMM-compliant, with branded inverters, Polycab wiring and proper earthing. We are MNRE approved and ISO 9001:2015 certified.</p>
-            </div>
+            <div><p>ALMM-compliant TOPCon and bifacial panels, branded inverters, Polycab wiring and proper earthing. We are MNRE approved and ISO 9001:2015 certified.</p></div>
           </details>
           <details>
-            <summary>Do you work in my district?</summary>
-            <div>
-              <p>We are based in Perambalur and have installed 178 systems in 32 districts: 31 in Tamil Nadu plus Karaikal. Send us your district on WhatsApp and we will tell you when we can visit. <a href="../projects/">See where we have worked</a></p>
-            </div>
+            <summary>What about nights and cloudy days?</summary>
+            <div><p>You stay on the grid, and extra daytime units earn bill credit through net metering, up to your sanctioned load. We handle the TNPDCL paperwork; network charges apply.</p></div>
+          </details>
+          <details>
+            <summary>What about warranty and maintenance?</summary>
+            <div><p>Panels have a 25-year performance warranty and inverters 5 to 10 years. Care is occasional cleaning and an annual health check.</p></div>
           </details>
         </div>
+        </div>
+        <figure class="photo">
+          <img src="../assets/scenes/inverter.webp" alt="Illustration of a wall-mounted solar inverter, close up." width="2000" height="1131" loading="lazy">
+          <figcaption>Illustration.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="band band--wash" aria-labelledby="h-after">
-      <div class="wrap">
-        <div class="band-head"><h2 id="h-after">After installation</h2></div>
+    <section class="band band--wash" aria-labelledby="h-farm">
+      <div class="wrap duo">
+        <figure class="compare" data-compare>
+          <img src="../assets/scenes/farm-before.webp" alt="Illustration of a paddy farm and pump house with a dry water channel." width="2000" height="1131" loading="lazy">
+          <img src="../assets/scenes/farm-after.webp" alt="The same farm with a ground solar array and water flowing in the channel." width="2000" height="1131" loading="lazy">
+          <input type="range" min="0" max="100" value="50" aria-label="Compare the farm before and after a solar pump">
+          <figcaption><span>Before</span><span>Illustration.</span><span>After</span></figcaption>
+        </figure>
+        <div class="band-head">
+          <h2 id="h-farm">Farms and businesses</h2>
         <div class="faq">
           <details>
-            <summary>What happens at night or on cloudy days?</summary>
-            <div>
-              <p>Your home stays on the grid. Extra units made in the day are exported for bill credit through net metering, and the team completes the TNPDCL net-metering formalities for you. Domestic consumers can use net metering up to their sanctioned load. Network charges apply.</p>
-            </div>
+            <summary>Is there a subsidy for businesses?</summary>
+            <div><p>No cash subsidy, but a business can write off 40% of the cost against profit in year one through accelerated depreciation. Ask your accountant for the exact tax effect. <a href="../commercial-solar/">Solar for businesses</a></p></div>
           </details>
           <details>
-            <summary>What maintenance does a solar system need?</summary>
-            <div>
-              <p>Very little. The panels need occasional cleaning and the system needs an annual health check. Our local team handles service.</p>
-            </div>
-          </details>
-          <details>
-            <summary>What warranty do I get?</summary>
-            <div>
-              <p>Panels carry a 25-year performance warranty. Inverters carry 5 to 10 years. Extended warranty options are available.</p>
-            </div>
+            <summary>Is there help for farm pumps?</summary>
+            <div><p>Under PM-KUSUM, extended to 31 Mar 2027, the centre pays 30% of the benchmark cost and the state at least 30%; the farmer pays the rest, partly by bank loan if needed. We confirm your exact share on a free site survey. <a href="../agricultural-solar/">Solar for farms</a></p></div>
           </details>
         </div>
-      </div>
-    </section>
-
-    <section class="band" aria-labelledby="h-farm">
-      <div class="wrap">
-        <div class="band-head"><h2 id="h-farm">Farms and businesses</h2></div>
-        <div class="faq">
-          <details>
-            <summary>Is there a subsidy for shops, offices and factories?</summary>
-            <div>
-              <p>There is no cash subsidy for businesses. Instead, a business can claim accelerated depreciation: 40% of the system cost written off against profit in the first year, and the rest in later years. The exact tax effect depends on your business, so ask your accountant.</p>
-              <p>We install commercial systems from 5 to 95 kW, with a real-time monitoring dashboard and a dedicated account manager. <a href="../commercial-solar/">Solar for businesses</a></p>
-            </div>
-          </details>
-          <details>
-            <summary>Is there help for solar pumps on farms?</summary>
-            <div>
-              <p>Yes, through PM-KUSUM, which runs until 31 Mar 2027. Component B covers new standalone solar pumps. Component C solarises existing grid pumps. The central share is 30% of the benchmark cost and the state share is at least 30%. The farmer pays the rest, and part of that can be a bank loan. The exact farmer share in Tamil Nadu is confirmed on the site survey.</p>
-              <p>Farm power for irrigation is free in Tamil Nadu, so the case for solar is about diesel costs, supply hours and standalone pumps. Farm systems are quoted after a free site survey, and we typically reply to farm enquiries within one business day. <a href="../agricultural-solar/">Solar for farms</a></p>
-            </div>
-          </details>
         </div>
       </div>
     </section>
@@ -367,7 +303,7 @@
       <div class="wrap cta">
         <div class="band-head">
           <h2 id="h-cta">Still have a question?</h2>
-          <p>Ask us on WhatsApp, or book a free site visit. Our engineer checks your roof and past bills and gives you a clear quote with the subsidy worked out.</p>
+          <p>Ask on WhatsApp, or book a free site visit.</p>
         </div>
         <div class="actions">
           <a class="btn" href="../contact/">Book a free site visit <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>

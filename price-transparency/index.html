@@ -17,9 +17,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wdth,wght@75..125,100..800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="../assets/logo-mark.png">
-  <link rel="stylesheet" href="../site.css?v=6">
-  <link rel="stylesheet" href="../page.css?v=6">
-  <script type="module" src="../site.js?v=6"></script>
+  <link rel="stylesheet" href="../site.css?v=11">
+  <link rel="stylesheet" href="../page.css?v=11">
+  <script type="module" src="../site.js?v=11"></script>
   <style>
     caption { caption-side: bottom; padding: 0.7rem 1rem; text-align: left; font-size: 0.9rem; color: var(--muted); border-top: 1px solid var(--line); }
     tbody th small { display: block; color: var(--muted); font-size: 0.85rem; }
@@ -66,40 +66,70 @@
   </header>
 
   <main id="main">
-    <section class="page-hero" aria-labelledby="h1">
+    <section class="page-hero page-hero--full" aria-labelledby="h1">
+      <img class="page-hero__img" src="../assets/scenes/roof.webp" alt="Illustration of two technicians in navy uniforms fixing solar panels on a terrace" width="2000" height="1131" fetchpriority="high">
       <div class="wrap">
         <p class="crumbs"><a href="../">Home</a> / Prices</p>
         <h1 id="h1">Solar prices, written down</h1>
-        <p class="lead">These are our indicative prices for homes and businesses, with the home subsidy shown next to each. Your final price depends on your roof and site, and we confirm it after a free site visit.</p>
+        <p class="lead">Indicative prices for homes and businesses, confirmed after a free site visit.</p>
         <div class="actions">
           <a class="btn" href="../contact/">Book a free site visit <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
-          <a class="btn btn--ghost" data-wa="Hi TN Solar Solution, I would like a price for a solar system." href="https://wa.me/916374078085">Ask for a price on WhatsApp <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+          <a class="btn btn--ghost" data-wa="Hi TN Solar Solution, I would like a price for a solar system." href="https://wa.me/916374078085">Ask on WhatsApp <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
         </div>
       </div>
     </section>
 
-    <section class="band" aria-labelledby="h-home-subsidy">
+    <section class="band" aria-labelledby="h-pick">
+      <div class="wrap duo">
+        <div class="card" data-picker>
+          <div class="band-head">
+            <h2 id="h-pick">Pick a home size</h2>
+          </div>
+          <div class="actions" role="group" aria-label="System size" style="margin-top: 1rem">
+            <button type="button" class="btn btn--plain btn--ghost" data-kw="2" aria-pressed="false">2 kW</button>
+            <button type="button" class="btn btn--plain" data-kw="3" aria-pressed="true">3 kW</button>
+            <button type="button" class="btn btn--plain btn--ghost" data-kw="5" aria-pressed="false">5 kW</button>
+          </div>
+          <div aria-live="polite" style="margin-top: 1.5rem">
+            <dl class="facts">
+              <div><dt>Price</dt><dd data-out="price">₹2,20,000</dd></div>
+              <div><dt>Both subsidies, up to</dt><dd data-out="sub">₹1,00,000</dd></div>
+              <div><dt>Your cost, estimate</dt><dd data-out="cost">₹1,20,000</dd></div>
+            </dl>
+            <p class="hint" data-out="bill" style="margin-top: 1rem">Indicative. Suits a monthly bill of about ₹2,500 to ₹3,500.</p>
+          </div>
+        </div>
+        <figure class="compare" data-compare>
+          <img src="../assets/home-before.webp" alt="Illustration of a two-storey Tamil Nadu home without solar panels" width="2400" height="1358" loading="lazy">
+          <img src="../assets/home-after.webp" alt="Illustration of the same home with solar panels on the roof" width="2400" height="1358" loading="lazy">
+          <input type="range" min="0" max="100" value="50" aria-label="Slide to compare the home without and with solar panels">
+          <figcaption><span>Before</span><span>After. Illustration.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band band--wash" aria-labelledby="h-home-subsidy">
       <div class="wrap">
         <div class="band-head">
           <h2 id="h-home-subsidy">Homes with the subsidy</h2>
-          <p class="lead">Bifacial 540 W panels. Homes can claim the central PM Surya Ghar subsidy and the Tamil Nadu top-up under G.O. 102. The central subsidy is paid into your bank account after installation and inspection, so you pay the full price first.</p>
+          <p class="lead">Bifacial 540 W panels. PM Surya Ghar plus the G.O. 102 top-up.</p>
         </div>
         <div class="table-scroll">
           <table>
-            <caption>Indicative prices. Subsidy amounts follow current schemes and are confirmed on the free site visit. Bill ranges are monthly estimates.</caption>
+            <caption>Indicative. Subsidies confirmed on the visit. Tamil Nadu bills cover two months: halve yours.</caption>
             <thead>
               <tr>
                 <th scope="col">System</th>
                 <th scope="col" class="num">Price</th>
-                <th scope="col" class="num">Central subsidy, up to</th>
-                <th scope="col" class="num">Tamil Nadu top-up, up to</th>
-                <th scope="col" class="num">Your cost after both, estimate</th>
-                <th scope="col">Suits a monthly bill of about</th>
+                <th scope="col" class="num">Central, up to</th>
+                <th scope="col" class="num">Tamil Nadu, up to</th>
+                <th scope="col" class="num">Your cost, estimate</th>
+                <th scope="col">Monthly bill</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <th scope="row">2 kW<small>4 × 540 W panels</small></th>
+                <th scope="row">2 kW<small>4 × 540 W</small></th>
                 <td class="num">₹1,60,000</td>
                 <td class="num">₹60,000</td>
                 <td class="num">₹10,000</td>
@@ -107,7 +137,7 @@
                 <td>₹1,500 to ₹2,000</td>
               </tr>
               <tr class="pick">
-                <th scope="row">3 kW<small>6 × 540 W panels. Our most common size.</small></th>
+                <th scope="row">3 kW<small>6 × 540 W. Most common.</small></th>
                 <td class="num">₹2,20,000</td>
                 <td class="num">₹78,000</td>
                 <td class="num">₹22,000</td>
@@ -115,7 +145,7 @@
                 <td>₹2,500 to ₹3,500</td>
               </tr>
               <tr>
-                <th scope="row">5 kW<small>9 × 540 W panels. Room for AC and EV charging.</small></th>
+                <th scope="row">5 kW<small>9 × 540 W. Room for AC and EV.</small></th>
                 <td class="num">₹3,40,000</td>
                 <td class="num">₹78,000</td>
                 <td class="num">₹22,000</td>
@@ -125,19 +155,16 @@
             </tbody>
           </table>
         </div>
-        <p class="note">The central subsidy stops rising at 3 kW, so a 5 kW home gets the same ₹1,00,000 in total as a 3 kW home. The Tamil Nadu top-up is for homes registered on the PM Surya Ghar portal on or after 5 Aug 2026 and is reported to be limited to the first 1,00,000 applicants. Tamil Nadu bills come every two months, so halve your bill before comparing. <a class="text-link" href="../subsidy/">Read the subsidy guide</a></p>
+        <p class="note">You pay in full first; the central subsidy reaches your bank after inspection. The Tamil Nadu top-up needs PM Surya Ghar registration on or after 5 Aug 2026, reportedly for the first 1,00,000 applicants. <a class="text-link" href="../subsidy/">Subsidy guide</a></p>
       </div>
     </section>
 
-    <section class="band band--wash" aria-labelledby="h-home-plain">
+    <section class="band" aria-labelledby="h-home-plain">
       <div class="wrap">
-        <div class="band-head">
-          <h2 id="h-home-plain">Homes without the subsidy</h2>
-          <p class="lead">TOPCon 590 W panels at a lower base price. This suits a home that is not claiming the subsidy.</p>
-        </div>
+        <h2 id="h-home-plain">Homes without the subsidy</h2>
         <div class="table-scroll">
           <table>
-            <caption>Indicative prices. The final price is confirmed after the site visit.</caption>
+            <caption>Indicative prices.</caption>
             <thead>
               <tr>
                 <th scope="col">System</th>
@@ -158,7 +185,7 @@
               </tr>
               <tr>
                 <th scope="row">5 to 10 kW</th>
-                <td>TOPCon, sized on the site visit</td>
+                <td>TOPCon, sized on the visit</td>
                 <td class="num">₹3,00,000 to ₹5,00,000</td>
               </tr>
             </tbody>
@@ -167,15 +194,15 @@
       </div>
     </section>
 
-    <section class="band" aria-labelledby="h-business">
+    <section class="band band--wash" aria-labelledby="h-business">
       <div class="wrap">
         <div class="band-head">
           <h2 id="h-business">Shops, offices and factories</h2>
-          <p class="lead">Commercial systems from 5 to 95 kW. Each comes with a real-time monitoring dashboard and a dedicated account manager.</p>
+          <p class="lead">With a monitoring dashboard and an account manager.</p>
         </div>
         <div class="table-scroll">
           <table>
-            <caption>Indicative price bands. Your quote depends on the roof, structure and load.</caption>
+            <caption>Indicative. Depends on roof, structure and load.</caption>
             <thead>
               <tr>
                 <th scope="col">System size</th>
@@ -198,59 +225,89 @@
             </tbody>
           </table>
         </div>
-        <p class="note">Businesses get no cash subsidy. They can claim accelerated depreciation instead: 40% of the system cost written off against profit in the first year, and the rest in later years. The tax effect depends on your business, so check with your accountant. <a class="text-link" href="../commercial-solar/">Solar for businesses</a></p>
+        <p class="note">No cash subsidy for businesses. Accelerated depreciation writes off 40% of the cost in year one; ask your accountant. <a class="text-link" href="../commercial-solar/">Solar for businesses</a></p>
       </div>
     </section>
 
-    <section class="band band--wash" aria-labelledby="h-farm">
+    <section class="band" aria-labelledby="h-farm">
       <div class="wrap duo">
         <div class="prose">
           <h2 id="h-farm">Farms are priced after a survey</h2>
-          <p>A solar pump depends on the well or borewell, the pump size and how many hours of water you need. We cannot fix a price for that from a table.</p>
-          <p>Our engineer visits the farm for free, then gives you a quote with the PM-KUSUM share worked out. Under PM-KUSUM the central government pays 30% of the benchmark cost and the state at least 30%. We confirm the exact farmer share for Tamil Nadu on the visit.</p>
+          <p>Pumps depend on your well and water hours. We quote after a free visit.</p>
+          <dl class="facts">
+            <div><dt>PM-KUSUM central share</dt><dd>30%</dd></div>
+            <div><dt>State share</dt><dd>30% or more</dd></div>
+          </dl>
+          <p class="hint">Your exact farmer share is confirmed on the visit.</p>
           <p><a class="text-link" href="../agricultural-solar/">Solar for farms</a></p>
         </div>
-        <figure class="photo"><img src="../assets/photos/farm.webp" alt="Illustration of a ground-mounted solar array beside a small pump house and paddy fields" width="2000" height="1131" loading="lazy"><figcaption>Illustration.</figcaption></figure>
+        <figure class="compare" data-compare>
+          <img src="../assets/scenes/farm-before.webp" alt="Illustration of a paddy farm and pump house with a dry channel" width="2000" height="1131" loading="lazy">
+          <img src="../assets/scenes/farm-after.webp" alt="Illustration of the same farm with a ground solar array and water flowing in the channel" width="2000" height="1131" loading="lazy">
+          <input type="range" min="0" max="100" value="50" aria-label="Slide to compare the farm without and with a solar pump">
+          <figcaption><span>Before</span><span>After. Illustration.</span></figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="band" aria-labelledby="h-included">
+    <section class="band band--wash" aria-labelledby="h-included">
       <div class="wrap">
-        <div class="band-head">
-          <h2 id="h-included">What every quote includes</h2>
-          <p class="lead">The price on your quote is the price you pay. There are no hidden costs added later.</p>
-        </div>
+        <h2 id="h-included">Every quote includes, no hidden costs</h2>
         <ul class="points">
-          <li><b>The full system</b>Panels, inverter, mounting structure, wiring and installation.</li>
-          <li><b>Net metering</b>We complete the TNPDCL net-metering formalities so you get credit for units you export.</li>
-          <li><b>Subsidy paperwork</b>We handle the PM Surya Ghar subsidy paperwork, at no extra charge.</li>
-          <li><b>Government fees and permits</b>Included in the price, not billed separately.</li>
-          <li><b>Transport and logistics</b>Getting the panels and equipment to your site is covered.</li>
+          <li><b>The full system</b>Panels, inverter, structure, wiring, installation.</li>
+          <li><b>Net metering</b>TNPDCL formalities.</li>
+          <li><b>Subsidy paperwork</b>At no extra charge.</li>
+          <li><b>Fees and permits</b>Government fees included.</li>
+          <li><b>Transport</b>Delivery to your site.</li>
         </ul>
       </div>
     </section>
 
-    <section class="band band--wash" aria-labelledby="h-factors">
-      <div class="wrap">
+    <section class="band" aria-labelledby="h-factors">
+      <div class="wrap duo">
         <div class="band-head">
           <h2 id="h-factors">What changes the price</h2>
-          <p class="lead">Two homes with the same bill can get different quotes. These are the main reasons.</p>
+          <ul class="points">
+            <li><b>Size</b>More kW, more power.</li>
+            <li><b>Panels</b>Bifacial or TOPCon.</li>
+            <li><b>Roof</b>Type, height and access.</li>
+            <li><b>Inverter</b>Branded, 5 to 10 year warranty.</li>
+          </ul>
+          <p class="note">All prices are indicative and vary with roof type and site conditions. <a class="text-link" href="../solar-calculator/">Estimate your savings</a></p>
         </div>
-        <ul class="points">
-          <li><b>System size</b>A bigger system, measured in kW, costs more but makes more electricity.</li>
-          <li><b>Panel type</b>Bifacial and TOPCon panels differ in price and output. We show which panels are in your quote.</li>
-          <li><b>Roof and installation</b>Roof type, height, access and the structure needed all affect the work. Flat roofs and ground mounts can be priced differently.</li>
-          <li><b>Inverter</b>Branded inverters differ in price and carry 5 to 10 years of warranty. Your quote names the inverter.</li>
-        </ul>
-        <p class="note">All prices on this page are indicative. They vary with roof type and site conditions. Your quote, with the subsidy worked out, comes after the free site visit. <a class="text-link" href="../solar-calculator/">Estimate your savings</a></p>
+        <figure class="photo"><img src="../assets/scenes/inverter.webp" alt="Illustration of a wall-mounted solar inverter" width="2000" height="1131" loading="lazy"><figcaption>Illustration.</figcaption></figure>
       </div>
     </section>
+
+    <script type="module">
+      // Home size picker. Amounts match the table below; update both together.
+      const SIZES = {
+        2: { price: 160000, central: 60000, state: 10000, bill: '₹1,500 to ₹2,000' },
+        3: { price: 220000, central: 78000, state: 22000, bill: '₹2,500 to ₹3,500' },
+        5: { price: 340000, central: 78000, state: 22000, bill: '₹4,500 to ₹6,000' },
+      };
+      const rs = (n) => `₹${n.toLocaleString('en-IN')}`;
+      const box = document.querySelector('[data-picker]');
+      const out = (k) => box.querySelector(`[data-out="${k}"]`);
+      const buttons = box.querySelectorAll('[data-kw]');
+      buttons.forEach((b) => b.addEventListener('click', () => {
+        const s = SIZES[b.dataset.kw];
+        buttons.forEach((o) => {
+          o.setAttribute('aria-pressed', String(o === b));
+          o.classList.toggle('btn--ghost', o !== b);
+        });
+        out('price').textContent = rs(s.price);
+        out('sub').textContent = rs(s.central + s.state);
+        out('cost').textContent = rs(s.price - s.central - s.state);
+        out('bill').textContent = `Indicative. Suits a monthly bill of about ${s.bill}.`;
+      }));
+    </script>
 
     <section class="band band--ink" aria-labelledby="h-cta">
       <div class="wrap cta">
         <div class="band-head">
           <h2 id="h-cta">Get a price for your roof</h2>
-          <p>Our engineer visits, checks your roof and past bills, and gives you a clear quote with the subsidy worked out. The visit is free.</p>
+          <p>A free visit: our engineer checks your roof and bills, then quotes with the subsidy worked out.</p>
         </div>
         <div class="actions">
           <a class="btn" href="../contact/">Book a free site visit <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>

@@ -17,9 +17,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wdth,wght@75..125,100..800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="../../assets/logo-mark.png">
-  <link rel="stylesheet" href="../../site.css?v=6">
-  <link rel="stylesheet" href="../../page.css?v=6">
-  <script type="module" src="../../site.js?v=6"></script>
+  <link rel="stylesheet" href="../../site.css?v=11">
+  <link rel="stylesheet" href="../../page.css?v=11">
+  <script type="module" src="../../site.js?v=11"></script>
   <style>
     caption { caption-side: bottom; padding: 0.7rem 1rem; text-align: left; font-size: 0.9rem; color: var(--muted); border-top: 1px solid var(--line); }
     tbody th small { display: block; color: var(--muted); font-size: 0.85rem; }
@@ -66,40 +66,70 @@
   </header>
 
   <main id="main">
-    <section class="page-hero" aria-labelledby="h1">
+    <section class="page-hero page-hero--full" aria-labelledby="h1">
+      <img class="page-hero__img" src="../../assets/scenes/roof.webp" alt="மொட்டை மாடியில் சோலார் பேனல்களைப் பொருத்தும் நீலச் சீருடை அணிந்த இரண்டு தொழில்நுட்பப் பணியாளர்களின் மாதிரிப் படம்" width="2000" height="1131" fetchpriority="high">
       <div class="wrap">
         <p class="crumbs"><a href="../">முகப்பு</a> / விலைகள்</p>
         <h1 id="h1">சோலார் விலைகள், வெளிப்படையாக எழுத்தில்</h1>
-        <p class="lead">இவை வீடுகளுக்கும் வணிகங்களுக்குமான எங்கள் தோராய விலைகள். ஒவ்வொரு விலைக்கும் அருகில் வீட்டு மானியம் காட்டப்பட்டுள்ளது. உங்கள் இறுதி விலை உங்கள் கூரையையும் இடத்தையும் பொறுத்தது. இலவச நேரடி ஆய்வுக்குப் பிறகு அதை உறுதி செய்கிறோம்.</p>
+        <p class="lead">வீடுகளுக்கும் வணிகங்களுக்குமான தோராய விலைகள். இலவச நேரடி ஆய்வுக்குப் பிறகு உறுதி செய்கிறோம்.</p>
         <div class="actions">
           <a class="btn" href="../contact/">இலவச நேரடி ஆய்வுக்குப் பதிவு செய்யுங்கள் <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
-          <a class="btn btn--ghost" data-wa="Hi TN Solar Solution, I would like a price for a solar system." href="https://wa.me/916374078085">WhatsApp-ல் விலை கேளுங்கள் <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+          <a class="btn btn--ghost" data-wa="Hi TN Solar Solution, I would like a price for a solar system." href="https://wa.me/916374078085">WhatsApp-ல் கேளுங்கள் <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
         </div>
       </div>
     </section>
 
-    <section class="band" aria-labelledby="h-home-subsidy">
+    <section class="band" aria-labelledby="h-pick">
+      <div class="wrap duo">
+        <div class="card" data-picker>
+          <div class="band-head">
+            <h2 id="h-pick">உங்கள் வீட்டுக்கான அளவைத் தேர்ந்தெடுங்கள்</h2>
+          </div>
+          <div class="actions" role="group" aria-label="சிஸ்டம் அளவு" style="margin-top: 1rem">
+            <button type="button" class="btn btn--plain btn--ghost" data-kw="2" aria-pressed="false">2 kW</button>
+            <button type="button" class="btn btn--plain" data-kw="3" aria-pressed="true">3 kW</button>
+            <button type="button" class="btn btn--plain btn--ghost" data-kw="5" aria-pressed="false">5 kW</button>
+          </div>
+          <div aria-live="polite" style="margin-top: 1.5rem">
+            <dl class="facts">
+              <div><dt>விலை</dt><dd data-out="price">₹2,20,000</dd></div>
+              <div><dt>இரண்டு மானியங்களும், அதிகபட்சம்</dt><dd data-out="sub">₹1,00,000</dd></div>
+              <div><dt>நீங்கள் கட்டுவது, மதிப்பீடு</dt><dd data-out="cost">₹1,20,000</dd></div>
+            </dl>
+            <p class="hint" data-out="bill" style="margin-top: 1rem">தோராய விலை. மாத மின் கட்டணம் சுமார் ₹2,500 முதல் ₹3,500 வரை உள்ள வீட்டுக்குப் பொருந்தும்.</p>
+          </div>
+        </div>
+        <figure class="compare" data-compare>
+          <img src="../../assets/home-before.webp" alt="சோலார் பேனல்கள் இல்லாத, இரண்டு மாடி தமிழ்நாட்டு வீட்டின் மாதிரிப் படம்" width="2400" height="1358" loading="lazy">
+          <img src="../../assets/home-after.webp" alt="அதே வீட்டின் கூரையில் சோலார் பேனல்கள் உள்ள மாதிரிப் படம்" width="2400" height="1358" loading="lazy">
+          <input type="range" min="0" max="100" value="50" aria-label="சோலார் பேனல்கள் இல்லாமலும் உள்ளதுமாக வீட்டை ஒப்பிட நகர்த்துங்கள்">
+          <figcaption><span>முன்பு</span><span>பின்பு. மாதிரிப் படம்.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band band--wash" aria-labelledby="h-home-subsidy">
       <div class="wrap">
         <div class="band-head">
           <h2 id="h-home-subsidy">மானியத்துடன் வீடுகளுக்கு</h2>
-          <p class="lead">இருபக்க (bifacial) 540 W பேனல்கள். வீடுகள் மத்திய அரசின் PM Surya Ghar (பிரதமரின் சூரிய வீடு இலவச மின்சாரத் திட்டம்) மானியத்தையும், G.O. 102 (தமிழ்நாடு அரசாணை) படி தமிழ்நாடு கூடுதல் மானியத்தையும் பெறலாம். மத்திய மானியம், பொருத்துதலும் ஆய்வுச் சோதனையும் முடிந்த பிறகு உங்கள் வங்கிக் கணக்கில் வரும். அதனால் முதலில் முழு விலையையும் நீங்கள் கட்ட வேண்டும்.</p>
+          <p class="lead">இருபக்க (bifacial) 540 W பேனல்கள். PM Surya Ghar மானியமும் G.O. 102 கூடுதல் மானியமும்.</p>
         </div>
         <div class="table-scroll">
           <table>
-            <caption>தோராய விலைகள். மானியத் தொகைகள் தற்போதைய திட்டங்களின்படி உள்ளன, இலவச நேரடி ஆய்வின்போது உறுதி செய்யப்படும். மின் கட்டண வரம்புகள் மாதத்துக்கான மதிப்பீடுகள்.</caption>
+            <caption>தோராய விலைகள். மானியங்கள் நேரடி ஆய்வில் உறுதி செய்யப்படும். தமிழ்நாட்டில் மின் கட்டணம் இரண்டு மாதத்துக்கு ஒருமுறை வருகிறது: உங்கள் கட்டணத்தைப் பாதியாக்கிப் பாருங்கள்.</caption>
             <thead>
               <tr>
                 <th scope="col">சிஸ்டம்</th>
                 <th scope="col" class="num">விலை</th>
                 <th scope="col" class="num">மத்திய மானியம், அதிகபட்சம்</th>
-                <th scope="col" class="num">தமிழ்நாடு கூடுதல் மானியம், அதிகபட்சம்</th>
-                <th scope="col" class="num">இரண்டு மானியங்களுக்கும் பிறகு நீங்கள் கட்டுவது, மதிப்பீடு</th>
-                <th scope="col">பொருந்தும் மாத மின் கட்டணம், சுமார்</th>
+                <th scope="col" class="num">தமிழ்நாடு, அதிகபட்சம்</th>
+                <th scope="col" class="num">நீங்கள் கட்டுவது, மதிப்பீடு</th>
+                <th scope="col">மாத மின் கட்டணம்</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <th scope="row">2 kW<small>4 × 540 W பேனல்கள்</small></th>
+                <th scope="row">2 kW<small>4 × 540 W</small></th>
                 <td class="num">₹1,60,000</td>
                 <td class="num">₹60,000</td>
                 <td class="num">₹10,000</td>
@@ -107,7 +137,7 @@
                 <td>₹1,500 முதல் ₹2,000 வரை</td>
               </tr>
               <tr class="pick">
-                <th scope="row">3 kW<small>6 × 540 W பேனல்கள். நாங்கள் அதிகம் பொருத்தும் அளவு.</small></th>
+                <th scope="row">3 kW<small>6 × 540 W. அதிகம் தேர்வு செய்யப்படுவது.</small></th>
                 <td class="num">₹2,20,000</td>
                 <td class="num">₹78,000</td>
                 <td class="num">₹22,000</td>
@@ -115,7 +145,7 @@
                 <td>₹2,500 முதல் ₹3,500 வரை</td>
               </tr>
               <tr>
-                <th scope="row">5 kW<small>9 × 540 W பேனல்கள். AC, EV சார்ஜிங்குக்கும் இடம் உண்டு.</small></th>
+                <th scope="row">5 kW<small>9 × 540 W. AC, EV-க்கும் இடம் உண்டு.</small></th>
                 <td class="num">₹3,40,000</td>
                 <td class="num">₹78,000</td>
                 <td class="num">₹22,000</td>
@@ -125,19 +155,16 @@
             </tbody>
           </table>
         </div>
-        <p class="note">மத்திய மானியம் 3 kW-க்கு மேல் உயராது. அதனால் 5 kW வீட்டுக்கும், 3 kW வீட்டுக்குக் கிடைக்கும் அதே மொத்தம் ₹1,00,000 தான் கிடைக்கும். தமிழ்நாடு கூடுதல் மானியம், 5 ஆகஸ்ட் 2026 அன்றோ அதற்குப் பிறகோ PM Surya Ghar இணையதளத்தில் (portal) பதிவு செய்த வீடுகளுக்கு உரியது. இது முதல் 1,00,000 விண்ணப்பதாரர்களுக்கு மட்டுமே என்று கூறப்படுகிறது. தமிழ்நாட்டில் மின் கட்டணம் இரண்டு மாதத்துக்கு ஒருமுறை வருகிறது. அதனால் ஒப்பிடுவதற்கு முன் உங்கள் கட்டணத்தைப் பாதியாக்கிப் பாருங்கள். <a class="text-link" href="../subsidy/">மானிய வழிகாட்டியைப் படியுங்கள்</a></p>
+        <p class="note">முதலில் முழு விலையையும் நீங்கள் கட்டுவீர்கள், ஆய்வுச் சோதனைக்குப் பிறகு மத்திய மானியம் உங்கள் வங்கிக் கணக்கில் வரும். தமிழ்நாடு கூடுதல் மானியம் பெற, 5 ஆகஸ்ட் 2026 அன்றோ அதற்குப் பிறகோ PM Surya Ghar-ல் பதிவு செய்திருக்க வேண்டும், இது முதல் 1,00,000 விண்ணப்பதாரர்களுக்கு மட்டுமே என்று கூறப்படுகிறது. <a class="text-link" href="../subsidy/">மானிய வழிகாட்டி</a></p>
       </div>
     </section>
 
-    <section class="band band--wash" aria-labelledby="h-home-plain">
+    <section class="band" aria-labelledby="h-home-plain">
       <div class="wrap">
-        <div class="band-head">
-          <h2 id="h-home-plain">மானியம் இல்லாமல் வீடுகளுக்கு</h2>
-          <p class="lead">குறைந்த அடிப்படை விலையில் TOPCon 590 W பேனல்கள். மானியம் கோராத வீட்டுக்கு இது பொருந்தும்.</p>
-        </div>
+        <h2 id="h-home-plain">மானியம் இல்லாமல் வீடுகளுக்கு</h2>
         <div class="table-scroll">
           <table>
-            <caption>தோராய விலைகள். இறுதி விலை நேரடி ஆய்வுக்குப் பிறகு உறுதி செய்யப்படும்.</caption>
+            <caption>தோராய விலைகள்.</caption>
             <thead>
               <tr>
                 <th scope="col">சிஸ்டம்</th>
@@ -158,7 +185,7 @@
               </tr>
               <tr>
                 <th scope="row">5 முதல் 10 kW</th>
-                <td>TOPCon, அளவு நேரடி ஆய்வில் முடிவு செய்யப்படும்</td>
+                <td>TOPCon, அளவு நேரடி ஆய்வில் முடிவாகும்</td>
                 <td class="num">₹3,00,000 முதல் ₹5,00,000 வரை</td>
               </tr>
             </tbody>
@@ -167,15 +194,15 @@
       </div>
     </section>
 
-    <section class="band" aria-labelledby="h-business">
+    <section class="band band--wash" aria-labelledby="h-business">
       <div class="wrap">
         <div class="band-head">
           <h2 id="h-business">கடைகள், அலுவலகங்கள், தொழிற்சாலைகள்</h2>
-          <p class="lead">5 முதல் 95 kW வரை வணிக சிஸ்டங்கள். ஒவ்வொன்றுடனும் நேரலை கண்காணிப்பு டாஷ்போர்டும், உங்களுக்கென்று ஒரு தனி கணக்கு மேலாளரும் உண்டு.</p>
+          <p class="lead">நேரலை கண்காணிப்பு டாஷ்போர்டும், உங்களுக்கென்று ஒரு கணக்கு மேலாளரும் உண்டு.</p>
         </div>
         <div class="table-scroll">
           <table>
-            <caption>தோராய விலை வரம்புகள். உங்கள் விலைப்புள்ளி கூரை, ஸ்ட்ரக்சர், மின் சுமை ஆகியவற்றைப் பொறுத்தது.</caption>
+            <caption>தோராய விலைகள். கூரை, ஸ்ட்ரக்சர், மின் சுமையைப் பொறுத்து மாறும்.</caption>
             <thead>
               <tr>
                 <th scope="col">சிஸ்டம் அளவு</th>
@@ -198,59 +225,89 @@
             </tbody>
           </table>
         </div>
-        <p class="note">வணிகங்களுக்கு ரொக்க மானியம் இல்லை. அதற்குப் பதிலாக விரைவுத் தேய்மானம் (accelerated depreciation) கோரலாம்: சிஸ்டம் விலையில் 40% முதல் ஆண்டிலேயே லாபத்தில் கழித்துக்கொள்ளலாம், மீதியை அடுத்தடுத்த ஆண்டுகளில். வரி விளைவு உங்கள் வணிகத்தைப் பொறுத்தது. அதனால் உங்கள் ஆடிட்டரிடம் கேட்டுக்கொள்ளுங்கள். <a class="text-link" href="../commercial-solar/">வணிகங்களுக்கான சோலார்</a></p>
+        <p class="note">வணிகங்களுக்கு ரொக்க மானியம் இல்லை. விரைவுத் தேய்மானம் (accelerated depreciation) மூலம் விலையில் 40% முதல் ஆண்டிலேயே லாபத்தில் கழித்துக்கொள்ளலாம்; உங்கள் ஆடிட்டரிடம் கேட்டுக்கொள்ளுங்கள். <a class="text-link" href="../commercial-solar/">வணிகங்களுக்கான சோலார்</a></p>
       </div>
     </section>
 
-    <section class="band band--wash" aria-labelledby="h-farm">
+    <section class="band" aria-labelledby="h-farm">
       <div class="wrap duo">
         <div class="prose">
           <h2 id="h-farm">விவசாய நிலங்களுக்கு, இட ஆய்வுக்குப் பிறகே விலை</h2>
-          <p>சோலார் பம்ப் விலை, கிணறு அல்லது ஆழ்துளைக் கிணறு, பம்ப் அளவு, உங்களுக்கு எத்தனை மணி நேரம் தண்ணீர் தேவை என்பதைப் பொறுத்தது. அதனால் ஒரு அட்டவணையைப் பார்த்து விலையை நிர்ணயிக்க முடியாது.</p>
-          <p>எங்கள் பொறியாளர் இலவசமாக உங்கள் நிலத்துக்கு வந்து பார்ப்பார். பிறகு PM-KUSUM (விவசாயிகளுக்கான சோலார் பம்ப் திட்டம்) பங்கைக் கணக்கிட்டு விலைப்புள்ளி தருவார். PM-KUSUM திட்டத்தில், அரசு நிர்ணயித்த அடிப்படை விலையில் (benchmark cost) 30% மத்திய அரசு செலுத்தும். மாநில அரசு குறைந்தது 30% செலுத்தும். தமிழ்நாட்டில் விவசாயி பங்கு சரியாக எவ்வளவு என்பதை நேரடி ஆய்வின்போது உறுதி செய்கிறோம்.</p>
+          <p>பம்ப் விலை உங்கள் கிணற்றையும், எத்தனை மணி நேரம் தண்ணீர் தேவை என்பதையும் பொறுத்தது. இலவச நேரடி ஆய்வுக்குப் பிறகு விலைப்புள்ளி தருகிறோம்.</p>
+          <dl class="facts">
+            <div><dt>PM-KUSUM மத்திய பங்கு</dt><dd>30%</dd></div>
+            <div><dt>மாநில பங்கு</dt><dd>30% அல்லது அதற்கு மேல்</dd></div>
+          </dl>
+          <p class="hint">உங்கள் விவசாயி பங்கு சரியாக எவ்வளவு என்பதை நேரடி ஆய்வில் உறுதி செய்கிறோம்.</p>
           <p><a class="text-link" href="../agricultural-solar/">விவசாய நிலங்களுக்கான சோலார்</a></p>
         </div>
-        <figure class="photo"><img src="../../assets/photos/farm.webp" alt="சிறிய பம்ப் அறை, நெல் வயல்கள் அருகே தரையில் பொருத்தப்பட்ட சோலார் பேனல்களின் மாதிரிப் படம்" width="2000" height="1131" loading="lazy"><figcaption>மாதிரிப் படம்.</figcaption></figure>
+        <figure class="compare" data-compare>
+          <img src="../../assets/scenes/farm-before.webp" alt="வறண்ட வாய்க்காலுடன் நெல் வயலும் பம்ப் அறையும் உள்ள மாதிரிப் படம்" width="2000" height="1131" loading="lazy">
+          <img src="../../assets/scenes/farm-after.webp" alt="அதே வயலில் தரையில் பொருத்திய சோலார் பேனல்களும், வாய்க்காலில் ஓடும் தண்ணீரும் உள்ள மாதிரிப் படம்" width="2000" height="1131" loading="lazy">
+          <input type="range" min="0" max="100" value="50" aria-label="சோலார் பம்ப் இல்லாமலும் உள்ளதுமாக வயலை ஒப்பிட நகர்த்துங்கள்">
+          <figcaption><span>முன்பு</span><span>பின்பு. மாதிரிப் படம்.</span></figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="band" aria-labelledby="h-included">
+    <section class="band band--wash" aria-labelledby="h-included">
       <div class="wrap">
-        <div class="band-head">
-          <h2 id="h-included">ஒவ்வொரு விலைப்புள்ளியிலும் அடங்குவது</h2>
-          <p class="lead">விலைப்புள்ளியில் உள்ள விலைதான் நீங்கள் கட்டும் விலை. பின்னர் சேர்க்கப்படும் மறைமுகச் செலவு எதுவும் இல்லை.</p>
-        </div>
+        <h2 id="h-included">ஒவ்வொரு விலைப்புள்ளியிலும் அடங்குவது. மறைமுகச் செலவு எதுவும் இல்லை.</h2>
         <ul class="points">
-          <li><b>முழு சிஸ்டம்</b>பேனல்கள், இன்வர்ட்டர், பேனல் தாங்கு ஸ்ட்ரக்சர், வயரிங், பொருத்துதல்.</li>
-          <li><b>நெட் மீட்டரிங்</b>TNPDCL நெட் மீட்டரிங் நடைமுறைகளை நாங்களே முடித்துத் தருகிறோம். நீங்கள் மின் இணைப்புக்கு அனுப்பும் யூனிட்டுகளுக்குக் கட்டணத்தில் வரவு (கிரெடிட்) கிடைக்கும்.</li>
-          <li><b>மானிய ஆவணப் பணிகள்</b>PM Surya Ghar மானியத்துக்கான ஆவணப் பணிகளைக் கூடுதல் கட்டணம் இல்லாமல் நாங்களே கவனித்துக்கொள்கிறோம்.</li>
-          <li><b>அரசுக் கட்டணங்களும் அனுமதிகளும்</b>விலையிலேயே அடங்கும். தனியாக வசூலிக்கப்படாது.</li>
-          <li><b>போக்குவரத்தும் கொண்டு சேர்த்தலும்</b>பேனல்களையும் உபகரணங்களையும் உங்கள் இடத்துக்குக் கொண்டு வருவதும் இதில் அடங்கும்.</li>
+          <li><b>முழு சிஸ்டம்</b>பேனல்கள், இன்வர்ட்டர், ஸ்ட்ரக்சர், வயரிங், பொருத்துதல்.</li>
+          <li><b>நெட் மீட்டரிங்</b>TNPDCL நடைமுறைகள்.</li>
+          <li><b>மானிய ஆவணப் பணிகள்</b>கூடுதல் கட்டணம் இல்லாமல்.</li>
+          <li><b>அரசுக் கட்டணங்களும் அனுமதிகளும்</b>விலையிலேயே அடங்கும்.</li>
+          <li><b>போக்குவரத்து</b>உங்கள் இடத்துக்கே கொண்டு வருகிறோம்.</li>
         </ul>
       </div>
     </section>
 
-    <section class="band band--wash" aria-labelledby="h-factors">
-      <div class="wrap">
+    <section class="band" aria-labelledby="h-factors">
+      <div class="wrap duo">
         <div class="band-head">
           <h2 id="h-factors">விலையை மாற்றுபவை</h2>
-          <p class="lead">ஒரே அளவு மின் கட்டணம் உள்ள இரண்டு வீடுகளுக்கு வெவ்வேறு விலைப்புள்ளி வரலாம். அதற்கான முக்கியக் காரணங்கள் இவை.</p>
+          <ul class="points">
+            <li><b>அளவு</b>அதிக kW, அதிக மின்சாரம்.</li>
+            <li><b>பேனல்கள்</b>இருபக்க (bifacial) அல்லது TOPCon.</li>
+            <li><b>கூரை</b>வகை, உயரம், ஏறிச் செல்லும் வசதி.</li>
+            <li><b>இன்வர்ட்டர்</b>பிராண்டட், 5 முதல் 10 ஆண்டு உத்தரவாதம்.</li>
+          </ul>
+          <p class="note">எல்லா விலைகளும் தோராயமானவை. கூரை வகை, இட நிலைமைகளைப் பொறுத்து மாறும். <a class="text-link" href="../solar-calculator/">உங்கள் சேமிப்பைக் கணக்கிடுங்கள்</a></p>
         </div>
-        <ul class="points">
-          <li><b>சிஸ்டம் அளவு</b>kW-ல் அளக்கப்படும் சிஸ்டம் பெரியதானால் விலை அதிகம், ஆனால் மின்சாரமும் அதிகம் தயாரிக்கும்.</li>
-          <li><b>பேனல் வகை</b>இருபக்க (bifacial), TOPCon பேனல்கள் விலையிலும் உற்பத்தியிலும் வேறுபடும். உங்கள் விலைப்புள்ளியில் எந்தப் பேனல்கள் என்று காட்டுகிறோம்.</li>
-          <li><b>கூரையும் பொருத்துதலும்</b>கூரை வகை, உயரம், ஏறிச் செல்லும் வசதி, தேவையான ஸ்ட்ரக்சர் ஆகிய அனைத்தும் வேலையைப் பாதிக்கும். தட்டையான கூரைகளுக்கும் தரையில் பொருத்துவதற்கும் விலை மாறுபடலாம்.</li>
-          <li><b>இன்வர்ட்டர்</b>பிராண்டட் இன்வர்ட்டர்கள் விலையில் வேறுபடும், 5 முதல் 10 ஆண்டு உத்தரவாதத்துடன் வரும். உங்கள் விலைப்புள்ளியில் இன்வர்ட்டரின் பெயர் இருக்கும்.</li>
-        </ul>
-        <p class="note">இந்தப் பக்கத்தில் உள்ள எல்லா விலைகளும் தோராயமானவை. கூரை வகை, இட நிலைமைகளைப் பொறுத்து அவை மாறும். மானியம் கணக்கிடப்பட்ட உங்கள் விலைப்புள்ளி இலவச நேரடி ஆய்வுக்குப் பிறகு கிடைக்கும். <a class="text-link" href="../solar-calculator/">உங்கள் சேமிப்பைக் கணக்கிடுங்கள்</a></p>
+        <figure class="photo"><img src="../../assets/scenes/inverter.webp" alt="சுவரில் பொருத்திய சோலார் இன்வர்ட்டரின் மாதிரிப் படம்" width="2000" height="1131" loading="lazy"><figcaption>மாதிரிப் படம்.</figcaption></figure>
       </div>
     </section>
+
+    <script type="module">
+      // Home size picker. Amounts match the table below; update both together.
+      const SIZES = {
+        2: { price: 160000, central: 60000, state: 10000, bill: '₹1,500 முதல் ₹2,000 வரை' },
+        3: { price: 220000, central: 78000, state: 22000, bill: '₹2,500 முதல் ₹3,500 வரை' },
+        5: { price: 340000, central: 78000, state: 22000, bill: '₹4,500 முதல் ₹6,000 வரை' },
+      };
+      const rs = (n) => `₹${n.toLocaleString('en-IN')}`;
+      const box = document.querySelector('[data-picker]');
+      const out = (k) => box.querySelector(`[data-out="${k}"]`);
+      const buttons = box.querySelectorAll('[data-kw]');
+      buttons.forEach((b) => b.addEventListener('click', () => {
+        const s = SIZES[b.dataset.kw];
+        buttons.forEach((o) => {
+          o.setAttribute('aria-pressed', String(o === b));
+          o.classList.toggle('btn--ghost', o !== b);
+        });
+        out('price').textContent = rs(s.price);
+        out('sub').textContent = rs(s.central + s.state);
+        out('cost').textContent = rs(s.price - s.central - s.state);
+        out('bill').textContent = `தோராய விலை. மாத மின் கட்டணம் சுமார் ${s.bill} உள்ள வீட்டுக்குப் பொருந்தும்.`;
+      }));
+    </script>
 
     <section class="band band--ink" aria-labelledby="h-cta">
       <div class="wrap cta">
         <div class="band-head">
           <h2 id="h-cta">உங்கள் கூரைக்கான விலையைப் பெறுங்கள்</h2>
-          <p>எங்கள் பொறியாளர் நேரில் வந்து உங்கள் கூரையையும் பழைய மின் கட்டணங்களையும் பார்ப்பார். மானியம் கணக்கிடப்பட்ட தெளிவான விலைப்புள்ளி தருவார். இந்த ஆய்வு இலவசம்.</p>
+          <p>இலவச நேரடி ஆய்வு: எங்கள் பொறியாளர் உங்கள் கூரையையும் மின் கட்டணங்களையும் பார்ப்பார். பிறகு மானியம் கணக்கிடப்பட்ட விலைப்புள்ளி தருவார்.</p>
         </div>
         <div class="actions">
           <a class="btn" href="../contact/">இலவச நேரடி ஆய்வுக்குப் பதிவு செய்யுங்கள் <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>

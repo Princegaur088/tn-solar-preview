@@ -17,9 +17,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wdth,wght@75..125,100..800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="../assets/logo-mark.png">
-  <link rel="stylesheet" href="../site.css?v=6">
-  <link rel="stylesheet" href="../page.css?v=6">
-  <script type="module" src="../site.js?v=6"></script>
+  <link rel="stylesheet" href="../site.css?v=11">
+  <link rel="stylesheet" href="../page.css?v=11">
+  <script type="module" src="../site.js?v=11"></script>
   <style>
     /* Keep dt before dd in the markup, show the number above its label. */
     .facts > div { display: flex; flex-direction: column-reverse; gap: 0.35rem; }
@@ -66,12 +66,12 @@
   </header>
 
   <main id="main">
-    <section class="page-hero page-hero--photo" aria-labelledby="h1">
-      <img class="page-hero__img" src="../assets/home-after.webp" alt="" width="2400" height="1357" fetchpriority="high">
+    <section class="page-hero page-hero--full" aria-labelledby="h1">
+      <img class="page-hero__img" src="../assets/scenes/roof.webp" alt="Illustration of two technicians in navy uniforms fixing solar panels on a flat terrace." width="2000" height="1131" fetchpriority="high">
       <div class="wrap">
         <p class="crumbs"><a href="../">Home</a> / About us</p>
         <h1 id="h1">A women-led solar company from Perambalur</h1>
-        <p class="lead">TN Solar Solution was founded and is led by women entrepreneurs. We design and install rooftop solar for homes, businesses and farms across Tamil Nadu.</p>
+        <p class="lead">We design and install rooftop solar for homes, businesses and farms across Tamil Nadu.</p>
         <div class="actions">
           <a class="btn" href="../contact/">Book a free site visit <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
           <a class="btn btn--ghost" data-wa="Hi TN Solar Solution, I would like to know more about your company." href="https://wa.me/916374078085">Chat on WhatsApp <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
@@ -79,100 +79,79 @@
       </div>
     </section>
 
-    <section class="band" aria-labelledby="h-who">
-      <div class="wrap duo">
-        <div class="prose">
-          <h2 id="h-who">Who we are</h2>
-          <p>We are a rooftop solar installer based in Perambalur. Women entrepreneurs started the company, and women lead it today.</p>
-          <p>Our work is simple to describe. We visit your roof, design a system that fits your bills, install it, and handle the subsidy and net-metering paperwork with TNPDCL.</p>
-          <h3>Our mission</h3>
-          <p>To bring clean solar power to more homes, shops and farms in Tamil Nadu, with systems that are affordable, efficient and sustainable, and to help communities become more energy independent.</p>
-        </div>
-        <figure class="photo">
-          <img src="../assets/photos/home-blue.webp" alt="A Tamil Nadu house with a blue wall and solar panels on its flat roof." width="2000" height="1131" loading="lazy">
-          <figcaption>Illustration.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="band band--wash" aria-labelledby="h-women">
-      <div class="wrap">
-        <div class="band-head">
-          <h2 id="h-women">Women in solar</h2>
-          <p class="lead">As a women-led company, we are committed to training, employment and mentorship for women in solar.</p>
-        </div>
-        <ul class="points">
-          <li><b>Training</b>Teaching women the technical skills of solar work.</li>
-          <li><b>Employment</b>Creating jobs for women in solar.</li>
-          <li><b>Mentorship</b>Supporting women as they grow into leadership roles in the sector.</li>
-        </ul>
-      </div>
-    </section>
-
     <section class="band" aria-labelledby="h-work">
       <div class="wrap">
         <div class="band-head">
-          <h2 id="h-work">What working with us looks like</h2>
-          <p class="lead">One team handles the whole job, from the first roof visit to the net meter. You do not need to chase separate contractors.</p>
+          <h2 id="h-work">What we do, roof to net meter</h2>
+          <p class="lead">Drag the slider to see a home before and after solar.</p>
         </div>
+        <figure class="compare" data-compare>
+          <img src="../assets/home-before.webp" alt="Illustration of a two-storey Tamil Nadu home with a bare flat roof." width="2400" height="1357" loading="lazy">
+          <img src="../assets/home-after.webp" alt="The same home with rows of dark solar panels across its roof." width="2400" height="1357" loading="lazy">
+          <input type="range" min="0" max="100" value="50" aria-label="Compare the home before and after rooftop solar">
+          <figcaption><span>Before</span><span>Illustration.</span><span>After</span></figcaption>
+        </figure>
         <ol class="process">
-          <li><h3>Free site survey</h3><p>An engineer studies your roof and your past electricity bills.</p></li>
-          <li><h3>Design and quote</h3><p>You get a system design, a clear price, the subsidy worked out and an estimate of your savings.</p></li>
-          <li><h3>Installation</h3><p>Home systems usually go up within 5 to 14 days of the deposit, depending on size.</p></li>
-          <li><h3>Subsidy and net metering</h3><p>We complete the TNPDCL net-metering and PM Surya Ghar formalities for you.</p></li>
+          <li><h3>Free site survey</h3><p>An engineer checks your roof and past bills.</p></li>
+          <li><h3>Design and quote</h3><p>A clear price, with subsidy and savings worked out.</p></li>
+          <li><h3>Installation</h3><p>Usually 5 to 14 days from deposit for homes.</p></li>
+          <li><h3>Subsidy and net metering</h3><p>We file the TNPDCL and PM Surya Ghar paperwork.</p></li>
         </ol>
-        <ul class="points">
-          <li><b>Quality components</b>TOPCon and bifacial panels from reputed brands, branded inverters, Polycab wiring and proper earthing.</li>
-          <li><b>Local support</b>A local team handles service after installation, including the annual health check.</li>
-        </ul>
       </div>
     </section>
 
     <section class="band band--wash" aria-labelledby="h-record">
       <div class="wrap">
-        <div class="band-head">
-          <h2 id="h-record">Our track record</h2>
-          <p class="lead">These numbers come from our list of completed installations. The most common size is 3 kW.</p>
-        </div>
+        <h2 id="h-record">Our track record</h2>
         <dl class="facts">
           <div><dt>Installations</dt><dd>178</dd></div>
-          <div><dt>Total capacity installed</dt><dd>647.24 kW</dd></div>
-          <div><dt>Districts covered</dt><dd>32</dd></div>
+          <div><dt>Total capacity</dt><dd>647.24 kW</dd></div>
+          <div><dt>Districts</dt><dd>32</dd></div>
         </dl>
-        <p class="hint">31 districts in Tamil Nadu plus Karaikal. Vellore, Perambalur and Chennai have the most installations.</p>
-        <p><a class="text-link" href="../projects/">See the full project list by district</a></p>
+        <p class="hint">From our list of completed installations: 31 Tamil Nadu districts plus Karaikal. Most are 3 kW homes.</p>
+        <p><a class="text-link" href="../projects/">See projects by district</a></p>
       </div>
     </section>
 
-    <section class="band" aria-labelledby="h-certs">
-      <div class="wrap">
+    <section class="band" aria-labelledby="h-women">
+      <div class="wrap duo">
         <div class="band-head">
-          <h2 id="h-certs">Certifications and what they mean for you</h2>
-          <p class="lead">These are the approvals and standards we work under.</p>
-        </div>
-        <ul class="points">
-          <li><b>MNRE approved</b>MNRE is the Ministry of New and Renewable Energy, the national ministry that runs India's rooftop solar programmes.</li>
-          <li><b>PM Surya Ghar empanelled vendor</b>Empanelment means eligible home customers can claim the PM Surya Ghar subsidy when we install their system.</li>
-          <li><b>ISO 9001:2015</b>ISO 9001:2015 is an international standard for quality management.</li>
-          <li><b>ALMM-compliant panels</b>ALMM is the government's list of approved solar panel models, and the panels we fit are on it.</li>
-        </ul>
-        <p class="note">Subsidy amounts depend on current government schemes and your eligibility. We confirm yours on the free site visit. <a href="../subsidy/">Read the subsidy guide</a>.</p>
-      </div>
-    </section>
-
-    <section class="band band--wash" aria-labelledby="h-office">
-      <div class="wrap duo duo--top">
-        <div class="prose">
-          <h2 id="h-office">Our office</h2>
-          <p>Our office is in Perambalur. We work across Tamil Nadu and come to you for the site survey.</p>
-        </div>
-        <div class="card">
-          <ul class="contact-list">
-            <li><b>Address</b>111/A28, Perambalur, Tamil Nadu, India</li>
-            <li><b>Phone and WhatsApp</b><a href="tel:+916374078085">+91 63740 78085</a></li>
-            <li><b>Email</b><a href="mailto:office@tnsolarsolution.com">office@tnsolarsolution.com</a></li>
+          <h2 id="h-women">Founded and led by women</h2>
+          <p>Our mission is clean, affordable solar across Tamil Nadu, and more energy independence for its communities.</p>
+          <ul class="points">
+            <li><b>Training</b>Solar skills for women.</li>
+            <li><b>Employment</b>Solar jobs for women.</li>
+            <li><b>Mentorship</b>Support to grow into leadership.</li>
           </ul>
         </div>
+        <figure class="photo">
+          <img src="../assets/scenes/family.webp" alt="Illustration of a family at the gate of a two-storey home with solar panels on the roof." width="2000" height="1131" loading="lazy">
+          <figcaption>Illustration.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band band--wash" aria-labelledby="h-certs">
+      <div class="wrap">
+        <h2 id="h-certs">Approved and certified</h2>
+        <ul class="points">
+          <li><b>MNRE approved</b>Recognised by the national renewable energy ministry.</li>
+          <li><b>PM Surya Ghar empanelled vendor</b>Eligible home customers can claim the subsidy.</li>
+          <li><b>ISO 9001:2015</b>An international standard for quality management.</li>
+          <li><b>ALMM-compliant panels</b>Panel models on the government's approved list.</li>
+        </ul>
+        <p class="note">Subsidy depends on current schemes and your eligibility. We confirm yours on the free site visit. <a href="../subsidy/">Subsidy guide</a>.</p>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="h-office">
+      <div class="wrap">
+        <h2 id="h-office">Visit or call us</h2>
+        <ul class="points">
+          <li><b>Office</b>111/A28, Perambalur, Tamil Nadu, India</li>
+          <li><b>Phone and WhatsApp</b><a href="tel:+916374078085">+91 63740 78085</a></li>
+          <li><b>Email</b><a href="mailto:office@tnsolarsolution.com">office@tnsolarsolution.com</a></li>
+        </ul>
       </div>
     </section>
 
@@ -180,7 +159,7 @@
       <div class="wrap cta">
         <div class="band-head">
           <h2 id="h-cta">Find out what your roof can save</h2>
-          <p>Our engineer visits, checks your roof and past bills, and gives you a clear quote with the subsidy worked out. The visit is free.</p>
+          <p>Our engineer checks your roof and bills, then quotes with the subsidy worked out. The visit is free.</p>
         </div>
         <div class="actions">
           <a class="btn" href="../contact/">Book a free site visit <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>

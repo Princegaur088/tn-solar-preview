@@ -17,9 +17,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wdth,wght@75..125,100..800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="../assets/logo-mark.png">
-  <link rel="stylesheet" href="../site.css?v=6">
-  <link rel="stylesheet" href="../page.css?v=6">
-  <script type="module" src="../site.js?v=6"></script>
+  <link rel="stylesheet" href="../site.css?v=11">
+  <link rel="stylesheet" href="../page.css?v=11">
+  <script type="module" src="../site.js?v=11"></script>
   <style>
     .card h3 { font-size: 1.25rem; }
     .card > * + * { margin-top: 1rem; }
@@ -28,6 +28,8 @@
     .status a { font-weight: 600; color: var(--brand); text-underline-offset: 0.25em; }
     .points a { color: var(--brand); font-weight: 600; text-underline-offset: 0.25em; overflow-wrap: anywhere; }
     .points p + p { margin-top: 0.3rem; }
+    /* The picture only swaps in a phone crop; keep it out of the hero grid. */
+    .page-hero picture { display: contents; }
   </style>
 </head>
 <body>
@@ -69,11 +71,15 @@
   </header>
 
   <main id="main">
-    <section class="page-hero" aria-labelledby="h1">
+    <section class="page-hero page-hero--full" aria-labelledby="h1">
+      <picture>
+        <source media="(max-width: 600px)" srcset="../assets/scenes/home-dusk-phone.webp" width="905" height="1600">
+        <img class="page-hero__img" src="../assets/scenes/home-dusk.webp" alt="Illustration of a two-storey Tamil Nadu home at dusk, with solar panels on the roof and lit windows." width="2000" height="1131" fetchpriority="high">
+      </picture>
       <div class="wrap">
         <p class="crumbs"><a href="../">Home</a> / Contact</p>
         <h1 id="h1">Talk to us about solar for your roof</h1>
-        <p class="lead">Send a few details and we will reply on WhatsApp or by phone. The site visit is free, and the quote comes with no obligation.</p>
+        <p class="lead">The site visit is free, and we reply on WhatsApp or by phone.</p>
         <div class="actions">
           <a class="btn" href="tel:+916374078085">Call +91 63740 78085 <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
           <a class="btn btn--ghost" data-wa="Hi TN Solar Solution, I would like to book a free site visit." href="https://wa.me/916374078085">Chat on WhatsApp <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
@@ -83,12 +89,13 @@
 
     <section class="band" id="form" aria-labelledby="h-form">
       <div class="wrap duo duo--top">
-        <div class="prose">
+        <div class="band-head">
           <h2 id="h-form">Ask for a free site visit</h2>
-          <p>Fill in the form and press send. WhatsApp opens with your details written out, ready to send to our team. Your phone number comes with the WhatsApp message, so we do not ask for it here.</p>
-          <p>If you have it, add your last electricity bill. Tamil Nadu home bills come every two months, so give the full two-month amount. It helps us size the system before we visit.</p>
-          <p>Nothing you type here is stored on this website. It goes only into the WhatsApp message you choose to send. <a class="text-link" href="../privacy/">Privacy notice</a></p>
-          <p>Prefer to work it out first? Try the <a class="text-link" href="../solar-calculator/">savings calculator</a> or read the <a class="text-link" href="../faq/">common questions</a>.</p>
+          <p>Press send and WhatsApp opens with your details ready. Nothing is stored on this website. <a class="text-link" href="../privacy/">Privacy notice</a></p>
+          <ul class="points">
+            <li><b>Have your bill handy</b>Give the full two-month amount.</li>
+            <li><b>No phone field</b>WhatsApp sends your number.</li>
+          </ul>
         </div>
         <div class="card">
           <h3>Your details</h3>
@@ -148,11 +155,11 @@
                 <option>Farm</option>
               </select>
             </label>
-            <label>Last electricity bill in rupees, the full two-month amount for homes <span class="opt">(optional)</span>
+            <label>Last bill in rupees <span class="opt">(optional, two-month amount for homes)</span>
               <input name="bill" inputmode="numeric" pattern="[0-9,]*" maxlength="9" placeholder="For example 4,000">
             </label>
             <label>Message <span class="opt">(optional)</span>
-              <textarea name="message" rows="4" maxlength="600" placeholder="Roof type, best time to visit, or any question"></textarea>
+              <textarea name="message" rows="3" maxlength="600" placeholder="Roof type, best time to visit, or any question"></textarea>
             </label>
             <button class="btn" type="submit">Send on WhatsApp <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button>
           </form>
@@ -162,26 +169,26 @@
     </section>
 
     <section class="band band--wash" aria-labelledby="h-next">
-      <div class="wrap">
+      <div class="wrap duo">
         <div class="band-head">
           <h2 id="h-next">What happens next</h2>
-          <p class="lead">Three steps, and you decide at the end. You pay nothing for the visit or the quote.</p>
+          <p>The visit and quote are free.</p>
+          <ol class="process">
+            <li><h3>We reply</h3><p>Within a few hours; farms within one business day.</p></li>
+            <li><h3>Free site visit</h3><p>An engineer checks your roof and bills.</p></li>
+            <li><h3>Clear quote</h3><p>Within 48 hours, with subsidy and savings.</p></li>
+          </ol>
         </div>
-        <ol class="process">
-          <li><h3>We reply</h3><p>Our team usually responds within a few hours. Farm enquiries are typically answered within one business day.</p></li>
-          <li><h3>Free site visit</h3><p>An engineer comes to your home, shop or farm, studies the roof and your past bills, and checks your subsidy.</p></li>
-          <li><h3>Clear quote</h3><p>You get a no-obligation quote within 48 hours, with the system design, the price, the subsidy worked out and estimated savings.</p></li>
-        </ol>
-        <p class="note">Subsidy amounts follow current government schemes and can change. We confirm the amount for your home on the free site visit. <a class="text-link" href="../subsidy/">Read the subsidy guide</a></p>
+        <figure class="photo">
+          <img src="../assets/scenes/roof.webp" alt="Illustration of two technicians in navy uniforms fixing solar panels on a flat terrace." width="2000" height="1131" loading="lazy">
+          <figcaption>Illustration. Subsidy is confirmed on the visit. <a class="text-link" href="../subsidy/">Subsidy guide</a></figcaption>
+        </figure>
       </div>
     </section>
 
     <section class="band" aria-labelledby="h-reach">
       <div class="wrap">
-        <div class="band-head">
-          <h2 id="h-reach">Other ways to reach us</h2>
-          <p class="lead">We are based in Perambalur and install across Tamil Nadu.</p>
-        </div>
+        <h2 id="h-reach">Other ways to reach us</h2>
         <ul class="points">
           <li>
             <b>Phone and WhatsApp</b>
@@ -191,7 +198,7 @@
           <li>
             <b>Email</b>
             <p><a href="mailto:office@tnsolarsolution.com">office@tnsolarsolution.com</a></p>
-            <p>Good for sending bill copies or roof photos.</p>
+            <p>For bill copies and roof photos.</p>
           </li>
           <li>
             <b>Office</b>
@@ -206,7 +213,7 @@
       <div class="wrap cta">
         <div class="band-head">
           <h2 id="h-cta">Find out what your roof can save</h2>
-          <p>Our engineer visits, checks your roof and past bills, and gives you a clear quote with the subsidy worked out. The visit is free.</p>
+          <p>A free visit, then a clear quote with the subsidy worked out.</p>
         </div>
         <div class="actions">
           <a class="btn" href="#form">Book a free site visit <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>

@@ -17,15 +17,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wdth,wght@75..125,100..800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="../../assets/logo-mark.png">
-  <link rel="stylesheet" href="../../site.css?v=6">
-  <link rel="stylesheet" href="../../page.css?v=6">
-  <script type="module" src="../../site.js?v=6"></script>
+  <link rel="stylesheet" href="../../site.css?v=11">
+  <link rel="stylesheet" href="../../page.css?v=11">
+  <script type="module" src="../../site.js?v=11"></script>
   <style>
-    .slabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1.5rem; align-items: start; }
-    .slabs > div { display: grid; gap: 0.6rem; min-width: 0; }
-    .slabs p { color: var(--muted); font-size: 0.95rem; }
+    .pick { display: flex; flex-wrap: wrap; gap: 0.5rem; border: 0; padding: 0; margin: 0; min-width: 0; }
+    .pick legend { margin-bottom: 0.6rem; font-weight: 600; }
+    .pick label { position: relative; }
+    .pick input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .pick span { display: block; padding: 0.6rem 1.1rem; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--brand); color: var(--brand); font-weight: 600; cursor: pointer; }
+    .pick input:checked + span { background: var(--brand); color: #fff; }
+    .pick input:focus-visible + span { outline: 3px solid var(--brand); outline-offset: 3px; }
+    .stack { display: grid; gap: 1.25rem; min-width: 0; }
     .sources { list-style: none; display: grid; gap: 0.6rem; }
-    .duo .table-scroll { margin-top: 0.4rem; }
   </style>
 </head>
 <body>
@@ -67,11 +71,12 @@
   </header>
 
   <main id="main">
-    <section class="page-hero" aria-labelledby="h1">
+    <section class="page-hero page-hero--full" aria-labelledby="h1">
+      <img class="page-hero__img" src="../../assets/scenes/family.webp" alt="வீட்டு வாசலில் ஒரு தமிழ்க் குடும்பமும், பின்னால் கூரையில் சோலார் பேனல்கள் உள்ள வீடும் உள்ள மாதிரிப் படம்." width="2000" height="1131">
       <div class="wrap">
         <p class="crumbs"><a href="../">முகப்பு</a> / மானிய வழிகாட்டி</p>
-        <h1 id="h1">தமிழ்நாட்டில் சோலார் மானியம், எளிய விளக்கம்</h1>
-        <p class="lead">வீடுகள், வணிகங்கள், விவசாயிகள் என்ன பெறலாம், யாருக்குத் தகுதி உண்டு, பணம் உங்களிடம் எப்படி வந்து சேரும் என்பதை இங்கே பாருங்கள். இந்தத் தொகைகள் 1 டிசம்பர் 2026 அன்று சரிபார்க்கப்பட்டவை. உங்களுக்கான சரியான தொகையை இலவச நேரடி ஆய்வின்போது உறுதி செய்கிறோம்.</p>
+        <h1 id="h1">தமிழ்நாட்டில் சோலார் மானியம்</h1>
+        <p class="lead">கூரை சோலார் பொருத்தும் வீட்டுக்கு அதிகபட்சம் ₹1,00,000 திரும்பக் கிடைக்கும். ஆவணப் பணிகளை நாங்கள் செய்கிறோம்.</p>
         <div class="actions">
           <a class="btn" href="../contact/">இலவச நேரடி ஆய்வுக்குப் பதிவு செய்யுங்கள் <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
           <a class="btn btn--ghost" data-wa="Hi TN Solar Solution, I would like to know how much solar subsidy I can get." href="https://wa.me/916374078085">WhatsApp-ல் பேசுங்கள் <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
@@ -79,185 +84,107 @@
       </div>
     </section>
 
-    <section class="band" aria-labelledby="h-summary">
+    <section class="band" aria-labelledby="h-homes">
       <div class="wrap">
-        <div class="band-head">
-          <h2 id="h-summary">யாருக்கு என்ன கிடைக்கும்</h2>
-          <p class="lead">ஒவ்வொரு வகை வாடிக்கையாளருக்கும் தனித் திட்டம் உள்ளது. வீடுகளுக்குப் பணம் திரும்பக் கிடைக்கும். வணிகங்களுக்கு வரிச் சலுகை கிடைக்கும். விவசாயிகளுக்குத் தனி பம்ப் திட்டம் உள்ளது.</p>
+        <div class="duo">
+          <div class="stack">
+            <h2 id="h-homes">உங்கள் வீட்டுக்கு எவ்வளவு திரும்பக் கிடைக்கும்</h2>
+            <fieldset class="pick">
+              <legend>சிஸ்டம் அளவு</legend>
+              <label><input type="radio" name="size" value="1"><span>1 kW</span></label>
+              <label><input type="radio" name="size" value="2"><span>2 kW</span></label>
+              <label><input type="radio" name="size" value="3" checked><span>3 kW அல்லது அதற்கு மேல்</span></label>
+            </fieldset>
+            <dl class="facts" id="sub-out" aria-live="polite" aria-atomic="true">
+              <div><dt>PM Surya Ghar, மத்திய மானியம்</dt><dd data-k="central">₹78,000</dd></div>
+              <div><dt>தமிழ்நாடு கூடுதல் மானியம், G.O. 102</dt><dd data-k="state">₹22,000</dd></div>
+              <div><dt>மொத்தம் திரும்பக் கிடைப்பது</dt><dd data-k="total">₹1,00,000</dd></div>
+            </dl>
+            <p class="hint">மத்திய மானியம் முதல் 2 kW-க்கு ஒரு kW-க்கு ₹30,000, மூன்றாவது kW-க்கு ₹18,000. 3 kW-க்கு மேல் இரண்டு மானியங்களும் உயராது.</p>
+          </div>
+          <div>
+            <figure class="compare" data-compare>
+              <img src="../../assets/home-before.webp" alt="வெறும் கூரையுடன் உள்ள இரண்டு மாடி தமிழ்நாட்டு வீட்டின் மாதிரிப் படம்." width="2400" height="1357" loading="lazy">
+              <img src="../../assets/home-after.webp" alt="கூரையில் சோலார் பேனல்களுடன் அதே வீட்டின் மாதிரிப் படம்." width="2400" height="1357" loading="lazy">
+              <input type="range" min="0" max="100" value="50" aria-label="கூரை சோலாருக்கு முன்பும் பின்பும் வீட்டை ஒப்பிடுங்கள்">
+              <figcaption><span>முன்பு</span><span>பின்பு</span></figcaption>
+            </figure>
+            <p class="hint">மாதிரிப் படம். ஒப்பிட இழுங்கள்.</p>
+          </div>
         </div>
-        <div class="table-scroll">
-          <table aria-labelledby="h-summary">
-            <thead>
-              <tr><th scope="col">வாடிக்கையாளர்</th><th scope="col">திட்டம்</th><th scope="col">கிடைக்கும் பலன்</th><th scope="col">தெரிந்துகொள்ள வேண்டியது</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">வீடுகள்</th>
-                <td>PM Surya Ghar (பிரதமரின் சூரிய வீடு இலவச மின்சாரத் திட்டம், மத்திய அரசு), அதனுடன் G.O. 102 (தமிழ்நாடு அரசாணை) மூலம் தமிழ்நாடு கூடுதல் மானியம்</td>
-                <td>3 kW மற்றும் அதற்கு மேல், இரண்டும் சேர்த்து அதிகபட்சம் ₹1,00,000</td>
-                <td>வீடுகளின் கூரை சிஸ்டங்களுக்கு மட்டும். அரசுப் பட்டியலில் உள்ள (empanelled) நிறுவனம் பொருத்த வேண்டும்.</td>
-              </tr>
-              <tr>
-                <th scope="row">வணிகங்கள், தொழில்கள்</th>
-                <td>ரொக்க மானியம் இல்லை. அதற்குப் பதிலாக விரைவுத் தேய்மானம் (accelerated depreciation).</td>
-                <td>சிஸ்டம் விலையில் 40% முதல் ஆண்டிலேயே லாபத்தில் கழித்துக்கொள்ளலாம்</td>
-                <td>வரிப் பலன் உங்கள் வணிகத்தைப் பொறுத்தது. உங்கள் ஆடிட்டரிடம் கேளுங்கள்.</td>
-              </tr>
-              <tr>
-                <th scope="row">விவசாயம்</th>
-                <td>PM-KUSUM (விவசாயிகளுக்கான சோலார் பம்ப் திட்டம்), Component B மற்றும் Component C</td>
-                <td>மத்திய பங்கு அரசு நிர்ணயித்த அடிப்படை விலையில் (benchmark cost) 30%, மாநில பங்கு குறைந்தது 30%</td>
-                <td>தமிழ்நாட்டில் விவசாயி பங்கு எவ்வளவு என்பது நேரடி ஆய்வின்போது உறுதி செய்யப்படும்</td>
-              </tr>
-            </tbody>
-          </table>
+        <p class="note">மதிப்பீடு: எங்கள் தோராய விலையான ₹2,20,000-க்கு ஒரு 3 kW சிஸ்டம், இரண்டு மானியங்களும் போக சுமார் ₹1,20,000 ஆகும். கூரை, இடத்தைப் பொறுத்து விலை மாறும், உங்கள் மானியத்தை இலவச நேரடி ஆய்வின்போது உறுதி செய்கிறோம். <a class="text-link" href="../price-transparency/">தோராய விலைகளைப்</a> பாருங்கள்.</p>
+      </div>
+    </section>
+
+    <section class="band band--wash" aria-labelledby="h-who">
+      <div class="wrap">
+        <h2 id="h-who">யாருக்கு என்ன கிடைக்கும்</h2>
+        <div class="tiles">
+          <a class="tile" href="../residential-solar/"><img src="../../assets/scenes/home-dusk.webp" alt="" width="2000" height="1131" loading="lazy"><b>வீடுகள்</b><span>3 kW மற்றும் அதற்கு மேல் சிஸ்டத்துக்கு அதிகபட்சம் ₹1,00,000 திரும்பக் கிடைக்கும்</span></a>
+          <a class="tile" href="../commercial-solar/"><img src="../../assets/scenes/business-dusk.webp" alt="" width="2000" height="1131" loading="lazy"><b>வணிகங்கள்</b><span>ரொக்க மானியம் இல்லை. சிஸ்டம் விலையில் 40% முதல் ஆண்டிலேயே கழித்துக்கொள்ளலாம்.</span></a>
+          <a class="tile" href="../agricultural-solar/"><img src="../../assets/scenes/farm-dusk.webp" alt="" width="2000" height="1131" loading="lazy"><b>விவசாயம்</b><span>PM-KUSUM: மத்திய பங்கு 30%, மாநில பங்கு குறைந்தது 30%</span></a>
         </div>
       </div>
     </section>
 
-    <section class="band band--wash" aria-labelledby="h-homes">
-      <div class="wrap">
-        <div class="band-head">
-          <h2 id="h-homes">வீடுகள்: மத்திய மானியமும் தமிழ்நாடு கூடுதல் மானியமும்</h2>
-          <p class="lead">தமிழ்நாட்டில் ஒரு வீடு இப்போது ஒரே கூரை சிஸ்டத்துக்கு இரண்டு மானியங்களைப் பெறலாம். மத்திய மானியம் 3 kW-க்கு மேல் உயராது. மாநில கூடுதல் மானியமும் அப்படியே.</p>
+    <section class="band" aria-labelledby="h-farms">
+      <div class="wrap duo">
+        <div class="stack">
+          <h2 id="h-farms">விவசாயம்: PM-KUSUM சோலார் பம்புகள்</h2>
+          <dl class="facts">
+            <div><dt>அரசு நிர்ணயித்த அடிப்படை விலையில் (benchmark cost) மத்திய பங்கு</dt><dd>30%</dd></div>
+            <div><dt>மாநில பங்கு</dt><dd>30% அல்லது அதற்கு மேல்</dd></div>
+            <div><dt>விவசாயி, ஒரு பகுதியை வங்கிக் கடனாகப் பெறலாம்</dt><dd>மீதித் தொகை</dd></div>
+          </dl>
+          <p>Component B புதிய, தனியாக இயங்கும் பம்புகளுக்கு, Component C ஏற்கெனவே மின் இணைப்பில் உள்ள பம்புகளை சோலாருக்கு மாற்றுவதற்கு. தமிழ்நாட்டில் விவசாயி பங்கு நேரடி ஆய்வின்போது உறுதி செய்யப்படும்.</p>
+          <p><a class="text-link" href="../agricultural-solar/">விவசாயத்துக்கான சோலார்</a></p>
         </div>
-        <div class="slabs">
-          <div>
-            <h3 id="h-central">PM Surya Ghar, மத்திய மானியம்</h3>
-            <div class="table-scroll">
-              <table aria-labelledby="h-central">
-                <thead><tr><th scope="col">சிஸ்டம் அளவு</th><th scope="col" class="num">மத்திய மானியம்</th></tr></thead>
-                <tbody>
-                  <tr><td>1 kW</td><td class="num">₹30,000</td></tr>
-                  <tr><td>2 kW</td><td class="num">₹60,000</td></tr>
-                  <tr><td>3 kW மற்றும் அதற்கு மேல்</td><td class="num">₹78,000</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p>முதல் 2 kW-க்கு ஒரு kW-க்கு ₹30,000, மூன்றாவது kW-க்கு ₹18,000 என்று கணக்கிடப்படுகிறது. 3 kW-க்கு மேல் கூடுதல் தொகை இல்லை.</p>
-          </div>
-          <div>
-            <h3 id="h-state">தமிழ்நாடு கூடுதல் மானியம், G.O. 102</h3>
-            <div class="table-scroll">
-              <table aria-labelledby="h-state">
-                <thead><tr><th scope="col">சிஸ்டம் அளவு</th><th scope="col" class="num">மாநில கூடுதல் மானியம்</th></tr></thead>
-                <tbody>
-                  <tr><td>1 kW</td><td class="num">₹5,000</td></tr>
-                  <tr><td>2 kW</td><td class="num">₹10,000</td></tr>
-                  <tr><td>3 kW மற்றும் அதற்கு மேல்</td><td class="num">₹22,000</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p>G.O. 102 தேதி 19 செப்டம்பர் 2026. இது மத்திய மானியத்துக்கு மேல் கூடுதலாக வழங்கப்படுகிறது.</p>
-          </div>
+        <div>
+          <figure class="compare" data-compare>
+            <img src="../../assets/scenes/farm-before.webp" alt="வாய்க்கால் வறண்டிருக்கும் நெல் வயலும் பம்ப் அறையும் உள்ள மாதிரிப் படம்." width="2000" height="1131" loading="lazy">
+            <img src="../../assets/scenes/farm-after.webp" alt="தரையில் சோலார் பேனல்களுடன், வாய்க்காலில் தண்ணீர் ஓடும் அதே வயலின் மாதிரிப் படம்." width="2000" height="1131" loading="lazy">
+            <input type="range" min="0" max="100" value="50" aria-label="சோலார் பம்புக்கு முன்பும் பின்பும் வயலை ஒப்பிடுங்கள்">
+            <figcaption><span>முன்பு</span><span>பின்பு</span></figcaption>
+          </figure>
+          <p class="hint">மாதிரிப் படம். ஒப்பிட இழுங்கள்.</p>
         </div>
-        <h3 id="h-combined">இரண்டும் சேர்த்து</h3>
-        <div class="table-scroll">
-          <table aria-labelledby="h-combined">
-            <thead>
-              <tr><th scope="col">சிஸ்டம் அளவு</th><th scope="col" class="num">மத்திய</th><th scope="col" class="num">தமிழ்நாடு</th><th scope="col" class="num">மொத்தம்</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>1 kW</td><td class="num">₹30,000</td><td class="num">₹5,000</td><td class="num">₹35,000</td></tr>
-              <tr><td>2 kW</td><td class="num">₹60,000</td><td class="num">₹10,000</td><td class="num">₹70,000</td></tr>
-              <tr><td>3 kW மற்றும் அதற்கு மேல்</td><td class="num">₹78,000</td><td class="num">₹22,000</td><td class="num">₹1,00,000</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="note">மதிப்பீடு: எங்கள் தோராய விலையான ₹2,20,000-க்கு ஒரு 3 kW வீட்டு சிஸ்டம், இரண்டு மானியங்களும் போக சுமார் ₹1,20,000 ஆகும். கூரை வகை, இடத்தின் நிலைமையைப் பொறுத்து விலை மாறும். மானியத் தொகை இலவச நேரடி ஆய்வின்போது உறுதி செய்யப்படும். எல்லா <a class="text-link" href="../price-transparency/">தோராய விலைகளையும்</a> பாருங்கள்.</p>
-      </div>
-    </section>
-
-    <section class="band" aria-labelledby="h-eligible">
-      <div class="wrap">
-        <div class="band-head">
-          <h2 id="h-eligible">யாருக்குத் தகுதி உண்டு</h2>
-          <p class="lead">ஒவ்வொரு திட்டத்துக்கும் விதிகள் வேறு. எது உங்களுக்குப் பொருந்தும் என்று தெரியவில்லை என்றால், நேரடி ஆய்வின்போது நாங்கள் சரிபார்க்கிறோம்.</p>
-        </div>
-        <ul class="points">
-          <li><b>வீடுகள், மத்திய மானியம்</b>PM Surya Ghar வீடுகளின் கூரை சிஸ்டங்களுக்கு மட்டும். தேசிய இணையதளத்தில் (portal) விண்ணப்பித்து, உங்கள் மின் விநியோக நிறுவனத்தைத் தேர்ந்தெடுத்து, அரசுப் பட்டியலில் உள்ள (empanelled) நிறுவனத்தைப் பயன்படுத்த வேண்டும்.</li>
-          <li><b>வீடுகள், தமிழ்நாடு கூடுதல் மானியம்</b>அரசுப் பட்டியலில் உள்ள நிறுவனம் மூலம் பொருத்தப்படும், மின் இணைப்புடன் (கிரிட்) இணைந்த வீட்டுக் கூரை சிஸ்டங்களுக்கு. 5 ஆகஸ்ட் 2026 அன்றோ அதற்குப் பிறகோ PM Surya Ghar இணையதளத்தில் பதிவு செய்த மின் நுகர்வோருக்கு மட்டும்.</li>
-          <li><b>கடைகள், அலுவலகங்கள், தொழிற்சாலைகள்</b>வணிகங்களுக்கும் தொழில்களுக்கும் ரொக்க மானியம் இல்லை. பலன் உங்கள் கணக்குகளில் விரைவுத் தேய்மானம் மூலம் கிடைக்கும்.</li>
-          <li><b>விவசாயம்</b>PM-KUSUM திட்டம் புதிய தனியாக இயங்கும் சோலார் பம்புகளுக்கும் (Component B), ஏற்கெனவே மின் இணைப்பில் உள்ள பம்புகளை சோலாருக்கு மாற்றுவதற்கும் (Component C) பொருந்தும்.</li>
-        </ul>
       </div>
     </section>
 
     <section class="band band--wash" aria-labelledby="h-apply">
       <div class="wrap">
         <div class="band-head">
-          <h2 id="h-apply">வீட்டு மானியத்துக்கு எப்படி விண்ணப்பிப்பது</h2>
-          <p class="lead">PM Surya Ghar வழியில் உள்ள படிகள் இவை. ஒவ்வொரு கட்டத்திலும் ஆவணப் பணிகளை உங்களுடன் சேர்ந்து நாங்கள் செய்கிறோம்.</p>
+          <h2 id="h-apply">வீட்டு மானியம் உங்களிடம் எப்படி வந்து சேரும்</h2>
+          <p class="lead">PM Surya Ghar, TNPDCL ஆவணப் பணிகளை உங்களுடன் சேர்ந்து நாங்கள் செய்கிறோம், கூடுதல் கட்டணம் இல்லாமல்.</p>
         </div>
         <ol class="process">
-          <li><h3>இணையதளத்தில் பதிவு செய்யுங்கள்</h3><p>தேசிய PM Surya Ghar இணையதளமான pmsuryaghar.gov.in-ல் பதிவு செய்யுங்கள்.</p></li>
-          <li><h3>மின் விநியோக நிறுவனத்தைத் தேர்ந்தெடுங்கள்</h3><p>தமிழ்நாட்டில் இது TNPDCL.</p></li>
-          <li><h3>அரசுப் பட்டியலில் உள்ள நிறுவனத்தைத் தேர்ந்தெடுங்கள்</h3><p>அரசுப் பட்டியலில் உள்ள (empanelled) நிறுவனம் பொருத்தினால் மட்டுமே மானியம் கிடைக்கும். TN Solar Solution, PM Surya Ghar பட்டியலில் உள்ள நிறுவனம்.</p></li>
-          <li><h3>பொருத்துதல்</h3><p>வீட்டு சிஸ்டங்கள் பொதுவாக முன்பணம் செலுத்தியதிலிருந்து 5 முதல் 14 நாட்களில் பொருத்தப்படும். இது சிஸ்டம் அளவைப் பொறுத்தது.</p></li>
-          <li><h3>ஆய்வுச் சோதனை</h3><p>மானியம் வழங்குவதற்கு முன், பொருத்திய சிஸ்டம் ஆய்வு செய்யப்படும்.</p></li>
-          <li><h3>நெட் மீட்டர்</h3><p>TNPDCL நெட் மீட்டரிங் மூலம், பகலில் கூடுதலாக உற்பத்தியாகும் யூனிட்டுகள் மின் இணைப்புக்கு அனுப்பப்பட்டு, கட்டணத்தில் வரவு (கிரெடிட்) கிடைக்கும். இது உங்கள் அனுமதிக்கப்பட்ட மின் சுமை வரை மட்டும்.</p></li>
-          <li><h3>உங்கள் வங்கிக் கணக்குக்குப் பணம்</h3><p>மத்திய மானியம் உங்கள் வங்கிக் கணக்கில் செலுத்தப்படும். மாநில கூடுதல் மானியம் TEDA (தமிழ்நாடு எரிசக்தி மேம்பாட்டு முகமை) மூலம் நேரடிப் பணப் பரிமாற்றமாக (DBT) வழங்கப்படும் என்று தகவல்கள் கூறுகின்றன.</p></li>
+          <li><h3>பதிவு செய்யுங்கள்</h3><p>தேசிய இணையதளமான pmsuryaghar.gov.in-ல்.</p></li>
+          <li><h3>TNPDCL-ஐத் தேர்ந்தெடுங்கள்</h3><p>தமிழ்நாட்டில் உங்கள் மின் விநியோக நிறுவனம்.</p></li>
+          <li><h3>அரசுப் பட்டியலில் உள்ள நிறுவனத்தைத் தேர்ந்தெடுங்கள்</h3><p>TN Solar Solution, PM Surya Ghar பட்டியலில் உள்ள (empanelled) நிறுவனம்.</p></li>
+          <li><h3>பொருத்துதல்</h3><p>பொதுவாக முன்பணம் செலுத்தியதிலிருந்து 5 முதல் 14 நாட்கள். இது சிஸ்டம் அளவைப் பொறுத்தது.</p></li>
+          <li><h3>ஆய்வுச் சோதனையும் நெட் மீட்டரும்</h3><p>பகலில் கூடுதலாக உற்பத்தியாகும் யூனிட்டுகளுக்குக் கட்டணத்தில் வரவு (கிரெடிட்) கிடைக்கும், உங்கள் அனுமதிக்கப்பட்ட மின் சுமை வரை.</p></li>
+          <li><h3>உங்கள் வங்கிக் கணக்குக்குப் பணம்</h3><p>மத்திய மானியம் வங்கிப் பரிமாற்றம் மூலம் வரும். மாநில கூடுதல் மானியம் TEDA (தமிழ்நாடு எரிசக்தி மேம்பாட்டு முகமை) மூலம் நேரடிப் பணப் பரிமாற்றமாக (DBT) வரும் என்று தகவல்கள் கூறுகின்றன.</p></li>
         </ol>
-        <div class="duo">
-          <div class="prose">
-            <h3>ஆவணப் பணிகளை நாங்கள் செய்கிறோம்</h3>
-            <p>மானிய ஆவணப் பணிகள் எங்கள் விலைப்புள்ளியிலேயே அடங்கும், கூடுதல் கட்டணம் இல்லாமல். PM Surya Ghar நடைமுறைகளையும் TNPDCL நெட் மீட்டரிங் விண்ணப்பத்தையும் எங்கள் குழு உங்களுக்காக முடித்துத் தருகிறது.</p>
-            <p>அரசுக் கட்டணங்களும் அனுமதிகளும் விலைப்புள்ளியில் சேர்க்கப்பட்டுள்ளன. அதனால் மறைமுகச் செலவு எதுவும் இல்லை.</p>
-            <p><a class="text-link" href="../residential-solar/">வீடுகளுக்கான சோலார்</a></p>
-          </div>
-          <figure class="photo"><img src="../../assets/photos/home-blue.webp" alt="நீல நிறச் சுவரும் கூரையில் சோலார் பேனல்களும் உள்ள ஒரு தமிழ்நாட்டு வீட்டின் மாதிரிப் படம்." width="2000" height="1131" loading="lazy"><figcaption>மாதிரிப் படம்.</figcaption></figure>
-        </div>
       </div>
     </section>
 
-    <section class="band" aria-labelledby="h-business">
-      <div class="wrap duo">
-        <div class="prose">
-          <h2 id="h-business">வணிகங்கள்: விரைவுத் தேய்மானம் (accelerated depreciation)</h2>
-          <p>கடைகள், அலுவலகங்கள், தொழிற்சாலைகளுக்கு ரொக்க மானியம் கிடையாது. அதற்குப் பதிலாக, ஒரு வணிகம் சோலார் சிஸ்டத்துக்கு விரைவுத் தேய்மானம் கோரலாம்.</p>
-          <p>அதாவது, சிஸ்டம் விலையில் 40% முதல் ஆண்டிலேயே உங்கள் லாபத்தில் கழித்துக்கொள்ளலாம். மீதியை அடுத்த ஆண்டுகளில் கழித்துக்கொள்ளலாம்.</p>
-          <p>உதாரணமாக, ₹10,00,000 விலையுள்ள ஒரு சிஸ்டத்துக்கு முதல் ஆண்டுக் கழிவு ₹4,00,000 ஆக இருக்கும். இது ஒரு கணக்கு உதாரணம் மட்டுமே, விலைப்புள்ளி அல்ல. எவ்வளவு வரி மிச்சமாகும் என்பது உங்கள் லாபத்தையும் வரி நிலையையும் பொறுத்தது. எனவே உங்கள் ஆடிட்டரிடம் சரிபாருங்கள்.</p>
-          <p><a class="text-link" href="../commercial-solar/">வணிகங்களுக்கான சோலார்</a></p>
-        </div>
-        <figure class="photo"><img src="../../assets/photos/business.webp" alt="கூரையில் சோலார் பேனல்கள் உள்ள இரண்டு மாடி வணிகக் கட்டடத்தின் மாதிரிப் படம்." width="2000" height="1131" loading="lazy"><figcaption>மாதிரிப் படம்.</figcaption></figure>
-      </div>
-    </section>
-
-    <section class="band band--wash" aria-labelledby="h-farms">
-      <div class="wrap duo duo--top">
-        <div class="prose">
-          <h2 id="h-farms">விவசாயம்: PM-KUSUM</h2>
-          <p>நீர்ப்பாசன பம்புகளை சோலாருக்கு மாற்ற PM-KUSUM விவசாயிகளுக்கு உதவுகிறது. இந்தத் திட்டம் 31 மார்ச் 2027 வரை நீட்டிக்கப்பட்டுள்ளது.</p>
-          <p>Component B புதிய, தனியாக இயங்கும் சோலார் பம்புகளுக்கானது. Component C ஏற்கெனவே மின் இணைப்பில் உள்ள பம்புகளுக்கு சோலார் பொருத்துவதற்கானது.</p>
-          <div class="table-scroll">
-            <table aria-label="PM-KUSUM சோலார் பம்புக்கு யார் எவ்வளவு செலுத்துகிறார்கள்">
-              <thead><tr><th scope="col">யார் செலுத்துவது</th><th scope="col">பங்கு</th></tr></thead>
-              <tbody>
-                <tr><td>மத்திய அரசு</td><td>அரசு நிர்ணயித்த அடிப்படை விலையில் 30%</td></tr>
-                <tr><td>மாநில அரசு</td><td>குறைந்தது 30%</td></tr>
-                <tr><td>விவசாயி</td><td>மீதித் தொகை. அதில் ஒரு பகுதியை வங்கிக் கடனாகப் பெறலாம்.</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p>தமிழ்நாட்டில் விவசாயி பங்கு சரியாக எவ்வளவு என்பது நேரடி ஆய்வின்போது உறுதி செய்யப்படும். தமிழ்நாட்டில் நீர்ப்பாசனத்துக்கான விவசாய மின்சாரம் ஏற்கெனவே இலவசம். எனவே சோலாரின் பலன் டீசல் செலவு, மின் விநியோக நேரம், தனியாக இயங்கும் பம்புகள் ஆகியவற்றைச் சார்ந்தது.</p>
-          <p><a class="text-link" href="../agricultural-solar/">விவசாயத்துக்கான சோலார்</a></p>
-        </div>
-        <figure class="photo"><img src="../../assets/photos/farm.webp" alt="நெல் வயல்களுக்கு அருகில் தரையில் பொருத்தப்பட்ட சோலார் பேனல்களும் பம்ப் அறையும் உள்ள மாதிரிப் படம்." width="2000" height="1131" loading="lazy"><figcaption>மாதிரிப் படம்.</figcaption></figure>
-      </div>
-    </section>
-
-    <section class="band" aria-labelledby="h-change">
+    <section class="band" aria-labelledby="h-know">
       <div class="wrap">
-        <div class="band-head">
-          <h2 id="h-change">எவை மாறலாம்</h2>
-          <p class="lead">அரசுத் திட்டங்களுக்கு வரம்புகளும் கடைசித் தேதிகளும் உண்டு. கவனிக்க வேண்டியவை இவை.</p>
+        <h2 id="h-know">தெரிந்துகொள்ள வேண்டியவை</h2>
+        <div class="faq">
+          <details>
+            <summary>தமிழ்நாடு கூடுதல் மானியம் யாருக்குக் கிடைக்கும்?</summary>
+            <div><p>அரசுப் பட்டியலில் உள்ள நிறுவனம் பொருத்திய, மின் இணைப்புடன் (கிரிட்) இணைந்த வீட்டுக் கூரை சிஸ்டங்களுக்கு. 5 ஆகஸ்ட் 2026 அன்றோ அதற்குப் பிறகோ PM Surya Ghar இணையதளத்தில் பதிவு செய்திருக்க வேண்டும், இது முதல் 1,00,000 விண்ணப்பதாரர்களுக்கு மட்டுமே என்று தகவல்கள் கூறுகின்றன.</p></div>
+          </details>
+          <details>
+            <summary>கடைகளுக்கும் தொழிற்சாலைகளுக்கும் மானியம் உண்டா?</summary>
+            <div><p>ரொக்க மானியம் இல்லை. விரைவுத் தேய்மானம் (accelerated depreciation) மூலம், சிஸ்டம் விலையில் 40% முதல் ஆண்டிலேயே லாபத்தில் கழித்துக்கொள்ளலாம், மீதியை அடுத்த ஆண்டுகளில் கழித்துக்கொள்ளலாம்.</p><p>வரிப் பலன் உங்கள் வணிகத்தைப் பொறுத்தது. உங்கள் ஆடிட்டரிடம் கேளுங்கள். <a class="text-link" href="../commercial-solar/">வணிகங்களுக்கான சோலார்</a></p></div>
+          </details>
+          <details>
+            <summary>இந்தத் தொகைகள் மாறுமா?</summary>
+            <div><p>மாறலாம், இந்தத் தொகைகள் 1 டிசம்பர் 2026 அன்று சரிபார்க்கப்பட்டவை. PM-KUSUM தற்போது 31 மார்ச் 2027 வரை நடைமுறையில் உள்ளது, உங்களுக்குப் பொருந்தும் தொகையை நேரடி ஆய்வின்போது உறுதி செய்கிறோம்.</p></div>
+          </details>
         </div>
-        <ul class="points">
-          <li><b>முதல் 1,00,000 விண்ணப்பதாரர்கள்</b>தமிழ்நாடு கூடுதல் மானியம் முதல் 1,00,000 விண்ணப்பதாரர்களுக்கு மட்டுமே என்று தகவல்கள் கூறுகின்றன.</li>
-          <li><b>பதிவுத் தேதி</b>5 ஆகஸ்ட் 2026 அன்றோ அதற்குப் பிறகோ PM Surya Ghar இணையதளத்தில் பதிவு செய்த மின் நுகர்வோருக்கு மட்டுமே கூடுதல் மானியம் பொருந்தும்.</li>
-          <li><b>PM-KUSUM கடைசித் தேதி</b>இந்த விவசாயத் திட்டம் தற்போது 31 மார்ச் 2027 வரை நடைமுறையில் உள்ளது.</li>
-          <li><b>தொகைகள் மாறலாம்</b>இந்தப் பக்கத்தில் உள்ள தொகைகள் 1 டிசம்பர் 2026 அன்று சரிபார்க்கப்பட்டவை. உங்களுக்குப் பொருந்தும் தொகையை நேரடி ஆய்வின்போது உறுதி செய்கிறோம்.</li>
-        </ul>
         <h3 id="h-sources">அதிகாரப்பூர்வ ஆதாரங்கள்</h3>
         <ul class="sources" aria-labelledby="h-sources">
           <li><a class="text-link" href="https://pmsuryaghar.gov.in">PM Surya Ghar தேசிய இணையதளம், pmsuryaghar.gov.in</a></li>
@@ -265,6 +192,19 @@
         </ul>
       </div>
     </section>
+
+    <script type="module">
+      const AMOUNTS = { 1: [30000, 5000], 2: [60000, 10000], 3: [78000, 22000] };
+      const inr = (n) => `₹${n.toLocaleString('en-IN')}`;
+      const out = document.getElementById('sub-out');
+      const show = () => {
+        const [central, state] = AMOUNTS[document.querySelector('.pick input:checked').value];
+        out.querySelector('[data-k="central"]').textContent = inr(central);
+        out.querySelector('[data-k="state"]').textContent = inr(state);
+        out.querySelector('[data-k="total"]').textContent = inr(central + state);
+      };
+      document.querySelector('.pick').addEventListener('change', show);
+    </script>
 
     <section class="band band--ink" aria-labelledby="h-cta">
       <div class="wrap cta">

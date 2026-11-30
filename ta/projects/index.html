@@ -17,18 +17,29 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wdth,wght@75..125,100..800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="../../assets/logo-mark.png">
-  <link rel="stylesheet" href="../../site.css?v=6">
-  <link rel="stylesheet" href="../../page.css?v=6">
-  <script type="module" src="../../site.js?v=6"></script>
+  <link rel="stylesheet" href="../../site.css?v=11">
+  <link rel="stylesheet" href="../../page.css?v=11">
+  <script type="module" src="../../site.js?v=11"></script>
   <style>
-    .bars { list-style: none; display: grid; gap: 0.45rem; max-width: 52rem; }
-    .bars li { display: grid; grid-template-columns: 8.5rem 1fr; gap: 0.75rem; align-items: center; font-size: 0.95rem; }
+    .bars { list-style: none; display: grid; gap: 0.45rem; }
+    .bars li { display: grid; grid-template-columns: 8.5rem 1fr; gap: 0.75rem; align-items: center; font-size: 0.95rem; border-radius: 8px; transition: background 0.3s; }
+    .bars li.on { background: #fff3c4; font-weight: 700; }
     .bars .bar { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
-    .bars .bar span { flex: none; height: 0.9rem; min-width: 4px; width: calc((100% - 2.5rem) * var(--w)); border-radius: 0 6px 6px 0; background: var(--brand); }
+    .bars .bar span { flex: none; height: 0.9rem; min-width: 4px; width: calc((100% - 2.5rem) * var(--w)); border-radius: 0 6px 6px 0; background: var(--brand); transform-origin: left; }
+    .bars li.on .bar span { background: var(--sun); }
     .bars b { font-variant-numeric: tabular-nums; }
-    .stack { display: grid; gap: 1.25rem; }
+    @media (prefers-reduced-motion: no-preference) {
+      .bars .bar span { transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: calc(var(--i) * 25ms); }
+      .bars:not(.in) .bar span { transform: scaleX(0); }
+    }
+    .finder { position: sticky; top: 6rem; display: grid; gap: 1rem; }
+    .finder form { max-width: 22rem; }
+    .pick { min-height: 4.5rem; font-size: 1.1rem; }
+    .pick b { display: block; font-size: clamp(2.4rem, 5vw, 3.4rem); font-stretch: 80%; line-height: 1; color: var(--brand); font-variant-numeric: tabular-nums; }
     .facts > div { display: flex; flex-direction: column-reverse; gap: 0.3rem; }
+    .stack { display: grid; gap: 1.25rem; }
     .table-scroll caption { padding: 0.8rem 1rem 0; text-align: left; }
+    @media (max-width: 860px) { .finder { position: static; } }
     @media (max-width: 480px) { .bars li { grid-template-columns: 7.4rem 1fr; gap: 0.5rem; font-size: 0.9rem; } }
   </style>
 </head>
@@ -71,92 +82,109 @@
   </header>
 
   <main id="main">
-    <section class="page-hero" aria-labelledby="h1">
+    <section class="page-hero page-hero--full" aria-labelledby="h1">
+      <picture>
+        <source media="(max-width: 600px)" srcset="../../assets/scenes/home-dusk-phone.webp">
+        <img class="page-hero__img" src="../../assets/scenes/home-dusk.webp" width="2000" height="1131" alt="மாலை நேரத்தில், கூரையில் சோலார் பேனல்களும் விளக்கு எரியும் ஜன்னல்களும் உள்ள தமிழ்நாட்டு இரண்டு மாடி வீட்டின் மாதிரிப் படம்" fetchpriority="high">
+      </picture>
       <div class="wrap">
         <p class="crumbs"><a href="../">முகப்பு</a> / எங்கள் பணிகள்</p>
-        <h1 id="h1">தமிழ்நாடு முழுவதும் 178 சோலார் சிஸ்டங்கள் பொருத்தியுள்ளோம்</h1>
-        <p class="lead">வேலூர் முதல் கன்னியாகுமரி வரை 32 மாவட்டங்களில் கூரை சோலார் சிஸ்டங்கள். நாங்கள் எங்கே பணி செய்துள்ளோம், எங்கள் வாடிக்கையாளர்கள் எந்த அளவைத் தேர்ந்தெடுத்தார்கள் என்பதை இங்கே பாருங்கள்.</p>
+        <h1 id="h1">தமிழ்நாடு முழுவதும் <span data-total="installs">178</span> சோலார் சிஸ்டங்கள்</h1>
+        <p class="lead">வேலூர் முதல் கன்னியாகுமரி வரை, 32 மாவட்டங்களில் 647 kW பொருத்தியுள்ளோம்.</p>
         <div class="actions">
           <a class="btn" href="../contact/">இலவச நேரடி ஆய்வுக்குப் பதிவு செய்யுங்கள் <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
-          <a class="btn btn--ghost" data-wa="Hi TN Solar Solution, I saw your projects page and would like a free site visit." href="https://wa.me/916374078085">WhatsApp-ல் பேசுங்கள் <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+          <a class="btn btn--glass" data-wa="Hi TN Solar Solution, I saw your projects page and would like a free site visit." href="https://wa.me/916374078085">WhatsApp-ல் பேசுங்கள் <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
         </div>
       </div>
     </section>
 
-    <section class="band" aria-labelledby="h-numbers">
+    <section class="band band--ink" aria-labelledby="h-numbers">
       <div class="wrap">
-        <div class="band-head">
-          <h2 id="h-numbers">எண்களில் எங்கள் பணிகள்</h2>
-          <p class="lead">நாங்கள் முடித்த பொருத்தல்களின் பட்டியலில் இருந்து எண்ணப்பட்டது.</p>
-        </div>
+        <h2 id="h-numbers">எங்கள் சாதனைப் பதிவு</h2>
         <dl class="facts">
           <div><dt>பொருத்திய சிஸ்டங்கள்</dt><dd data-total="installs">178</dd></div>
           <div><dt>மொத்தம் பொருத்தியது</dt><dd><span data-total="kw">647.24</span> kW</dd></div>
-          <div><dt>மாவட்டங்கள்</dt><dd data-total="districts">32</dd></div>
+          <div><dt>மாவட்டங்கள், காரைக்கால் உட்பட</dt><dd data-total="districts">32</dd></div>
           <div><dt>அதிகம் தேர்வு செய்யப்பட்ட அளவு</dt><dd>3 kW</dd></div>
         </dl>
-        <p>இந்த 32 மாவட்டங்களில் 31 தமிழ்நாட்டில் உள்ளவை, மீதி ஒன்று காரைக்கால்.</p>
       </div>
     </section>
 
     <section class="band band--wash" aria-labelledby="h-districts">
-      <div class="wrap">
-        <div class="band-head">
+      <div class="wrap duo duo--top">
+        <div class="finder">
           <h2 id="h-districts">நாங்கள் பொருத்திய இடங்கள்</h2>
-          <p>எங்கள் பட்டியலில் உள்ள எல்லா மாவட்டங்களும், பொருத்தல்களின் எண்ணிக்கைப்படி வரிசையாக. வேலூரில் அதிகம், அடுத்து எங்கள் சொந்த மாவட்டமான பெரம்பலூர், அதன் பிறகு சென்னை.</p>
+          <form id="find" hidden>
+            <label>உங்கள் மாவட்டத்தைத் தேடுங்கள்
+              <select id="district"><option value="">ஒரு மாவட்டத்தைத் தேர்ந்தெடுங்கள்</option></select>
+            </label>
+          </form>
+          <p class="pick" id="pick" aria-live="polite"></p>
         </div>
         <div id="district-bars">
           <p>வேலூர் 44, பெரம்பலூர் 20, சென்னை 19, திருச்சிராப்பள்ளி 12, காஞ்சிபுரம் 11, திருவள்ளூர் 11, செங்கல்பட்டு 8, திருவண்ணாமலை 8, கோயம்புத்தூர் 8, ராணிப்பேட்டை 6, நாமக்கல் 5, தஞ்சாவூர் 2, மதுரை 2, கள்ளக்குறிச்சி 2, திண்டுக்கல் 2, கரூர் 2. நீலகிரி, அரியலூர், திருப்பூர், தேனி, திருநெல்வேலி, சேலம், விழுப்புரம், புதுக்கோட்டை, கன்னியாகுமரி, திருவாரூர், நாகப்பட்டினம், திருப்பத்தூர், விருதுநகர், காரைக்கால், ஈரோடு, ராமநாதபுரம் ஆகியவற்றில் தலா 1.</p>
         </div>
-        <p class="hint">ஒவ்வொரு மாவட்டத்திலும் உள்ள பொருத்தல்களின் எண்ணிக்கையைக் கோட்டின் நீளம் காட்டுகிறது.</p>
       </div>
     </section>
 
     <section class="band" aria-labelledby="h-sizes">
       <div class="wrap duo duo--top">
-        <div class="prose">
-          <h2 id="h-sizes">சிஸ்டம் அளவுகள்</h2>
-          <p>எங்கள் வாடிக்கையாளர்களில் பெரும்பாலானோர் 3 kW சிஸ்டத்தைத் தேர்ந்தெடுத்தனர்: <span data-total="installs">178</span> பேரில் <span data-total="size-1">98</span> பேர். 3 kW சிஸ்டம் மாதத்துக்குச் சுமார் 360 யூனிட் மின்சாரம் தரும். பெரும்பாலான 3 முதல் 4 BHK வீடுகளுக்கு இது போதுமானது.</p>
-          <p>சில வாடிக்கையாளர்களுக்கு இன்னும் அதிகம் தேவைப்பட்டது: <span data-total="size-3">18</span> சிஸ்டங்கள் 5 kW-க்கு மேல். மிகப் பெரியது சுமார் 14 kW. உங்கள் கூரையையும் பழைய மின் கட்டணங்களையும் பார்த்து ஒவ்வொரு சிஸ்டத்தின் அளவையும் முடிவு செய்கிறோம்.</p>
+        <figure class="photo">
+          <img src="../../assets/scenes/roof.webp" width="2000" height="1131" loading="lazy" alt="நீல நிறச் சீருடையில் இரண்டு தொழில்நுட்பப் பணியாளர்கள் மொட்டை மாடியில் சோலார் பேனல்களைப் பொருத்தும் மாதிரிப் படம்">
+          <figcaption>மாதிரிப் படம்.</figcaption>
+        </figure>
+        <div class="stack">
+          <h2 id="h-sizes">பெரும்பாலான சிஸ்டங்கள் 3 kW</h2>
+          <p>3 kW சிஸ்டம் மாதத்துக்குச் சுமார் 360 யூனிட் தரும். பெரும்பாலான 3 முதல் 4 BHK வீடுகளுக்கு இது போதும்.</p>
+          <div class="table-scroll">
+            <table>
+              <caption class="hint">சிஸ்டம் அளவு வாரியாகப் பொருத்தல்கள்</caption>
+              <thead><tr><th scope="col">சிஸ்டம் அளவு</th><th scope="col" class="num">பொருத்தல்கள்</th></tr></thead>
+              <tbody>
+                <tr><td>3 kW-க்குக் குறைவு</td><td class="num" data-total="size-0">7</td></tr>
+                <tr><td>சரியாக 3 kW</td><td class="num" data-total="size-1">98</td></tr>
+                <tr><td>3 kW-க்கு மேல், 5 kW வரை</td><td class="num" data-total="size-2">55</td></tr>
+                <tr><td>5 kW-க்கு மேல்</td><td class="num" data-total="size-3">18</td></tr>
+              </tbody>
+            </table>
+          </div>
           <p><a class="text-link" href="../solar-calculator/">உங்களுக்குத் தேவையான அளவைக் கணக்கிடுங்கள்</a></p>
-        </div>
-        <div class="table-scroll">
-          <table>
-            <caption class="hint">சிஸ்டம் அளவு வாரியாகப் பொருத்தல்கள்</caption>
-            <thead><tr><th scope="col">சிஸ்டம் அளவு</th><th scope="col" class="num">பொருத்தல்கள்</th></tr></thead>
-            <tbody>
-              <tr><td>3 kW-க்குக் குறைவு</td><td class="num" data-total="size-0">7</td></tr>
-              <tr><td>சரியாக 3 kW</td><td class="num" data-total="size-1">98</td></tr>
-              <tr><td>3 kW-க்கு மேல், 5 kW வரை</td><td class="num" data-total="size-2">55</td></tr>
-              <tr><td>5 kW-க்கு மேல்</td><td class="num" data-total="size-3">18</td></tr>
-            </tbody>
-          </table>
         </div>
       </div>
     </section>
 
     <section class="band band--wash" aria-labelledby="h-photos">
-      <div class="wrap stack">
-        <div class="band-head">
-          <h2 id="h-photos">ஒவ்வொரு பொருத்தலின் படங்கள்</h2>
-          <p>எங்கள் பொருத்தல்களின் படங்களை இந்தப் பக்கத்தில் சேர்த்து வருகிறோம். அதுவரை, உங்கள் மாவட்டத்தில் நாங்கள் செய்த பொருத்தல்கள் பற்றி WhatsApp-ல் எங்களிடம் கேட்கலாம்.</p>
+      <div class="wrap duo">
+        <div>
+          <figure class="compare" data-compare>
+            <img src="../../assets/home-before-sm.webp" width="1200" height="679" loading="lazy" alt="சோலார் பேனல்கள் இல்லாத தமிழ்நாட்டு இரண்டு மாடி வீட்டின் மாதிரிப் படம்">
+            <img src="../../assets/home-after-sm.webp" width="1200" height="679" loading="lazy" alt="அதே வீட்டின் கூரையில் சோலார் பேனல்கள் உள்ள மாதிரிப் படம்">
+            <input type="range" min="0" max="100" value="50" aria-label="சோலார் பேனல்கள் இல்லாமலும் உள்ளபடியும் வீட்டை ஒப்பிட இழுங்கள்">
+            <figcaption><span>முன்பு</span><span>பின்பு</span></figcaption>
+          </figure>
+          <p class="hint">மாதிரிப் படம். ஒப்பிட இழுங்கள்.</p>
         </div>
-        <p class="note">ஒவ்வொரு பொருத்தலின் படங்களும் சேர்க்கப்பட்டு வருகின்றன. இந்தத் தளத்தின் மற்ற இடங்களில் "மாதிரிப் படம்" என்று குறிக்கப்பட்ட படங்கள் வாடிக்கையாளர் பணிகள் அல்ல.</p>
-        <div class="actions">
-          <a class="btn btn--ghost" data-wa="Hi TN Solar Solution, can you share photos of installations near my district?" href="https://wa.me/916374078085">படங்களை WhatsApp-ல் கேளுங்கள் <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+        <div class="stack">
+          <h2 id="h-photos">உண்மையான பொருத்தல் படங்கள் விரைவில்</h2>
+          <p class="note">எங்கள் பொருத்தல்களின் படங்கள் சேர்க்கப்பட்டு வருகின்றன. "மாதிரிப் படம்" என்று குறிக்கப்பட்டவை வாடிக்கையாளர் பணிகள் அல்ல.</p>
+          <div class="actions">
+            <a class="btn btn--ghost" data-wa="Hi TN Solar Solution, can you share photos of installations near my district?" href="https://wa.me/916374078085">உங்கள் பகுதிப் படங்களைக் கேளுங்கள் <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="band" aria-labelledby="h-reviews">
       <div class="wrap">
-        <div class="band-head"><h2 id="h-reviews">இரண்டு வாடிக்கையாளர்கள் சொன்னது</h2><p>Google-ல் சரிபார்க்கப்பட்ட மதிப்புரைகள். ஆங்கிலத்தில் எழுதப்பட்டவற்றின் தமிழாக்கம்.</p></div>
+        <div class="band-head"><h2 id="h-reviews">இரண்டு வாடிக்கையாளர்கள் சொன்னது</h2><p class="hint">Google-ல் சரிபார்க்கப்பட்ட மதிப்புரைகள். ஆங்கிலத்தில் எழுதப்பட்டவற்றின் தமிழாக்கம்.</p></div>
         <div class="duo duo--top">
           <figure class="quote">
+            <dl class="facts"><div><dt>காத்திருப்பு நேரம்</dt><dd>5 நாள்</dd></div></dl>
             <blockquote>நிறைய ஆராய்ந்து, பல நிறுவனங்களிடம் பேசிய பிறகு, TN Solar Solution-ஐத் தேர்ந்தெடுத்தோம். ஆரம்பத்திலிருந்தே அவர்களின் சோலார் PV திட்ட முன்மொழிவின் தரம், தொடர்பு, தகவல் எல்லாமே மற்றவர்களைவிடப் பல மடங்கு மேலாக இருந்தன. அதோடு வேகமான பொருத்துதல், வெறும் 5 நாள் காத்திருப்பு, நாங்கள் வாங்கிய சிஸ்டத்துக்கு மிகவும் போட்டியான விலை. குழுவினரிடம் எந்தக் குறையும் சொல்ல முடியாது.</blockquote>
             <figcaption>முத்துசாமி, வீட்டு உரிமையாளர், சென்னை</figcaption>
           </figure>
           <figure class="quote">
+            <dl class="facts"><div><dt>முன்பணம் முதல் பொருத்துதல் வரை</dt><dd>2 வாரம்</dd></div></dl>
             <blockquote>பழகுவதற்கு அருமையான நிறுவனம். விலை மிகவும் போட்டியானது, வாடிக்கையாளர் சேவையும் முதல் தரம். முன்பணம் கட்டிய 2 வாரங்களுக்குள் எல்லாம் பொருத்தப்பட்டது. என் பல கேள்விகளுக்குப் பதில் சொல்ல TN Solar Solution குழு எப்போதும் தயாராக இருந்தது. சோலார் PV பேனல்கள் பொருத்த விரும்பும் யாருக்கும் இவர்களை உறுதியாகப் பரிந்துரைக்கிறேன்.</blockquote>
             <figcaption>செந்தில் குமார், வணிக உரிமையாளர், கோயம்புத்தூர்</figcaption>
           </figure>
@@ -168,7 +196,7 @@
       <div class="wrap cta">
         <div class="band-head">
           <h2 id="h-cta">அடுத்த பொருத்தல்களில் ஒன்று உங்களுடையதாக இருக்கட்டும்</h2>
-          <p>எங்கள் பொறியாளர் நேரில் வந்து, உங்கள் கூரையையும் பழைய மின் கட்டணங்களையும் பார்த்து, மானியம் கணக்கிட்ட தெளிவான விலைப்புள்ளி தருவார். மானியத் தொகைகள் நேரடி ஆய்வின்போது உறுதி செய்யப்படும். இந்த ஆய்வு இலவசம்.</p>
+          <p>இலவச நேரடி ஆய்வு: எங்கள் பொறியாளர் உங்கள் கூரையையும் மின் கட்டணங்களையும் பார்ப்பார். மானியத் தொகைகள் அப்போதே உறுதி செய்யப்படும்.</p>
         </div>
         <div class="actions">
           <a class="btn" href="../contact/">இலவச நேரடி ஆய்வுக்குப் பதிவு செய்யுங்கள் <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
@@ -213,8 +241,8 @@
   </footer>
 
   <script type="module">
-    // Builds the district bars from the project list and checks the totals written in the HTML.
-    // Tamil labels for the district names in data/projects.json (the data stays English).
+    // Builds the district bars and the district finder from the project list, and checks the totals written in the HTML.
+    // Tamil labels for the district names in data/projects.json (the data and option values stay English).
     const TA = {
       'Ariyalur': 'அரியலூர்', 'Chengalpattu': 'செங்கல்பட்டு', 'Chennai': 'சென்னை', 'Coimbatore': 'கோயம்புத்தூர்',
       'Dindigul': 'திண்டுக்கல்', 'Erode': 'ஈரோடு', 'Kallakurichi': 'கள்ளக்குறிச்சி', 'Kanchipuram': 'காஞ்சிபுரம்',
@@ -225,6 +253,7 @@
       'Tiruchirappalli': 'திருச்சிராப்பள்ளி', 'Tirunelveli': 'திருநெல்வேலி', 'Tirupathur': 'திருப்பத்தூர்', 'Tiruppur': 'திருப்பூர்',
       'Tiruvannamalai': 'திருவண்ணாமலை', 'Vellore': 'வேலூர்', 'Viluppuram': 'விழுப்புரம்', 'Virudhunagar': 'விருதுநகர்'
     };
+    const ta = (name) => TA[name] || name;
     try {
       const res = await fetch('../../data/projects.json');
       if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -254,22 +283,57 @@
       const max = ranked[0][1];
       const list = document.createElement('ol');
       list.className = 'bars';
-      for (const [name, count] of ranked) {
+      const items = new Map();
+      ranked.forEach(([name, count], i) => {
         const li = document.createElement('li');
         const label = document.createElement('span');
-        label.textContent = TA[name] || name;
+        label.textContent = ta(name);
         const bar = document.createElement('div');
         bar.className = 'bar';
         const fill = document.createElement('span');
         fill.setAttribute('aria-hidden', 'true');
         fill.style.setProperty('--w', count / max);
+        fill.style.setProperty('--i', i);
         const num = document.createElement('b');
         num.textContent = count;
         bar.append(fill, num);
         li.append(label, bar);
         list.append(li);
-      }
+        items.set(name, li);
+      });
       document.getElementById('district-bars').replaceChildren(list);
+
+      // Bars grow in when they scroll into view (CSS skips this for reduced motion).
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(([entry]) => {
+          if (entry.isIntersecting) { list.classList.add('in'); io.disconnect(); }
+        }, { threshold: 0.15 });
+        io.observe(list);
+      } else {
+        list.classList.add('in');
+      }
+
+      // District finder: choose a district, its bar lights up and the count is announced.
+      const form = document.getElementById('find');
+      const select = document.getElementById('district');
+      const pick = document.getElementById('pick');
+      for (const name of [...byDistrict.keys()].sort((a, b) => ta(a).localeCompare(ta(b), 'ta'))) {
+        select.append(new Option(ta(name), name));
+      }
+      const show = (name) => {
+        for (const li of items.values()) li.classList.remove('on');
+        if (!name) { pick.replaceChildren(); return; }
+        const n = byDistrict.get(name);
+        const big = document.createElement('b');
+        big.textContent = n;
+        pick.replaceChildren(big, `${ta(name)} மாவட்டத்தில் பொருத்திய ${n === 1 ? 'சிஸ்டம்' : 'சிஸ்டங்கள்'}`);
+        const li = items.get(name);
+        li.classList.add('on');
+        if (matchMedia('(min-width: 861px)').matches) li.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      };
+      select.addEventListener('change', () => show(select.value));
+      form.addEventListener('submit', (e) => e.preventDefault());
+      form.hidden = false;
     } catch (err) {
       console.warn('Projects page: could not load project data, showing the written list.', err);
     }

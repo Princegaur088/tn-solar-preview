@@ -63,6 +63,9 @@ main, .footer { position: relative; z-index: 3; }
   padding: clamp(6rem, 12vh, 8rem) var(--pad) 0; text-align: center;
 }
 h1 { max-width: 13em; font-size: clamp(2.5rem, 5.4vw, 4.6rem); }
+html[lang='ta'] .beat--hero h1 { font-size: clamp(1.9rem, 3.6vw, 3.2rem); max-width: 16em; }
+html[lang='ta'] .lede { font-size: 1.02rem; max-width: 40rem; }
+html[lang='ta'] .badge { max-width: 100%; }
 .lede-more { display: none; }
 .lede { max-width: 34rem; font-size: 1.15rem; text-wrap: pretty; }
 .badge { padding: 0.25rem 1rem 0.25rem 0.3rem; border-radius: 999px; background: var(--ink); color: #fff; font-size: 0.95rem; font-weight: 500; }
@@ -146,6 +149,9 @@ input[type='range'] { width: 100%; height: 2.6rem; accent-color: var(--brand); c
   .hero-text { gap: 1rem; padding: 5.5rem 1.1rem 0; }
   .lede { font-size: 1.05rem; }
   .lede-more { display: none; }
+  html[lang='ta'] .hero-text { padding-top: 4.8rem; gap: 0.8rem; }
+  html[lang='ta'] .beat--hero h1 { font-size: 1.75rem; }
+  html[lang='ta'] .lede { font-size: 0.92rem; line-height: 1.5; }
   .panel { max-width: none; background: rgba(255, 255, 255, 0.92); }
   .beat--tall { align-items: end; }
   .beat--tall > .panel { top: auto; bottom: 1rem; }

@@ -361,7 +361,7 @@ const TRACK = [
   [3.84, 52, 28, 26, 4.6, 0.2, 0, -0.2], // switch-on, cable to the inverter
   [4, 16, 9, 21, 2.6, 0.2, 0.04, -0.24], // subsidy story, down at the gate with the family
   [4.58, 27, 10, 21, 2.6, 0.2, 0.04, -0.24],
-  [5, 30, 34, 27, 5.4, -0.21, 0, -0.27], // calculator: up to the roof so it can answer the slider
+  [5, 26, 30, 31, 4.6, -0.17, 0.02, -0.27], // calculator: up to the roof so it can answer the slider
   [6, 8, 9, 40, 3.2, 0, 0.26, -0.24], // proof
   [7, 30, 8, 30, 3.2, 0.21, 0.02, -0.2], // quote, at dusk
 ];

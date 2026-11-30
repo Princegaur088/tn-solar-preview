@@ -25,7 +25,7 @@ body { background: #e4f1f8; }
 /* The photo hero sits over the 3D island and fades away as the story starts.
    Its first frame is a CSS background, so something real shows before any script runs. */
 .film { z-index: 2; background: #5f9fe0 url('assets/seq/desk/00.webp') center bottom / auto 80% no-repeat; }
-@media (min-aspect-ratio: 2/1) { .film { background-size: cover; } }
+@media (min-aspect-ratio: 2/1) { .film { background-size: auto 66%; } }
 .film canvas { display: block; width: 100%; height: 100%; }
 @media (max-aspect-ratio: 9/10) { .film { background-image: url('assets/seq/phone/00.webp'); } }
 main, .footer { position: relative; z-index: 3; }

@@ -229,7 +229,7 @@ function drawFilm(t) {
   // below the headline; the gap above is filled by stretching the photo's own top
   // row of sky, which is plain blue.
   const W = film.width, H = film.height;
-  const fit = W / H > 1.2 ? 0.8 : 1;
+  const fit = W / H > 2 ? 0.66 : W / H > 1.2 ? 0.8 : 1;
   const s = Math.max(W / img.width, (H * fit) / img.height);
   const w = img.width * s, h = img.height * s, x = (W - w) / 2, y = H - h;
   if (y > 0) ctx.drawImage(img, 0, 0, img.width, 2, x, 0, w, y + 2);

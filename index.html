@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TN Solar Solution | Solar panel installers in Tamil Nadu</title>
+  <meta name="description" content="Rooftop solar for homes, businesses and farms across Tamil Nadu. Cut your electricity bill by up to 90% and get up to ₹78,000 back in subsidy.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wdth,wght@75..125,100..800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="assets/logo-mark.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+  <div class="sun" id="sun" aria-hidden="true"></div>
+  <canvas id="stage" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="TN Solar Solution, home">
+      <img src="assets/logo-mark.png" alt="" width="44" height="44">
+      <span>TN Solar Solution</span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#subsidy">Subsidy</a>
+      <a href="#calculator">Calculator</a>
+      <a href="#proof">Projects</a>
+    </nav>
+    <a class="btn btn--glass" href="#quote">Get a quote <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+  </header>
+
+  <aside class="meter" id="meter" aria-hidden="true">
+    <span>Monthly bill</span>
+    <strong id="meterValue">₹0</strong>
+  </aside>
+
+  <main id="top">
+    <section class="beat beat--hero" data-beat aria-labelledby="h-hero">
+      <p class="badge"><b>Trusted</b> on 178 rooftops in 32 districts</p>
+      <h1 id="h-hero">Solar for every roof in <span lang="ta">தமிழ்நாடு</span></h1>
+      <p class="lede">Homes, businesses and farms across Tamil Nadu cut their power bills by up to 90% with us. Scroll down and watch it happen on a roof like yours.</p>
+      <a class="btn" href="#quote">Get a free quote <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+    </section>
+
+    <section class="beat" id="who" data-beat aria-labelledby="h-who">
+      <div class="panel">
+        <h2 id="h-who">First, what are we powering?</h2>
+        <p>Your answer changes the rest of this page.</p>
+        <div class="choices" role="group" aria-labelledby="h-who">
+          <button type="button" data-segment="home" aria-pressed="true"><b>My home</b><span>Rooftop solar, up to ₹78,000 subsidy</span></button>
+          <button type="button" data-segment="business" aria-pressed="false"><b>My business</b><span>Shops, factories, schools, hospitals</span></button>
+          <button type="button" data-segment="farm" aria-pressed="false"><b>My farm</b><span>Solar pumps and ground arrays</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="beat beat--right" id="problem" data-beat aria-labelledby="h-problem">
+      <div class="panel">
+        <h2 id="h-problem" data-copy="problemTitle"></h2>
+        <p data-copy="problemBody"></p>
+        <p class="hint">Watch the bill at the top of the screen as you scroll.</p>
+      </div>
+    </section>
+
+    <section class="beat beat--tall" id="how" data-beat aria-labelledby="h-how">
+      <div class="panel">
+        <h2 id="h-how">Then the panels go up</h2>
+        <p>Keep scrolling. Every panel that lands takes a slice off the bill.</p>
+        <ol class="steps" id="steps">
+          <li>Free site visit and roof check</li>
+          <li>System design and subsidy application</li>
+          <li>Panels and inverter installed</li>
+          <li>Net meter fitted, system switched on</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="beat" id="subsidy" data-beat aria-labelledby="h-subsidy">
+      <div class="panel">
+        <h2 id="h-subsidy" data-copy="subsidyTitle"></h2>
+        <p data-copy="subsidyBody"></p>
+        <a class="text-link" href="https://tnsolarsolution.com/subsidy">Read the full subsidy guide</a>
+      </div>
+    </section>
+
+    <section class="beat beat--right" id="calculator" data-beat aria-labelledby="h-calc">
+      <div class="panel">
+        <h2 id="h-calc"><label for="bill" data-copy="billLabel"></label></h2>
+        <output class="fig" id="billOut" for="bill"></output>
+        <input type="range" id="bill">
+        <dl class="results">
+          <div><dt>System size</dt><dd id="rKw"></dd></div>
+          <div><dt id="rNetLabel">You pay, after subsidy</dt><dd id="rNet"></dd></div>
+          <div><dt>You save each month</dt><dd id="rSave"></dd></div>
+          <div><dt>Pays for itself in</dt><dd id="rPayback"></dd></div>
+        </dl>
+        <p class="hint">An estimate from our 3 kW price of ₹2,20,000. Your exact quote follows a free site visit.</p>
+      </div>
+    </section>
+
+    <section class="beat beat--proof" id="proof" data-beat aria-labelledby="h-proof">
+      <div class="panel">
+        <div>
+          <h2 id="h-proof">178 rooftops, 32 districts, one team</h2>
+          <p>Founded and led by women in Perambalur. We install across Tamil Nadu and Karaikal, and we stay on call after the system is switched on.</p>
+          <dl class="stats">
+            <div><dd>178</dd><dt>installations</dt></div>
+            <div><dd>647 kW</dd><dt>installed capacity</dt></div>
+            <div><dd>32</dd><dt>districts served</dt></div>
+          </dl>
+          <ul class="certs">
+            <li>MNRE approved</li>
+            <li>PM Surya Ghar empanelled</li>
+            <li>ISO 9001:2015</li>
+            <li>ALMM-compliant panels</li>
+          </ul>
+        </div>
+        <div class="quotes">
+          <!-- Short verbatim extracts. Replace with the full Google reviews. -->
+          <figure>
+            <blockquote>Very competitive price but customer service was also first class.</blockquote>
+            <figcaption>Senthil Kumar, business owner, Coimbatore</figcaption>
+          </figure>
+          <figure>
+            <blockquote>Miles ahead of the rest.</blockquote>
+            <figcaption>Muthusamy, homeowner, Chennai, on our proposal</figcaption>
+          </figure>
+          <a class="text-link" href="https://tnsolarsolution.com/projects">See every project on the map</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="beat" id="quote" data-beat aria-labelledby="h-quote">
+      <div class="panel">
+        <h2 id="h-quote">Last question. Where do we send your quote?</h2>
+        <p id="summary"></p>
+        <form id="lead">
+          <label>Your name <input name="name" autocomplete="name" required></label>
+          <label>Mobile number <input name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" pattern="[6-9][0-9]{9}" maxlength="10" title="A 10-digit Indian mobile number" required></label>
+          <label>District <input name="district" list="districts" required></label>
+          <datalist id="districts"></datalist>
+          <button class="btn" type="submit">Send on WhatsApp <i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button>
+          <p class="hint" id="leadStatus" role="status"></p>
+        </form>
+        <p class="hint">Or call <a href="tel:+916374078085">+91 63740 78085</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <strong>TN Solar Solution</strong>
+      <p>111/A28, Perambalur, Tamil Nadu, India</p>
+      <p><a href="tel:+916374078085">+91 63740 78085</a><br><a href="mailto:office@tnsolarsolution.com">office@tnsolarsolution.com</a></p>
+    </div>
+    <nav aria-label="More pages">
+      <a href="https://tnsolarsolution.com/about">About</a>
+      <a href="https://tnsolarsolution.com/projects">Projects</a>
+      <a href="https://tnsolarsolution.com/solar-calculator">Solar calculator</a>
+      <a href="https://tnsolarsolution.com/subsidy">Subsidies</a>
+      <a href="https://tnsolarsolution.com/contact">Contact</a>
+    </nav>
+  </footer>
+</body>
+</html>

@@ -34,7 +34,7 @@ function cellTexture() {
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
 }
-const SKIN = mat(0x9c6b4a), HAIR = mat(0x1b1512);
+const SKIN = mat(0x9c6b4a), HAIR = mat(0x1b1512), GREY_HAIR = mat(0xf1f1ee), VEST = mat(0x3d5a80);
 const CLOTH = { pink: mat(0xc2377a), white: mat(0xf4f4f0), yellow: mat(0xf5c21b), green: mat(0x2f7d5b), blue: mat(0x1c5c9c) };
 const cells = mat(0xffffff, { map: cellTexture(), roughness: 0.3, metalness: 0.35 });
 const PANEL_MATS = [M.steel, M.steel, cells, M.steel, M.steel, M.steel];
@@ -89,6 +89,37 @@ function folk(p, x, z, cast) {
     ball(g, HAIR, 0.2, dx, h * 0.72 + 0.22, dz - 0.05);
   }
   return g;
+}
+
+// The two heads of government behind the home subsidy, as plain figures with a
+// name tag. name is [title, full name].
+function leader(p, name, { hair, beard, vest }) {
+  const g = new THREE.Group();
+  g.visible = false;
+  p.add(g);
+  cyl(g, CLOTH.white, 0.27, 1.22, 0, 0, 0, 0.17);
+  if (vest) cyl(g, vest, 0.235, 0.58, 0, 0.62, 0, 0.19);
+  ball(g, SKIN, 0.19, 0, 1.39, 0);
+  ball(g, hair, 0.2, 0, 1.44, -0.05);
+  if (beard) ball(g, beard, 0.13, 0, 1.3, 0.1);
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 160;
+  const map = new THREE.CanvasTexture(c);
+  map.colorSpace = THREE.SRGBColorSpace;
+  const tag = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 0.53), new THREE.MeshBasicMaterial({ map, transparent: true, toneMapped: false }));
+  tag.position.y = 2.0;
+  g.add(tag);
+  return { g, tag, name };
+}
+function drawTag({ tag, name }) {
+  const x = tag.material.map.image.getContext('2d');
+  x.clearRect(0, 0, 512, 160);
+  x.fillStyle = '#ffffff';
+  x.beginPath(); x.roundRect(4, 4, 504, 152, 40); x.fill();
+  x.textAlign = 'center';
+  x.fillStyle = '#1c5c9c'; x.font = '600 34px "Anek Tamil", system-ui, sans-serif'; x.fillText(name[0], 256, 58, 470);
+  x.fillStyle = '#0a111e'; x.font = '700 54px "Anek Tamil", system-ui, sans-serif'; x.fillText(name[1], 256, 122, 470);
+  tag.material.map.needsUpdate = true;
 }
 
 // Floating cards for the subsidy story: the price, then who pays part of it.
@@ -285,17 +316,25 @@ export function createScene(canvas) {
 
   let site = null, born = 0, W = 1, H = 1, cardText = null;
 
-  const paintCards = () => cardText && site.cards.forEach((m, i) => drawCard(m, cardText[i], i === 0));
+  const paintCards = () => {
+    site.leaders?.forEach(drawTag);
+    if (cardText) site.cards.forEach((m, i) => drawCard(m, cardText[i], i === 0));
+  };
 
   function setVariant(name) {
     if (site) {
       scene.remove(site.g);
-      site.cards.forEach((m) => { m.material.map.dispose(); m.material.dispose(); });
+      [...site.cards, ...(site.leaders ?? []).map((l) => l.tag)].forEach((m) => { m.material.map.dispose(); m.material.dispose(); });
       site.g.traverse((o) => o.geometry?.dispose());
     }
     site = BUILD[name]();
     // Price card above the people, the two subsidy cards side by side below it.
     site.cards = [card(site.g), card(site.g), card(site.g)];
+    // Named leaders appear only where the amounts are confirmed: the home subsidy.
+    site.leaders = name === 'home' ? [
+      leader(site.g, ['Prime Minister', 'Narendra Modi'], { hair: GREY_HAIR, beard: GREY_HAIR, vest: VEST }),
+      leader(site.g, ['Chief Minister', 'C. Joseph Vijay'], { hair: HAIR }),
+    ] : null;
     paintCards();
     scene.add(site.g);
     born = performance.now();
@@ -361,12 +400,22 @@ export function createScene(canvas) {
     // Cards sit above the people, spread along the camera's right so they never overlap.
     const { x, z } = site.crowd.position;
     const rx = Math.cos(az) * 1.22, rz = -Math.sin(az) * 1.22;
-    const r0 = [x, 4.75, z + 0.2], r1 = [x - rx, 3.55, z + 0.4 - rz], r2 = [x + rx, 3.55, z + 0.4 + rz];
+    const r0 = [x, 4.85, z + 0.2], r1 = [x - rx, 3.65, z + 0.4 - rz], r2 = [x + rx, 3.65, z + 0.4 + rz];
     fly(site.cards[0], r0, [r0[0], r0[1] + 1.5, r0[2]], s / 0.12);
-    fly(site.cards[1], r1, [-11, 12, 6], (s - 0.2) / 0.22);
-    fly(site.cards[2], r2, [11, 12, 6], (s - 0.55) / 0.22);
+    // Each leader walks up beside the family, then the cheque rises from their hands.
+    const lead = site.leaders;
+    fly(site.cards[1], r1, lead ? [x - 1.4, 2.7, z + 0.3] : [-11, 12, 6], (s - 0.3) / 0.14);
+    fly(site.cards[2], r2, lead ? [x + 1.55, 2.7, z + 0.3] : [11, 12, 6], (s - 0.64) / 0.14);
+    lead?.forEach((l, i) => {
+      const side = i ? 1.55 : -1.4;
+      const e = ease(clamp(Math.min((s - (i ? 0.48 : 0.14)) / 0.16, out)));
+      l.g.visible = e > 0;
+      l.g.position.set(x + side + Math.sign(side) * (1 - e) * 1.5, 0, z + 0.15);
+      l.g.scale.setScalar(1.2 * lerp(0.5, 1, e));
+      l.tag.quaternion.copy(camera.quaternion);
+    });
     const hop = (at) => Math.sin(Math.PI * clamp((s - at) / 0.12));
-    site.crowd.position.y = 0.3 * (hop(0.42) + hop(0.77));
+    site.crowd.position.y = 0.3 * (hop(0.44) + hop(0.78));
     renderer.render(scene, camera);
   }
 

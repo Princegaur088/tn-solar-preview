@@ -16,7 +16,7 @@ const COPY = {
     problemTitle: 'Right now, every unit comes from the grid',
     problemBody: 'Fans, fridge, AC, water motor. This home pays for all of it on every bill, and tariffs keep going up.',
     subsidyTitle: 'The price is the hard part. You do not pay it alone.',
-    subsidyBody: (e) => `A ${e.kw} kW system costs about ${inr(e.cost)}. That is a lot for one family to find. Keep scrolling and watch two governments take their share off it. We file both applications for you.`,
+    subsidyBody: (e) => `A ${e.kw} kW system costs about ${inr(e.cost)}. That is a lot for one family to find. Keep scrolling and watch the central and state governments take their share off it. We file both applications for you.`,
     centreLabel: 'Central government, PM Surya Ghar',
     centreScheme: 'PM Surya Ghar subsidy',
     stateScheme: 'State solar subsidy',
@@ -195,7 +195,7 @@ function paint() {
 
   // Subsidy story: each government's share comes off the price bar in turn.
   const s = clamp((beat - 4.03) / 0.5);
-  const p1 = clamp((s - 0.2) / 0.3), p2 = clamp((s - 0.55) / 0.3);
+  const p1 = clamp((s - 0.3) / 0.2), p2 = clamp((s - 0.64) / 0.2);
   $('#barCentre').style.width = `${(est.central / est.cost) * p1 * 100}%`;
   $('#barState').style.width = `${(est.state / est.cost) * p2 * 100}%`;
   $('#rowCentre').classList.toggle('on', p1 > 0);

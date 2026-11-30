@@ -1,0 +1,117 @@
+/* Inner pages. Layout: a photo or sky hero, then full-width bands that alternate
+   white and pale blue, each with a centred column. Use only these classes. */
+
+main { display: block; }
+.wrap { width: min(100%, 72rem); margin-inline: auto; padding-inline: var(--pad); }
+.prose { max-width: var(--measure); }
+.prose > * + * { margin-top: 0.9rem; }
+.prose h2, .prose h3 { margin-top: 2rem; }
+.prose ul, .prose ol { padding-left: 1.2rem; display: grid; gap: 0.35rem; }
+.lead { font-size: clamp(1.1rem, 1.6vw, 1.3rem); color: #24313d; max-width: 46rem; text-wrap: pretty; }
+
+/* ---- Hero ----
+   .page-hero holds an <img class="page-hero__img"> (optional) and a .wrap with the text.
+   Without an image it shows the brand sky. Height follows content, never 100vh. */
+.page-hero { position: relative; isolation: isolate; padding: clamp(7.5rem, 16vh, 10rem) 0 clamp(3rem, 7vh, 5rem); background: linear-gradient(#7dbfea, #e4f1f8); overflow: hidden; }
+.page-hero__img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 70%; }
+.page-hero--photo::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(234, 243, 251, 0.96) 0%, rgba(234, 243, 251, 0.85) 38%, rgba(234, 243, 251, 0) 68%); }
+.page-hero .wrap { display: grid; gap: 1.1rem; justify-items: start; }
+.page-hero h1 { max-width: 14em; font-size: clamp(2.2rem, 4.6vw, 4rem); }
+/* On a photo the words keep to the pale left side and never cross the building. */
+.page-hero--photo .wrap > * { max-width: min(100%, 34rem); }
+.page-hero .lead { max-width: 34rem; }
+.crumbs { font-size: 0.92rem; color: var(--muted); }
+.crumbs a { color: var(--brand); text-underline-offset: 0.25em; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: center; }
+
+/* ---- Bands ---- */
+.band { padding: clamp(3rem, 8vw, 5.5rem) 0; }
+.band--wash { background: var(--wash); }
+.band--ink { background: var(--ink); color: #e8eef3; }
+.band--ink h2, .band--ink h3 { color: #fff; }
+.band--ink .hint { color: #aab6c1; }
+.band > .wrap > * + * { margin-top: 1.25rem; }
+.band-head { display: grid; gap: 0.6rem; max-width: 46rem; }
+
+/* Two columns: text and a figure or panel. Stacks on phones. */
+.duo { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+.duo > * { min-width: 0; }
+.duo--top { align-items: start; }
+.photo { border-radius: 22px; overflow: hidden; }
+.photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.photo figcaption { padding-top: 0.5rem; font-size: 0.88rem; color: var(--muted); }
+
+/* Big numbers with a label underneath. Use for real figures only. */
+.facts { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; }
+.facts dd { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; font-stretch: 80%; line-height: 1; color: var(--brand); font-variant-numeric: tabular-nums; }
+.facts dt { color: var(--muted); font-size: 0.95rem; }
+.band--ink .facts dd { color: #fff; }
+.band--ink .facts dt { color: #aab6c1; }
+
+/* A real sequence, so it is numbered. */
+.process { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.5rem; }
+.process li { counter-increment: step; display: grid; gap: 0.35rem; align-content: start; }
+.process li::before { content: counter(step); display: grid; place-items: center; width: 2.3rem; height: 2.3rem; margin-bottom: 0.3rem; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 700; }
+.process p { color: var(--muted); }
+
+/* Plain feature list: a short bold lead-in, then one sentence. */
+.points { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.4rem 2rem; }
+.points li { padding-top: 0.9rem; border-top: 2px solid var(--brand); }
+.points b { display: block; margin-bottom: 0.2rem; font-size: 1.1rem; }
+.band--ink .points li { border-color: var(--brand-light); }
+
+/* Link tiles to the three customer pages. */
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.tile { position: relative; display: grid; align-content: end; min-height: 17rem; padding: 1.2rem; border-radius: 20px; overflow: hidden; color: #fff; text-decoration: none; isolation: isolate; }
+.tile img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+.tile::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(transparent 35%, rgba(10, 17, 30, 0.82)); }
+.tile b { font-size: 1.35rem; }
+.tile span { color: #dfe8f1; }
+.tile:hover img { transform: scale(1.04); }
+
+/* Tables: prices, subsidy slabs. Always inside .table-scroll. */
+.table-scroll { overflow-x: auto; border-radius: 16px; border: 1.5px solid var(--line); background: #fff; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 0.8rem 1rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+thead th { background: var(--wash); font-size: 0.92rem; color: var(--brand-deep); }
+tbody tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; white-space: nowrap; }
+
+/* A note that marks an estimate or something to verify. */
+.note { padding: 1rem 1.2rem; border-radius: 14px; background: #fff8e1; border: 1.5px solid #f1d27a; font-size: 0.95rem; }
+.band--wash .note { background: #fffdf4; }
+
+/* FAQ with native disclosure. */
+.faq { display: grid; gap: 0.6rem; max-width: 52rem; }
+.faq details { border-radius: 16px; background: #fff; border: 1.5px solid var(--line); }
+.faq summary { cursor: pointer; padding: 1rem 1.2rem; font-weight: 600; font-size: 1.08rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; color: var(--brand); font-size: 1.4rem; line-height: 1; }
+.faq details[open] summary::after { content: '−'; }
+.faq details > div { padding: 0 1.2rem 1.1rem; color: #2b3844; }
+.faq details > div > * + * { margin-top: 0.6rem; }
+
+/* Testimonial. */
+.quote blockquote { font-size: clamp(1.2rem, 2vw, 1.5rem); font-weight: 500; line-height: 1.35; text-wrap: pretty; }
+.quote blockquote::before { content: '\201C'; }
+.quote blockquote::after { content: '\201D'; }
+.quote figcaption { margin-top: 0.5rem; color: var(--muted); }
+
+/* Closing call to action, the same on every page. */
+.cta { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem; align-items: center; }
+.cta .actions { justify-content: flex-end; }
+.cta .btn--ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.6); }
+.cta .btn--ghost i { background: #fff; color: var(--ink); }
+
+/* Panels sitting on a band, e.g. a calculator or a contact form. */
+.card { padding: clamp(1.25rem, 3vw, 2rem); border-radius: 22px; background: #fff; border: 1.5px solid var(--line); }
+.band--wash .card { border-color: transparent; }
+
+@media (max-width: 860px) {
+  .duo, .cta { grid-template-columns: 1fr; }
+  .cta .actions { justify-content: flex-start; }
+  .tiles { grid-template-columns: 1fr; }
+  .tile { min-height: 12rem; }
+  .page-hero--photo::before { background: linear-gradient(rgba(234, 243, 251, 0.95) 0%, rgba(234, 243, 251, 0.88) 55%, rgba(234, 243, 251, 0.3) 100%); }
+  .page-hero__img { object-position: center 80%; }
+}

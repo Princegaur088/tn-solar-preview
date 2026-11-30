@@ -1,31 +1,12 @@
+/* Homepage story. Shared tokens, nav, buttons, forms and footer live in site.css. */
 :root {
-  /* TN Solar brand: blue, deep navy and white from the live site; sun yellow as the one warm accent. */
-  --ink: #0a111e;
-  --brand: #1c5c9c;
-  --brand-light: #8dbbe6;
-  --sun: #f5c21b;
-  --paper: rgba(255, 255, 255, 0.8);
-  --muted: #45515c;
-  --line: rgba(15, 20, 24, 0.14);
   --sky-top: #7dbfea;
   --sky-bot: #e4f1f8;
-  --pad: clamp(1rem, 4vw, 3.5rem);
 }
+body { background: #e4f1f8; }
 
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  font: 400 1.0625rem/1.5 'Anek Tamil', system-ui, sans-serif;
-  color: var(--ink);
-  background: #e4f1f8;
-}
-a { color: inherit; }
-h1, h2, p, dl, dd, ol, ul, figure, blockquote { margin: 0; padding: 0; }
-:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; border-radius: 6px; }
-
-/* ---- The stage: sky, sun, 3D canvas. All fixed behind the story. ---- */
-.sky, #stage { position: fixed; inset: 0; width: 100%; height: 100%; }
+/* ---- The stage: sky, sun, 3D canvas and the photo hero, all fixed behind the story. ---- */
+.sky, #stage, .film { position: fixed; inset: 0; width: 100%; height: 100%; }
 .sky {
   z-index: 0;
   background:
@@ -39,32 +20,15 @@ h1, h2, p, dl, dd, ol, ul, figure, blockquote { margin: 0; padding: 0; }
   background: radial-gradient(circle, #fff7cf 0, #ffd655 50%, #ffb81f 100%);
   box-shadow: 0 0 70px 34px rgba(255, 214, 90, 0.5);
 }
-#stage { z-index: 2; display: block; }
-main, footer { position: relative; z-index: 3; }
-
-/* ---- Nav ---- */
-.nav {
-  position: fixed; z-index: 10; inset: 0 0 auto 0;
-  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-  padding: 0.9rem var(--pad);
-}
-/* Frosted backing keeps the logo and links readable when the sky turns to dusk. */
-.brand, .nav nav { border-radius: 14px; background: rgba(255, 255, 255, 0.62); backdrop-filter: blur(12px); }
-.brand { display: flex; align-items: center; gap: 0.6rem; padding: 0.3rem 0.95rem 0.3rem 0.3rem; text-decoration: none; color: var(--brand); font-weight: 700; font-size: 1.2rem; line-height: 1; }
-.brand img { width: 44px; height: 44px; border-radius: 10px; background: #fff; }
-.nav nav { display: flex; gap: 1.75rem; padding: 0.7rem 1.3rem; }
-.nav nav a { text-decoration: none; font-weight: 500; color: #2c3a45; }
-.nav nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 0.3em; }
-
-.btn {
-  display: inline-flex; align-items: center; gap: 0.75rem;
-  padding: 0.4rem 0.4rem 0.4rem 1.05rem; border: 0; border-radius: 14px;
-  background: var(--brand); color: #fff; font: inherit; font-weight: 500; text-decoration: none; white-space: nowrap; cursor: pointer;
-}
-.btn i { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 10px; background: #fff; color: var(--brand); transition: transform 0.2s; }
-.btn:hover i { transform: translateX(2px); }
-.btn--glass { background: rgba(255, 255, 255, 0.55); color: var(--ink); backdrop-filter: blur(12px); }
-.btn--glass i { background: var(--brand); color: #fff; }
+#stage { z-index: 2; display: block; opacity: 0; transition: opacity 0.6s; }
+#stage.ready { opacity: 1; }
+/* The photo hero sits over the 3D island and fades away as the story starts.
+   Its first frame is a CSS background, so something real shows before any script runs. */
+.film { z-index: 2; background: #5f9fe0 url('assets/seq/desk/00.webp') center bottom / auto 80% no-repeat; }
+@media (min-aspect-ratio: 2/1) { .film { background-size: cover; } }
+.film canvas { display: block; width: 100%; height: 100%; }
+@media (max-aspect-ratio: 9/10) { .film { background-image: url('assets/seq/phone/00.webp'); } }
+main, .footer { position: relative; z-index: 3; }
 
 /* ---- Live bill, pinned while the story runs ---- */
 .meter {
@@ -78,9 +42,11 @@ main, footer { position: relative; z-index: 3; }
 .meter strong { font-size: 1.5rem; font-weight: 700; font-stretch: 80%; color: var(--sun); font-variant-numeric: tabular-nums; min-width: 4.2ch; text-align: right; }
 
 /* ---- Story sections ---- */
-.beat { min-height: 100svh; display: grid; align-items: center; padding: 6.5rem var(--pad) 3rem; }
+.beat { min-height: 100svh; min-height: 100vh; min-height: 100svh; display: grid; align-items: center; padding: 6.5rem var(--pad) 3rem; }
 .beat--right > .panel { justify-self: end; }
-.beat--tall { min-height: 260svh; align-items: start; }
+.beat--tall { min-height: 260vh; min-height: 260svh; align-items: start; }
+.beat--short { min-height: 180vh; min-height: 180svh; }
+.beat--install { min-height: 300vh; min-height: 300svh; }
 .beat--tall > .panel { position: sticky; top: calc(50svh - 11rem); }
 
 .panel {
@@ -88,16 +54,23 @@ main, footer { position: relative; z-index: 3; }
   border-radius: 24px; background: var(--paper); backdrop-filter: blur(16px);
 }
 .panel > * + * { margin-top: 0.9rem; }
-h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 600; font-stretch: 106%; line-height: 1.1; letter-spacing: -0.01em; text-wrap: balance; }
-.hint { font-size: 0.9rem; color: var(--muted); }
-.text-link { display: inline-block; font-weight: 600; color: var(--brand); text-underline-offset: 0.3em; }
 
-/* Hero: type on open sky, house below, as in the reference. */
-.beat--hero { justify-items: center; align-content: start; gap: 1.4rem; padding-top: clamp(6.5rem, 15vh, 9.5rem); text-align: center; }
-h1 { max-width: 13em; font-size: clamp(2.5rem, 6.2vw, 5.4rem); font-weight: 600; font-stretch: 108%; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+/* Hero: type on open sky, the photo house below. The section is tall so the
+   install plays while the words stay put. */
+.beat--hero { min-height: 230vh; min-height: 230svh; display: block; padding: 0; }
+.hero-text {
+  position: sticky; top: 0; display: grid; justify-items: center; align-content: start; gap: 1.3rem;
+  padding: clamp(6rem, 12vh, 8rem) var(--pad) 0; text-align: center;
+}
+h1 { max-width: 13em; font-size: clamp(2.5rem, 5.4vw, 4.6rem); }
+.lede-more { display: none; }
 .lede { max-width: 34rem; font-size: 1.15rem; text-wrap: pretty; }
 .badge { padding: 0.25rem 1rem 0.25rem 0.3rem; border-radius: 999px; background: var(--ink); color: #fff; font-size: 0.95rem; font-weight: 500; }
 .badge b { display: inline-block; margin-right: 0.5rem; padding: 0.1rem 0.7rem; border-radius: 999px; background: #fff; color: var(--brand); font-weight: 600; }
+.film-caption {
+  position: sticky; top: calc(100svh - 4.5rem); margin: 0 auto; width: max-content; max-width: calc(100% - 2rem);
+  padding: 0.45rem 1rem; border-radius: 999px; background: rgba(10, 17, 30, 0.72); color: #fff; font-size: 0.95rem; backdrop-filter: blur(8px);
+}
 
 /* Question 1 */
 .choices { display: grid; gap: 0.6rem; }
@@ -110,6 +83,8 @@ h1 { max-width: 13em; font-size: clamp(2.5rem, 6.2vw, 5.4rem); font-weight: 600;
 .choices button:hover { border-color: var(--brand); }
 .choices button[aria-pressed='true'] { background: var(--brand); border-color: var(--brand); color: #fff; }
 .choices button[aria-pressed='true'] span { color: #d6e4f2; }
+.choices--row { grid-template-columns: repeat(4, 1fr); }
+.choices--row button { text-align: center; padding: 0.7rem 0.4rem; }
 
 /* Install steps: a real sequence, so it is numbered. */
 .steps { list-style: none; counter-reset: step; display: grid; gap: 0.55rem; }
@@ -139,10 +114,10 @@ h1 { max-width: 13em; font-size: clamp(2.5rem, 6.2vw, 5.4rem); font-weight: 600;
 
 /* Calculator */
 .fig { display: block; font-size: clamp(2.4rem, 5vw, 3.4rem); font-weight: 700; font-stretch: 80%; line-height: 1; font-variant-numeric: tabular-nums; color: var(--brand); }
-input[type='range'] { width: 100%; height: 2rem; accent-color: var(--brand); cursor: pointer; }
+input[type='range'] { width: 100%; height: 2.6rem; accent-color: var(--brand); cursor: pointer; }
 .results { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem 1.25rem; padding-top: 0.9rem; border-top: 1.5px solid var(--line); }
 .results dt { font-size: 0.9rem; color: var(--muted); }
-.results dd { font-size: 1.5rem; font-weight: 700; font-stretch: 85%; font-variant-numeric: tabular-nums; }
+.results dd { font-size: 1.4rem; font-weight: 700; font-stretch: 85%; font-variant-numeric: tabular-nums; }
 
 /* Proof */
 .beat--proof > .panel { max-width: 62rem; justify-self: center; display: grid; grid-template-columns: 1.25fr 1fr; gap: 2.5rem; background: rgba(255, 255, 255, 0.96); }
@@ -152,46 +127,35 @@ input[type='range'] { width: 100%; height: 2rem; accent-color: var(--brand); cur
 .stats dt { color: var(--muted); }
 .certs { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .certs li { padding: 0.25rem 0.8rem; border-radius: 999px; border: 1.5px solid var(--line); font-size: 0.92rem; font-weight: 500; }
-.quotes blockquote { font-size: 1.3rem; font-weight: 500; line-height: 1.3; text-wrap: pretty; }
+.quotes blockquote { font-size: 1.2rem; font-weight: 500; line-height: 1.35; text-wrap: pretty; }
 .quotes blockquote::before { content: '\201C'; }
 .quotes blockquote::after { content: '\201D'; }
 .quotes figcaption { margin-top: 0.35rem; font-size: 0.92rem; color: var(--muted); }
 .quotes figure + figure { padding-top: 1rem; border-top: 1.5px solid var(--line); }
 
-/* Quote form */
-form { display: grid; gap: 0.8rem; }
-form label { display: grid; gap: 0.25rem; font-size: 0.92rem; font-weight: 500; }
-form input { padding: 0.7rem 0.9rem; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; font: inherit; font-size: 1.0625rem; color: var(--ink); }
-form input:focus-visible { outline-offset: 0; border-color: var(--brand); }
-form .btn { justify-self: start; margin-top: 0.3rem; }
-#leadStatus:empty { display: none; }
+/* Quote: the message is shown before it goes. */
+.preview { border-radius: 14px; background: var(--wash); }
+.preview summary { cursor: pointer; padding: 0.7rem 0.9rem; font-weight: 600; font-size: 0.95rem; color: var(--brand-deep); }
+.preview pre { margin: 0 0.9rem; padding: 0.7rem 0.9rem; border-radius: 12px 12px 12px 4px; background: #dcf8c6; font: inherit; font-size: 0.92rem; white-space: pre-wrap; }
+.preview .next { margin: 0.7rem 0.9rem 0.9rem 2rem; display: grid; gap: 0.3rem; font-size: 0.92rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 
-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem; padding: 3rem var(--pad); background: var(--ink); color: #dfe5ea; }
-footer strong { font-size: 1.3rem; font-stretch: 112%; color: #fff; }
-footer p { margin-top: 0.6rem; }
-footer nav { display: grid; gap: 0.4rem; align-content: start; }
-
-/* ---- Phones: house on top, text in a sheet at the bottom ---- */
-@media (max-width: 860px) {
-  .nav nav { display: none; }
-}
+/* ---- Phones: the scene on top, the words in a sheet at the bottom ---- */
 @media (max-width: 760px) {
   .beat { align-items: end; padding: 5rem 1rem 1rem; }
-  .beat--hero { align-content: start; gap: 1rem; padding: 5.5rem 1.1rem 0; }
+  .hero-text { gap: 1rem; padding: 5.5rem 1.1rem 0; }
   .lede { font-size: 1.05rem; }
-  .panel { max-width: none; background: rgba(255, 255, 255, 0.9); }
+  .lede-more { display: none; }
+  .panel { max-width: none; background: rgba(255, 255, 255, 0.92); }
   .beat--tall { align-items: end; }
   .beat--tall > .panel { top: auto; bottom: 1rem; }
   .beat--proof > .panel { grid-template-columns: 1fr; gap: 1.5rem; }
   /* On phones the 3D cards and price bar tell the subsidy story; the paragraph would hide the family. */
   #subsidy p[data-copy] { display: none; }
+  .who-note { display: none; }
+  .choices { grid-template-columns: repeat(3, 1fr); }
+  .choices button { text-align: center; padding: 0.7rem 0.3rem; }
+  .choices span { display: none; }
   .meter { top: 4.6rem; right: auto; left: 50%; translate: -50% 0; }
-  .btn--glass { padding-left: 0.85rem; }
-  .nav { padding-inline: 1rem; }
-  .brand { font-size: 1.02rem; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  * { transition: none !important; }
+  .results dd { font-size: 1.2rem; }
 }

@@ -1,6 +1,6 @@
 // The 3D stage: a small island with a Tamil Nadu terrace house, a business
-// or a farm on it. Everything is driven by two numbers from the scroll:
-// `beat` (which story section is on screen) and `q` (how far the install is).
+// or a farm on it. Everything is driven by the scroll: `beat` (which story
+// section is on screen) plus progress values for each moment of the story.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -163,24 +163,85 @@ function solarArray(p, { cols, rows, x, y, z, tilt, post }) {
   bed.rotation.x = tilt;
   p.add(bed);
   const panels = [];
-  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+  for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
     const m = add(bed, new THREE.Mesh(new THREE.BoxGeometry(PW, 0.05, PH), PANEL_MATS),
       (i - (cols - 1) / 2) * (PW + GAP), 0.03, -(j + 0.5) * (PH + GAP));
     m.userData.restY = m.position.y;
     panels.push(m);
   }
-  return { panels, legs };
+  return { panels, legs, rows, cols, width, x };
 }
 
-function setInstall({ panels, legs }, q) {
+// q: install progress. n: how many panels this system has. Panels beyond n
+// lift away; changing n eases over time (dt ms). Returns true while easing.
+function setInstall(arr, q, n, dt) {
+  const { panels, legs, rows, cols, width, x } = arr;
+  const used = Math.min(panels.length, Math.max(1, Math.round(n)));
+  const span = Math.min(1, Math.ceil(used / rows) / cols);
   legs.visible = q > 0.001;
-  legs.scale.y = Math.max(0.001, ease(clamp(q * 7)));
+  legs.scale.set(span, Math.max(0.001, ease(clamp(q * 7))), 1);
+  legs.position.x = x - ((1 - span) * width) / 2;
+  let moving = false;
   panels.forEach((p, k) => {
-    const t = ease(clamp((q - 0.12 - (k / panels.length) * 0.6) / 0.25));
-    p.visible = t > 0;
-    p.position.y = p.userData.restY + (1 - t) * 6;
+    const want = k < used ? 1 : 0;
+    const d = p.userData;
+    if (d.own === undefined) d.own = want;
+    if (Math.abs(want - d.own) > 0.01) { d.own += (want - d.own) * (1 - Math.exp(-dt / 120)); moving = true; } else d.own = want;
+    const t = ease(clamp((q - 0.12 - (Math.min(k, used - 1) / used) * 0.6) / 0.25));
+    p.visible = t > 0 && d.own > 0.01;
+    p.position.y = d.restY + (1 - t) * 6 + (1 - d.own) * 1.2;
     p.rotation.x = (1 - t) * -0.5;
+    p.scale.setScalar(lerp(0.5, 1, d.own));
   });
+  return moving;
+}
+
+// A rupee coin, drawn once, for the money leaving on the grid wire.
+function coinTexture() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 64;
+  const x = c.getContext('2d');
+  x.fillStyle = '#f5c21b'; x.beginPath(); x.arc(32, 32, 30, 0, Math.PI * 2); x.fill();
+  x.strokeStyle = '#c99a06'; x.lineWidth = 3; x.stroke();
+  x.fillStyle = '#0a111e'; x.font = '700 38px system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('₹', 32, 34);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+const COIN = new THREE.MeshBasicMaterial({ map: coinTexture(), transparent: true, toneMapped: false });
+const COIN_GEO = new THREE.CircleGeometry(0.3, 20);
+const GLOW = new THREE.MeshBasicMaterial({ color: 0xf5c21b, toneMapped: false });
+
+// Pole, wire and meter: the house is tied to the grid. Coins run along the
+// wire from the house to the pole while the bill is being paid.
+function gridLine(p, { pole: [px, pz], from, meter }) {
+  const H = 5.8;
+  cyl(p, M.concrete, 0.14, H, px, 0, pz, 0.1);
+  box(p, M.steel, 1.3, 0.08, 0.08, px, H - 0.4, pz);
+  box(p, M.steel, 0.45, 0.6, 0.14, ...meter);
+  const top = new THREE.Vector3(px, H - 0.32, pz);
+  const a = new THREE.Vector3(...from);
+  const out = top.clone().add(top.clone().sub(a).setY(0).normalize().multiplyScalar(6)).setY(H - 0.9);
+  const sag = (u, v) => u.clone().lerp(v, 0.5).add(new THREE.Vector3(0, -0.45, 0));
+  const curve = new THREE.CatmullRomCurve3([a, sag(a, top), top, sag(top, out), out]);
+  const wire = new THREE.Mesh(new THREE.TubeGeometry(curve, 40, 0.03, 5), M.dark);
+  p.add(wire);
+  const coins = Array.from({ length: 6 }, () => { const m = new THREE.Mesh(COIN_GEO, COIN); m.visible = false; p.add(m); return m; });
+  return { curve, coins };
+}
+
+// Cable from the panels to the inverter box, drawn on at switch-on, with a lamp
+// and three beads of light running down it.
+function powerLine(p, pts) {
+  const curve = new THREE.CatmullRomCurve3(pts.map((v) => new THREE.Vector3(...v)), false, 'catmullrom', 0);
+  const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 48, 0.05, 5), M.brand);
+  tube.visible = false;
+  p.add(tube);
+  const [ex, ey, ez] = pts[pts.length - 1];
+  box(p, M.white, 0.5, 0.7, 0.16, ex, ey - 0.7, ez);
+  const lamp = box(p, new THREE.MeshBasicMaterial({ color: 0x23282d }), 0.1, 0.1, 0.04, ex, ey - 0.25, ez + 0.09);
+  const beads = Array.from({ length: 3 }, () => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 8), GLOW); m.visible = false; p.add(m); return m; });
+  return { curve, tube, lamp, beads, n: tube.geometry.index.count };
 }
 
 // --- The three sites ---------------------------------------------------
@@ -224,9 +285,11 @@ function home() {
   box(g, M.path, 1.8, 0.05, 2.5, 2.6, 0, 4.6);
   palm(g, -5.7, 2.2, 6.5);
   shrub(g, -4.6, 4.5); shrub(g, 5.4, 4.3, 0.9); shrub(g, 5.6, -2.5, 1.2);
-  const arr = solarArray(g, { cols: 4, rows: 2, x: -0.9, y: 6.4, z: 2.2, tilt: 0.2, post: 0.3 });
+  const arr = solarArray(g, { cols: 5, rows: 2, x: -1.0, y: 6.4, z: 2.2, tilt: 0.2, post: 0.3 });
   const crowd = folk(g, 1.1, 4.5, [[-0.4, 0, 1.5, CLOTH.pink], [0.4, 0, 1.65, CLOTH.white], [0, 0.45, 1, CLOTH.yellow]]);
-  return { g, arr, crowd, zoom: 1, lift: 1 };
+  const grid = gridLine(g, { pole: [-6.6, 6.2], from: [-3.6, 5.9, 2.9], meter: [-3.3, 1.1, 2.84] });
+  const wire = powerLine(g, [[1.17, 6.5, 2.2], [1.17, 7.0, 2.9], [1.17, 6.9, 3.02], [1.17, 2.2, 3.02]]);
+  return { g, arr, crowd, grid, wire, zoom: 1, lift: 1 };
 }
 
 function business() {
@@ -250,7 +313,9 @@ function business() {
   tree(g, 7.2, 2.6); tree(g, -7.4, -1.5); shrub(g, 6.2, 4.6);
   const arr = solarArray(g, { cols: 8, rows: 3, x: -0.7, y: 4.4, z: 2.9, tilt: 0.17, post: 0.3 });
   const crowd = folk(g, 1.2, 5.2, [[-0.35, 0, 1.65, CLOTH.blue], [0.4, 0, 1.55, CLOTH.pink]]);
-  return { g, arr, crowd, zoom: 1.22, lift: 0.72 };
+  const grid = gridLine(g, { pole: [-7.4, 5.2], from: [-5.5, 4.0, 3.3], meter: [-5.0, 1.1, 3.34] });
+  const wire = powerLine(g, [[0.35, 4.5, 2.9], [0.35, 4.8, 3.33], [0.35, 4.7, 3.45], [0.35, 1.9, 3.45]]);
+  return { g, arr, crowd, grid, wire, zoom: 1.22, lift: 0.72 };
 }
 
 function farm() {
@@ -268,9 +333,16 @@ function farm() {
   palm(g, -2.5, -5.8, 6.5); palm(g, 6.4, -5.2, 5.5);
   shrub(g, -0.3, -4.6, 1.1);
   const arr = solarArray(g, { cols: 5, rows: 2, x: 2.2, y: 0, z: 4.6, tilt: 0.32, post: 0.9 });
-  const tick = (q) => { water.visible = stream.visible = q > 0.8; };
+  // Water starts to flow once the system is switched on.
+  const tick = (p) => {
+    const e = ease(clamp((p - 0.5) / 0.4));
+    water.visible = stream.visible = e > 0;
+    stream.scale.y = Math.max(0.001, e);
+    water.scale.set(Math.max(0.001, e), 1, Math.max(0.001, e));
+  };
   const crowd = folk(g, -0.9, 4.6, [[-0.35, 0, 1.65, CLOTH.white], [0.4, 0, 1.5, CLOTH.green]]);
-  return { g, arr, crowd, zoom: 1.15, lift: 0.4, tick };
+  const wire = powerLine(g, [[2.4, 1.95, 1.4], [2.4, 0.08, 1.3], [2.4, 0.08, -1.85], [2.4, 1.7, -1.85]]);
+  return { g, arr, crowd, wire, zoom: 1.15, lift: 0.4, tick };
 }
 
 const BUILD = { home, business, farm };
@@ -280,20 +352,22 @@ const BUILD = { home, business, farm };
 // sections; fractions are stops inside a long section. Shifts are fractions of
 // the screen and make room for the text.
 const TRACK = [
-  [0, 24, 7, 45, 3.4, 0, 0.37, 0.26], // hero
+  [0, 24, 7, 45, 3.4, 0, 0.37, 0.26], // hero (under the photo)
   [1, 38, 13, 31, 3.2, 0.21, 0.02, -0.2], // who is it for
-  [2, -32, 11, 29, 3.2, -0.21, 0.02, -0.2], // the bill
+  [2, -32, 11, 29, 3.2, -0.21, 0.02, -0.2], // the bill: pole, wire and meter in view
+  [2.6, -42, 12, 28, 3.2, -0.21, 0.02, -0.2], // slow drift while the bill climbs
   [3, 18, 36, 27, 5.6, 0.2, 0, -0.2], // install starts, looking down at the roof
-  [3.8, 46, 31, 28, 5.1, 0.2, 0, -0.2], // install done
+  [3.6, 46, 31, 28, 5.1, 0.2, 0, -0.2], // last panel lands
+  [3.84, 52, 28, 26, 4.6, 0.2, 0, -0.2], // switch-on, cable to the inverter
   [4, 16, 9, 21, 2.6, 0.2, 0.04, -0.24], // subsidy story, down at the gate with the family
   [4.58, 27, 10, 21, 2.6, 0.2, 0.04, -0.24],
-  [5, -24, 16, 30, 3.4, -0.21, 0.02, -0.2], // calculator
+  [5, 30, 34, 27, 5.4, -0.21, 0, -0.27], // calculator: up to the roof so it can answer the slider
   [6, 8, 9, 40, 3.2, 0, 0.26, -0.24], // proof
-  [7, 30, 8, 30, 3.2, 0.21, 0.02, -0.2], // quote
+  [7, 30, 8, 30, 3.2, 0.21, 0.02, -0.2], // quote, at dusk
 ];
 const LAST_BEAT = TRACK[TRACK.length - 1][0];
 
-export function createScene(canvas) {
+export function createScene(canvas, reduce = false) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -314,7 +388,7 @@ export function createScene(canvas) {
   cyl(scene, M.earth, 9, 1.1, 0, -1.2, 0, 9.6).castShadow = false;
   cyl(scene, M.grass, 9.6, 0.12, 0, -0.12, 0).castShadow = false;
 
-  let site = null, born = 0, W = 1, H = 1, cardText = null;
+  let site = null, born = 0, W = 1, H = 1, cardText = null, fill = 6, settling = false, lastT = performance.now();
 
   const paintCards = () => {
     site.leaders?.forEach(drawTag);
@@ -356,9 +430,13 @@ export function createScene(canvas) {
     camera.aspect = W / H;
   }
 
-  const busy = () => performance.now() - born < 500;
+  const busy = () => performance.now() - born < 500 || settling;
+  const setFill = (n) => { fill = n; };
 
-  function update(beat, q, s) {
+  function update(beat, { q, s, p, flow }) {
+    const now = performance.now();
+    const dt = reduce ? 1e6 : Math.min(64, now - lastT);
+    lastT = now;
     const tod = clamp(beat / LAST_BEAT);
     // Sun crosses the sky once over the whole story.
     const a = lerp(0.14, 0.86, tod) * Math.PI;
@@ -367,7 +445,8 @@ export function createScene(canvas) {
     sun.color.setRGB(1, lerp(1, 0.7, dusk), lerp(1, 0.46, dusk));
     sun.intensity = lerp(3, 1.9, dusk);
     hemi.intensity = lerp(1.2, 0.7, dusk);
-    M.glass.emissiveIntensity = dusk * 1.8;
+    // Windows glow briefly at switch-on, then for real at dusk.
+    M.glass.emissiveIntensity = Math.max(dusk * 1.8, 0.6 * smooth(clamp((p - 0.5) / 0.3)) * (1 - clamp((beat - 3.95) / 0.1)));
 
     let i = 0;
     while (i < TRACK.length - 2 && TRACK[i + 1][0] <= beat) i++;
@@ -381,11 +460,37 @@ export function createScene(canvas) {
     camera.lookAt(0, ty, 0);
     camera.setViewOffset(W, H, -(phone ? 0 : k(4)) * W, -(phone ? k(6) : k(5)) * H, W, H);
 
-    const grow = ease(clamp((performance.now() - born) / 450));
-    site.g.scale.setScalar(lerp(0.9, 1, grow));
-    site.g.position.y = (1 - grow) * -0.5;
-    setInstall(site.arr, q);
-    site.tick?.(q);
+    // A new site rises and turns into place, like a turntable.
+    const grow = reduce ? 1 : ease(clamp((now - born) / 600));
+    site.g.scale.setScalar(lerp(0.6, 1, grow));
+    site.g.position.y = (grow - 1) * 1.6;
+    site.g.rotation.y = (grow - 1) * 1.2;
+    settling = setInstall(site.arr, q, fill, dt);
+    site.tick?.(p);
+
+    // Money out: coins slide from the house to the pole, fewer as panels land.
+    if (site.grid) {
+      const { curve, coins } = site.grid;
+      coins.forEach((c, k) => {
+        const t = (beat * 3 + k / coins.length) % 1;
+        c.visible = flow > 0.02 && k < Math.ceil(flow * coins.length);
+        if (!c.visible) return;
+        c.position.copy(curve.getPoint(t));
+        c.scale.setScalar(Math.max(0.001, Math.sin(Math.PI * t)));
+        c.quaternion.copy(camera.quaternion);
+      });
+    }
+    // Power in: the cable draws itself down the wall, the lamp lights, beads flow.
+    if (site.wire) {
+      const w = site.wire;
+      w.tube.visible = p > 0 && beat < 4.6;
+      w.tube.geometry.setDrawRange(0, Math.floor((w.n * ease(clamp(p / 0.4))) / 3) * 3);
+      w.lamp.material.color.set(p > 0.4 ? 0xf5c21b : 0x23282d);
+      w.beads.forEach((b, i) => {
+        b.visible = p > 0.4 && beat < 4;
+        if (b.visible) b.position.copy(w.curve.getPointAt(((beat - 3.62) * 8 + i / 3) % 1));
+      });
+    }
 
     // Subsidy story: the price appears over the people, then each cheque flies in
     // and they jump. Everything leaves before the calculator.
@@ -415,11 +520,11 @@ export function createScene(canvas) {
       l.tag.quaternion.copy(camera.quaternion);
     });
     const hop = (at) => Math.sin(Math.PI * clamp((s - at) / 0.12));
-    site.crowd.position.y = 0.3 * (hop(0.44) + hop(0.78));
+    site.crowd.position.y = 0.3 * (hop(0.44) + hop(0.78) + Math.sin(Math.PI * clamp((p - 0.55) / 0.3)));
     renderer.render(scene, camera);
   }
 
   setVariant('home');
   resize();
-  return { setVariant, setSubsidy, update, resize, busy };
+  return { setVariant, setSubsidy, setFill, update, resize, busy };
 }

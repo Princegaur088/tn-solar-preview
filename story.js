@@ -17,7 +17,8 @@ const BASE = new URL('./', import.meta.url).href;
 const tall = () => innerWidth / innerHeight < 0.9;
 
 // ---- The photos ---------------------------------------------------------
-// [desktop file, phone file or null, focus x%, focus y%] in assets/.
+// [desktop file, phone file or null, focus x%, focus y%, looping clip or null] in assets/.
+// A clip plays while its chapter is on screen; the photo is its poster until it loads.
 const SHOTS = {
   homeAfter: ['home-after.webp', 'home-after-phone.webp', 50, 100],
   homeDusk: ['scenes/home-dusk.webp', 'scenes/home-dusk-phone.webp', 50, 100],
@@ -27,17 +28,18 @@ const SHOTS = {
   farmBefore: ['scenes/farm-before.webp', null, 45, 80],
   farmAfter: ['scenes/farm-after.webp', null, 40, 80],
   farmDusk: ['scenes/farm-dusk.webp', null, 40, 80],
-  meter: ['scenes/meter.webp', null, 50, 45],
-  diesel: ['scenes/diesel.webp', null, 70, 60],
-  roof: ['scenes/roof.webp', null, 62, 60],
-  inverter: ['scenes/inverter.webp', null, 50, 45],
-  family: ['scenes/family.webp', null, 58, 55],
-  owner: ['scenes/owner.webp', null, 50, 50],
-  farmer: ['scenes/farmer.webp', null, 50, 55],
+  meter: ['scenes/meter-clip.webp', null, 40, 45, 'clips/meter.mp4'],
+  diesel: ['scenes/diesel-clip.webp', null, 70, 60, 'clips/diesel.mp4'],
+  roof: ['scenes/roof-clip.webp', null, 62, 60, 'clips/roof.mp4'],
+  inverter: ['scenes/inverter-clip.webp', null, 50, 45, 'clips/inverter.mp4'],
+  family: ['scenes/family-clip.webp', null, 58, 55, 'clips/family.mp4'],
+  owner: ['scenes/owner-clip.webp', null, 50, 50, 'clips/owner.mp4'],
+  farmer: ['scenes/farmer-clip.webp', null, 50, 55, 'clips/farmer.mp4'],
 };
 
 // Which photos each chapter shows for each kind of site. "film" is the home
-// install sequence; [a, b] means b is revealed over a as progress grows.
+// install sequence and "dusk" the home day-to-dusk sequence, both scrubbed by
+// scroll; [a, b] means b is revealed over a as progress grows.
 const SCENES = {
   hero: { home: 'film', business: ['bizBefore', 'bizAfter'], farm: ['farmBefore', 'farmAfter'] },
   choose: { home: 'homeAfter', business: 'bizAfter', farm: 'farmAfter' },
@@ -46,7 +48,7 @@ const SCENES = {
   switch: { home: 'inverter', business: 'inverter', farm: 'farmer' },
   subsidy: { home: 'family', business: 'owner', farm: 'farmer' },
   calc: { home: 'film', business: ['bizBefore', 'bizAfter'], farm: ['farmBefore', 'farmAfter'] },
-  dusk: { home: ['homeAfter', 'homeDusk'], business: ['bizAfter', 'bizDusk'], farm: ['farmAfter', 'farmDusk'] },
+  dusk: { home: 'dusk', business: ['bizAfter', 'bizDusk'], farm: ['farmAfter', 'farmDusk'] },
   proof: { home: 'homeDusk', business: 'bizDusk', farm: 'farmDusk' },
   quote: { home: 'homeDusk', business: 'bizDusk', farm: 'farmDusk' },
 };
@@ -60,42 +62,57 @@ const SPOTS = {
 
 const stage = $('#stage');
 const layers = {};
-for (const [key, [desk, phone, fx, fy]] of Object.entries(SHOTS)) {
-  const img = document.createElement('img');
-  img.alt = '';
-  img.decoding = 'async';
-  img.className = 'shot';
-  img.dataset.desk = BASE + 'assets/' + desk;
-  if (phone) img.dataset.phone = BASE + 'assets/' + phone;
-  img.style.objectPosition = `${fx}% ${fy}%`;
-  stage.append(img);
-  layers[key] = img;
+for (const [key, [desk, phone, fx, fy, clip]] of Object.entries(SHOTS)) {
+  const moving = clip && !reduce;
+  const el = document.createElement(moving ? 'video' : 'img');
+  if (moving) {
+    Object.assign(el, { muted: true, loop: true, playsInline: true, preload: 'none' });
+    el.setAttribute('muted', '');
+    el.setAttribute('playsinline', '');
+    el.dataset.clip = BASE + 'assets/' + clip;
+  } else {
+    el.alt = '';
+    el.decoding = 'async';
+  }
+  el.className = 'shot';
+  el.dataset.desk = BASE + 'assets/' + desk;
+  if (phone) el.dataset.phone = BASE + 'assets/' + phone;
+  el.style.objectPosition = `${fx}% ${fy}%`;
+  stage.append(el);
+  layers[key] = el;
 }
+// Point an image (or a clip's poster and source) at the right file once it is needed.
 const want = (key) => {
-  const img = layers[key];
-  const src = tall() && img.dataset.phone ? img.dataset.phone : img.dataset.desk;
-  if (img.dataset.src !== src) { img.dataset.src = src; img.src = src; }
-  return img;
+  const el = layers[key];
+  const still = tall() && el.dataset.phone ? el.dataset.phone : el.dataset.desk;
+  if (el.dataset.src === still) return el;
+  el.dataset.src = still;
+  if (el.tagName === 'VIDEO') { el.poster = still; el.src = el.dataset.clip; } else el.src = still;
+  return el;
 };
 
-// ---- Home install film (canvas, drawn frame by frame) --------------------
+// ---- Home films (canvas, drawn frame by frame as you scroll) --------------
+// install: the panels going on. dusk: the same house from day into evening.
 const film = $('#film');
 const ctx = film.getContext('2d');
-const FILMS = {
-  wide: { count: 41, src: (i) => `${BASE}assets/seq/desk/${String(i).padStart(2, '0')}.webp` },
-  tall: { count: 41, src: (i) => `${BASE}assets/seq/phone/${String(i).padStart(2, '0')}.webp` },
+const seq = (dir, count) => ({ count, src: (i) => `${BASE}assets/seq/${dir}/${String(i).padStart(2, '0')}.webp` });
+const REELS = {
+  install: { wide: seq('desk', 41), tall: seq('phone', 41) },
+  dusk: { wide: seq('dusk-desk', 41), tall: seq('dusk-phone', 41) },
 };
-let reel = null, frames = [], shown = -1;
-function loadReel() {
+const loaded = {}; // "install:wide" -> array of frames
+let shown = -1;
+function loadReel(name) {
   const kind = tall() ? 'tall' : 'wide';
-  if (reel === FILMS[kind]) return;
-  reel = FILMS[kind];
-  frames = Array.from({ length: reel.count }, () => null);
-  shown = -1;
+  const id = `${name}:${kind}`;
+  if (loaded[id]) return;
+  const reel = REELS[name][kind];
+  const frames = (loaded[id] = Array.from({ length: reel.count }, () => null));
+  // First and last frames first, so the start and the payoff are ready at once.
   const order = [0, reel.count - 1, ...Array.from({ length: reel.count - 2 }, (_, i) => i + 1)];
   let at = 0;
   const next = () => {
-    if (at >= order.length || reel !== FILMS[kind]) return;
+    if (at >= order.length) return;
     const i = order[at++];
     const img = new Image();
     img.onload = () => { frames[i] = img; dirty = true; next(); };
@@ -112,12 +129,13 @@ function sizeFilm() {
 }
 // Cover the screen anchored to the bottom; on wide screens leave room above the
 // roof for the headline by stretching the photo's own top row of sky.
-function drawFilm(t, hero) {
-  if (!reel) return;
-  let i = Math.round(t * (reel.count - 1));
+function drawFilm(name, t, hero) {
+  const frames = loaded[`${name}:${tall() ? 'tall' : 'wide'}`];
+  if (!frames) return loadReel(name);
+  let i = Math.round(t * (frames.length - 1));
   while (i > 0 && !frames[i]) i--;
   const img = frames[i];
-  const key = i + (hero ? 'h' : 'c');
+  const key = name + i + (hero ? 'h' : 'c');
   if (!img || key === shown) return;
   shown = key;
   const W = film.width, H = film.height, r = W / H;
@@ -167,6 +185,7 @@ function render() {
   // Switch-on chapter
   $('#switchLine').textContent = T.switch[segment];
   $('#units').dataset.to = farm ? '' : est.units;
+  $('#units').parentElement.hidden = farm; // a pump has no monthly units to show
   // Subsidy chapter
   $('#subH').textContent = T.subsidy[segment].h;
   const S = T.subsidy;
@@ -236,7 +255,7 @@ addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSpots(); });
 // Where a point on a photo lands on screen, for object-fit: cover.
 function project(img, x, y) {
   const W = innerWidth, H = innerHeight;
-  const iw = img.naturalWidth || 16, ih = img.naturalHeight || 9;
+  const iw = img.naturalWidth || img.videoWidth || 16, ih = img.naturalHeight || img.videoHeight || 9;
   const s = Math.max(W / iw, H / ih);
   const [, , fx, fy] = SHOTS[Object.keys(layers).find((k) => layers[k] === img)];
   const ox = (W - iw * s) * (fx / 100), oy = (H - ih * s) * (fy / 100);
@@ -275,7 +294,7 @@ let bounds = [];
 function measure() {
   bounds = chapters.map((c) => [c.offsetTop, c.offsetHeight]);
   sizeFilm();
-  loadReel();
+  loadReel('install');
   dirty = true;
 }
 
@@ -301,7 +320,7 @@ function paint() {
 
   // Photos: show this chapter's, ease the rest away, give the active one a slow push-in.
   const scene = SCENES[name][seg];
-  const showFilm = scene === 'film';
+  const showFilm = scene === 'film' || scene === 'dusk';
   const [base, over] = Array.isArray(scene) ? scene : [showFilm ? null : scene, null];
   for (const [key, img] of Object.entries(layers)) {
     const on = key === base || key === over;
@@ -309,11 +328,20 @@ function paint() {
     if (on) want(key);
     // Only the revealed photo keeps a wipe or fade; every other photo starts clean.
     if (key !== over) { img.style.clipPath = ''; img.style.opacity = ''; }
+    // Clips play only while on screen.
+    if (img.tagName === 'VIDEO') {
+      if (on && img.paused) img.play().catch(() => {});
+      else if (!on && !img.paused) img.pause();
+    }
   }
   // Start loading the next two chapters' photos so they are ready on arrival.
   for (const next of chapters.slice(active + 1, active + 3)) {
     const sc = SCENES[next.dataset.ch][seg];
-    for (const k of [].concat(sc)) if (k !== 'film') want(k);
+    for (const k of [].concat(sc)) {
+      if (k === 'film') loadReel('install');
+      else if (k === 'dusk') loadReel('dusk');
+      else want(k);
+    }
   }
   film.classList.toggle('on', showFilm);
   const zoom = reduce ? 1 : 1 + 0.08 * ease(p);
@@ -326,7 +354,8 @@ function paint() {
     layers[over].style.transform = name === 'dusk' ? `scale(${zoom})` : '';
   }
   // Calculator: the film's panels land between about 40% and 90% of the clip.
-  if (showFilm) drawFilm(name === 'calc' ? lerp(0.4, 0.92, calcFill()) : clamp(p / 0.8), name === 'hero');
+  if (scene === 'dusk') drawFilm('dusk', clamp((p - 0.05) / 0.7), false);
+  else if (showFilm) drawFilm('install', name === 'calc' ? lerp(0.4, 0.92, calcFill()) : clamp(p / 0.8), name === 'hero');
 
   // Hero caption
   if (name === 'hero') $('#filmCaption').textContent = T.hero.film[p < 0.05 ? 0 : p < 0.78 ? 1 : 2];
@@ -382,4 +411,4 @@ setSegment('home');
 measure();
 requestAnimationFrame(frame);
 // Keep frames coming in as they load.
-setInterval(() => { if (frames.some((f) => !f)) dirty = true; }, 400);
+setInterval(() => { if (Object.values(loaded).some((f) => f.some((x) => !x))) dirty = true; }, 400);

@@ -7,7 +7,7 @@ import json, pathlib, re, html
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 STRINGS = json.loads(re.sub(r'^\s*export default\s*', '', (ROOT / 'strings.js').read_text()))
-V = '13'  # bump to make browsers fetch fresh CSS and JS
+V = '16'  # bump to make browsers fetch fresh CSS and JS
 
 ARROW = '<i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>'
 DOWN = '<i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 3v9M4 8.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>'

@@ -14,6 +14,11 @@ document.querySelectorAll('[data-wa]').forEach((a) => {
   a.rel = 'noopener';
 });
 
+// Background clips stay on their still poster for visitors who ask for less motion.
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('video[autoplay]').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
+}
+
 // Before/after photos: drag the slider to reveal the second photo.
 document.querySelectorAll('[data-compare]').forEach((fig) => {
   const input = fig.querySelector('input[type="range"]');

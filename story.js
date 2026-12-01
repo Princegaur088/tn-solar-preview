@@ -1,7 +1,10 @@
 // Photoreal scroll story. Every chapter is a full-screen photo that reacts to
 // scroll, taps and the bill slider. Words come from strings.js, numbers from calc.js.
-import { estimate, SEGMENTS } from './calc.js';
-import STRINGS from './strings.js';
+// Load calc.js and strings.js with this file's own ?v= so a new release never
+// mixes fresh code with cached words or prices.
+const V = new URL(import.meta.url).search;
+const { estimate, SEGMENTS } = await import(`./calc.js${V}`);
+const { default: STRINGS } = await import(`./strings.js${V}`);
 
 const WHATSAPP = '916374078085';
 const $ = (s, el = document) => el.querySelector(s);
@@ -30,35 +33,29 @@ const SHOTS = {
   farmDusk: ['scenes/farm-dusk.webp', null, 40, 80],
   meter: ['scenes/meter-clip.webp', null, 40, 45, 'clips/meter.mp4'],
   diesel: ['scenes/diesel-clip.webp', null, 70, 60, 'clips/diesel.mp4'],
-  roof: ['scenes/roof-clip.webp', null, 62, 60, 'clips/roof.mp4'],
-  inverter: ['scenes/inverter-clip.webp', null, 50, 45, 'clips/inverter.mp4'],
   family: ['scenes/family-clip.webp', null, 58, 55, 'clips/family.mp4'],
   owner: ['scenes/owner-clip.webp', null, 50, 50, 'clips/owner.mp4'],
   farmer: ['scenes/farmer-clip.webp', null, 50, 55, 'clips/farmer.mp4'],
 };
 
 // Which photos each chapter shows for each kind of site. "film" is the home
-// install sequence and "dusk" the home day-to-dusk sequence, both scrubbed by
-// scroll; [a, b] means b is revealed over a as progress grows.
+// install sequence and "journey" the 3D story, both scrubbed by scroll;
+// [a, b] means b is revealed over a as progress grows.
 const SCENES = {
   hero: { home: 'film', business: ['bizBefore', 'bizAfter'], farm: ['farmBefore', 'farmAfter'] },
   choose: { home: 'homeAfter', business: 'bizAfter', farm: 'farmAfter' },
   bill: { home: 'meter', business: 'meter', farm: 'diesel' },
-  install: { home: 'roof', business: 'bizAfter', farm: 'farmAfter' },
-  switch: { home: 'inverter', business: 'inverter', farm: 'farmer' },
   subsidy: { home: 'family', business: 'owner', farm: 'farmer' },
   calc: { home: 'film', business: ['bizBefore', 'bizAfter'], farm: ['farmBefore', 'farmAfter'] },
-  dusk: { home: 'dusk', business: ['bizAfter', 'bizDusk'], farm: ['farmAfter', 'farmDusk'] },
   proof: { home: 'homeDusk', business: 'bizDusk', farm: 'farmDusk' },
   quote: { home: 'homeDusk', business: 'bizDusk', farm: 'farmDusk' },
 };
 
-// Tap points on the install photo, as % of the photo: [key, x, y].
-const SPOTS = {
-  home: [['panels', 52, 40], ['frame', 44, 68], ['team', 70, 64], ['wiring', 22, 58]],
-  business: [['panels', 50, 44], ['frame', 30, 50], ['team', 72, 74], ['wiring', 56, 74]],
-  farm: [['panels', 30, 78], ['frame', 12, 92], ['team', 70, 74], ['wiring', 58, 84]],
-};
+// The 3D journey (tools/journey.py): one Blender reel from first message to
+// switched on. Step i of the page plays the reel from BEATS[i] to BEATS[i + 1];
+// keep these in step with BEATS in journey.py.
+const BEATS = [0, 0.10, 0.20, 0.30, 0.38, 0.50, 0.62, 0.76, 0.84, 0.90, 1];
+for (let i = 0; i < 10; i++) SCENES[`j${i}`] = { home: 'journey', business: 'journey', farm: 'journey' };
 
 const stage = $('#stage');
 const layers = {};
@@ -92,13 +89,13 @@ const want = (key) => {
 };
 
 // ---- Home films (canvas, drawn frame by frame as you scroll) --------------
-// install: the panels going on. dusk: the same house from day into evening.
+// install: the panels going on (photo). journey: deal to switched on (3D).
 const film = $('#film');
 const ctx = film.getContext('2d');
-const seq = (dir, count) => ({ count, src: (i) => `${BASE}assets/seq/${dir}/${String(i).padStart(2, '0')}.webp` });
+const seq = (dir, count, pad = 2) => ({ count, src: (i) => `${BASE}assets/seq/${dir}/${String(i).padStart(pad, '0')}.webp` });
 const REELS = {
   install: { wide: seq('desk', 41), tall: seq('phone', 41) },
-  dusk: { wide: seq('dusk-desk', 41), tall: seq('dusk-phone', 41) },
+  journey: { wide: seq('journey-desk', 241, 3), tall: seq('journey-phone', 241, 3) },
 };
 const loaded = {}; // "install:wide" -> array of frames
 let shown = -1;
@@ -108,8 +105,12 @@ function loadReel(name) {
   if (loaded[id]) return;
   const reel = REELS[name][kind];
   const frames = (loaded[id] = Array.from({ length: reel.count }, () => null));
-  // First and last frames first, so the start and the payoff are ready at once.
-  const order = [0, reel.count - 1, ...Array.from({ length: reel.count - 2 }, (_, i) => i + 1)];
+  // Coarse to fine: every 16th frame, then every 8th, and so on, so a rough
+  // version of the whole reel is ready early and fills in while you read.
+  const order = [reel.count - 1];
+  for (let step = 16; step >= 1; step /= 2) {
+    for (let i = 0; i < reel.count; i += step) if (!order.includes(i)) order.push(i);
+  }
   let at = 0;
   const next = () => {
     if (at >= order.length) return;
@@ -132,8 +133,10 @@ function sizeFilm() {
 function drawFilm(name, t, hero) {
   const frames = loaded[`${name}:${tall() ? 'tall' : 'wide'}`];
   if (!frames) return loadReel(name);
-  let i = Math.round(t * (frames.length - 1));
-  while (i > 0 && !frames[i]) i--;
+  // Nearest frame that has loaded, either side of the one we want.
+  const at = Math.round(t * (frames.length - 1));
+  let i = at;
+  for (let d = 1; !frames[i] && d < frames.length; d++) i = frames[at - d] ? at - d : frames[at + d] ? at + d : at;
   const img = frames[i];
   const key = name + i + (hero ? 'h' : 'c');
   if (!img || key === shown) return;
@@ -150,7 +153,7 @@ function drawFilm(name, t, hero) {
 const state = { segment: 'home', bill: SEGMENTS.home.start, touched: false };
 let est = estimate('home', state.bill);
 let dirty = true;
-const billInput = $('#bill');
+const billInput = $('#billRange');
 
 function setSegment(segment) {
   state.segment = segment;
@@ -163,7 +166,6 @@ function setSegment(segment) {
   document.body.dataset.segment = segment;
   $$('button[data-segment]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.segment === segment)));
   $('#chooseGo').textContent = T.choose.go[segment];
-  closeSpots();
   render();
 }
 
@@ -174,18 +176,18 @@ function render() {
   // Bill chapter
   $('#billH').textContent = T.bill[segment].h;
   $('#billLine').textContent = T.bill[segment].line;
-  // Install chapter
-  $$('.spot').forEach((b, i) => {
-    const [key] = SPOTS[segment][i];
-    const spot = T.install.spots[key];
-    b.dataset.key = key;
-    b.querySelector('.spot-t').textContent = spot.t;
-    b.querySelector('.spot-d').textContent = key === 'panels' ? fill(spot[segment], est) : spot.d;
-  });
-  // Switch-on chapter
-  $('#switchLine').textContent = T.switch[segment];
+  // Journey: panels line, quote card, units and the bill after.
+  const J = T.journey;
+  $('#jline6').textContent = farm ? J.panelsFarm : fill(J.steps[6].d, est);
+  const Q = J.quote;
+  const quote = farm ? [[Q.size, `${state.bill} HP`], [Q.price, Q.afterSurvey], [Q.pay, Q.farmPay]]
+    : [[Q.size, `${est.kw} kW · ${est.panels} ${Q.panels}`], [Q.price, inr(est.cost)], [Q.pay, inr(est.net)]];
+  $$('#quoteCard > div').forEach((d, i) => { d.firstElementChild.textContent = quote[i][0]; d.lastElementChild.textContent = quote[i][1]; });
   $('#units').dataset.to = farm ? '' : est.units;
   $('#units').parentElement.hidden = farm; // a pump has no monthly units to show
+  $('#afterLabel').textContent = farm ? J.farmValue : J.billAfter;
+  $('#afterValue').textContent = farm ? '' : inr(est.billAfter);
+  $('#afterPer').textContent = farm ? '' : J.perMonth;
   // Subsidy chapter
   $('#subH').textContent = T.subsidy[segment].h;
   const S = T.subsidy;
@@ -229,10 +231,6 @@ function render() {
     billInput.setAttribute('aria-valuetext', inr(state.bill));
   }
   $('#calcNote').textContent = !farm && est.capped ? fill(C.cap, est) : C.note;
-  // Dusk chapter
-  $('#duskLabel').textContent = T.dusk[segment];
-  $('#duskValue').textContent = farm ? T.dusk.farmValue : inr(est.billAfter);
-  $('#duskPer').textContent = farm ? '' : T.dusk.perMonth;
   updatePreview();
   dirty = true;
 }
@@ -240,27 +238,6 @@ function render() {
 $$('button[data-segment]').forEach((b) => b.addEventListener('click', () => setSegment(b.dataset.segment)));
 billInput.addEventListener('input', () => { state.bill = +billInput.value; state.touched = true; render(); });
 $$('[data-hp]').forEach((b) => b.addEventListener('click', () => { state.bill = +b.dataset.hp; state.touched = true; render(); }));
-
-// ---- Tap points -------------------------------------------------------------
-function closeSpots(except) {
-  $$('.spot').forEach((b) => { if (b !== except) b.setAttribute('aria-expanded', 'false'); });
-}
-$$('.spot').forEach((b) => b.addEventListener('click', () => {
-  const open = b.getAttribute('aria-expanded') !== 'true';
-  closeSpots(b);
-  b.setAttribute('aria-expanded', String(open));
-}));
-addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSpots(); });
-
-// Where a point on a photo lands on screen, for object-fit: cover.
-function project(img, x, y) {
-  const W = innerWidth, H = innerHeight;
-  const iw = img.naturalWidth || img.videoWidth || 16, ih = img.naturalHeight || img.videoHeight || 9;
-  const s = Math.max(W / iw, H / ih);
-  const [, , fx, fy] = SHOTS[Object.keys(layers).find((k) => layers[k] === img)];
-  const ox = (W - iw * s) * (fx / 100), oy = (H - ih * s) * (fy / 100);
-  return [ox + (x / 100) * iw * s, oy + (y / 100) * ih * s];
-}
 
 // ---- Quote --------------------------------------------------------------------
 const DISTRICTS = 'Ariyalur,Chengalpattu,Chennai,Coimbatore,Cuddalore,Dharmapuri,Dindigul,Erode,Kallakurichi,Kancheepuram,Kanniyakumari,Karaikal,Karur,Krishnagiri,Madurai,Mayiladuthurai,Nagapattinam,Namakkal,Nilgiris,Perambalur,Pudukkottai,Ramanathapuram,Ranipet,Salem,Sivaganga,Tenkasi,Thanjavur,Theni,Thoothukudi,Tiruchirappalli,Tirunelveli,Tirupathur,Tiruppur,Tiruvallur,Tiruvannamalai,Tiruvarur,Vellore,Viluppuram,Virudhunagar';
@@ -320,7 +297,7 @@ function paint() {
 
   // Photos: show this chapter's, ease the rest away, give the active one a slow push-in.
   const scene = SCENES[name][seg];
-  const showFilm = scene === 'film' || scene === 'dusk';
+  const showFilm = scene === 'film' || scene === 'journey';
   const [base, over] = Array.isArray(scene) ? scene : [showFilm ? null : scene, null];
   for (const [key, img] of Object.entries(layers)) {
     const on = key === base || key === over;
@@ -339,7 +316,7 @@ function paint() {
     const sc = SCENES[next.dataset.ch][seg];
     for (const k of [].concat(sc)) {
       if (k === 'film') loadReel('install');
-      else if (k === 'dusk') loadReel('dusk');
+      else if (k === 'journey') loadReel('journey');
       else want(k);
     }
   }
@@ -347,14 +324,13 @@ function paint() {
   const zoom = reduce ? 1 : 1 + 0.08 * ease(p);
   if (base) layers[base].style.transform = name === 'hero' || name === 'calc' ? '' : `scale(${zoom})`;
   if (over) {
-    // Reveal: hero and calculator wipe the panels in from the left; dusk fades the evening in.
-    let t = name === 'calc' ? calcFill() : name === 'dusk' ? clamp((p - 0.1) / 0.6) : clamp(p / 0.8);
-    if (name === 'dusk') { layers[over].style.clipPath = ''; layers[over].style.opacity = String(t); }
-    else { layers[over].style.opacity = ''; layers[over].style.clipPath = `inset(0 ${100 - t * 100}% 0 0)`; }
-    layers[over].style.transform = name === 'dusk' ? `scale(${zoom})` : '';
+    // Reveal: hero and calculator wipe the panels in from the left.
+    const t = name === 'calc' ? calcFill() : clamp(p / 0.8);
+    layers[over].style.clipPath = `inset(0 ${100 - t * 100}% 0 0)`;
   }
   // Calculator: the film's panels land between about 40% and 90% of the clip.
-  if (scene === 'dusk') drawFilm('dusk', clamp((p - 0.05) / 0.7), false);
+  const step = name[0] === 'j' ? +name.slice(1) : -1;
+  if (step >= 0) drawFilm('journey', lerp(BEATS[step], BEATS[step + 1], clamp(p / 0.85)), false);
   else if (showFilm) drawFilm('install', name === 'calc' ? lerp(0.4, 0.92, calcFill()) : clamp(p / 0.8), name === 'hero');
 
   // Hero caption
@@ -364,20 +340,9 @@ function paint() {
   if (name === 'bill' && seg !== 'farm') {
     $('#billCount').textContent = inr(Math.round((state.bill * ease(clamp(p / 0.7))) / 10) * 10);
   }
-  // Tap points sit on the photo and appear one by one.
-  if (name === 'install') {
-    const img = layers[SCENES.install[seg]];
-    $$('.spot').forEach((b, i) => {
-      const [, sx, sy] = SPOTS[seg][i];
-      const [px, py] = project(img, sx, sy);
-      b.style.left = `${clamp(px, 24, innerWidth - 24)}px`;
-      b.style.top = `${clamp(py, 90, innerHeight - 24)}px`;
-      b.classList.toggle('in', reduce || p > 0.08 + i * 0.12);
-      b.classList.toggle('flip', px > innerWidth * 0.6);
-    });
-  }
-  // Switch-on: units count up.
-  if (name === 'switch') {
+  // Journey: the rail marks the step; the last step counts up the units.
+  $$('.rail li').forEach((li, i) => { li.classList.toggle('on', i === step); li.classList.toggle('done', i < step); });
+  if (step === 9) {
     const to = +$('#units').dataset.to || 0;
     $('#units').textContent = to ? Math.round(to * ease(clamp(p / 0.6))) : '';
   }

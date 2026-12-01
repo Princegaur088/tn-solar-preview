@@ -1,7 +1,7 @@
 // Prices page: pick who the solar is for, then a size, and the bars show the
 // price, each subsidy coming off, and what is left to pay. Numbers come from calc.js;
 // the words stay in the page so English and Tamil share this file.
-import { priceFor, homeCentral, homeState, HOME_SAVING_PER_KW, BUSINESS_SAVING_PER_KW, AD_SHARE } from './calc.js';
+const { priceFor, homeCentral, homeState, HOME_SAVING_PER_KW, BUSINESS_SAVING_PER_KW, AD_SHARE } = await import(`./calc.js${new URL(import.meta.url).search}`);
 
 const rs = (n) => `₹${Math.round(n).toLocaleString('en-IN')}`;
 

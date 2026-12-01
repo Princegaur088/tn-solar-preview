@@ -2,6 +2,7 @@
 # Turn a downloaded clip into what the site uses.
 #   loop:   tools/process_clip.sh loop  input.mp4 name    -> assets/clips/name.mp4
 #   frames: tools/process_clip.sh frames input.mp4 dir W  -> assets/seq/dir/00..40.webp
+#   pngs:   tools/process_clip.sh pngs build/journey-desk journey-desk -> assets/seq/journey-desk/000.webp
 # Loops: the last second cross-fades into the first, so the seam never jumps.
 set -eu
 cd "$(dirname "$0")/.."
@@ -27,6 +28,16 @@ case "$mode" in
       [ $i -le 40 ] || break
       cwebp -quiet -q 62 "$f" -o "$dir/$(printf '%02d' $i).webp"
       i=$((i + 1))
+    done
+    ls "$dir" | wc -l
+    ;;
+  pngs)
+    # Blender frames: build/journey-desk/f0000.png -> assets/seq/journey-desk/000.webp
+    dir="assets/seq/$3"
+    mkdir -p "$dir"
+    for f in "$in"/f*.png; do
+      n=$(basename "$f" .png | sed 's/^f0*//')
+      cwebp -quiet -q 62 "$f" -o "$dir/$(printf '%03d' "${n:-0}").webp"
     done
     ls "$dir" | wc -l
     ;;

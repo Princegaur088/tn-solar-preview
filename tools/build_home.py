@@ -7,7 +7,7 @@ import json, pathlib, re, html
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 STRINGS = json.loads(re.sub(r'^\s*export default\s*', '', (ROOT / 'strings.js').read_text()))
-V = '16'  # bump to make browsers fetch fresh CSS and JS
+V = '18'  # bump to make browsers fetch fresh CSS and JS
 
 ARROW = '<i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>'
 DOWN = '<i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 3v9M4 8.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>'
@@ -25,11 +25,32 @@ def build(lang):
              ('subsidy/', n['subsidy']), ('solar-calculator/', n['calc']), ('projects/', n['projects']), ('about/', n['about'])]
     menu = [('./', n['home'])] + links[:5] + [('price-transparency/', n['prices'])] + links[5:] + [('faq/', n['faq']), ('contact/', n['contact'])]
     a = lambda pairs: '\n'.join(f'          <a href="{h}">{html.escape(t)}</a>' for h, t in pairs)
-    spots = '\n'.join(
-        f'        <button type="button" class="spot" aria-expanded="false"><span class="spot-dot" aria-hidden="true"></span>'
-        f'<span class="spot-card"><b class="spot-t"></b><span class="spot-d"></span></span></button>' for _ in range(4))
     cheques = '\n'.join(
         f'          <li class="cheque{" cheque--total" if i == 3 else ""}"><span class="cheque-t"></span><b class="cheque-v"></b><span class="cheque-s"></span></li>' for i in range(4))
+    J = s['journey']
+    cards = {0: None, 1: 'survey', 3: 'deal', 8: 'meter'}
+    def step(i, st):
+        extra = ''
+        if cards.get(i):
+            extra = f'\n          <figure class="snap"><img src="{up}assets/scenes/step-{cards[i]}.webp" alt="" width="1000" height="750" loading="lazy"></figure>'
+        if i == 2:
+            extra = (f'\n          <div class="quote-card"><b>{html.escape(J["quote"]["h"])}</b>'
+                     '<dl id="quoteCard"><div><dt></dt><dd></dd></div><div><dt></dt><dd></dd></div><div><dt></dt><dd></dd></div></dl>'
+                     f'<span class="hint">{html.escape(J["quote"]["note"])}</span></div>')
+        if i == 9:
+            extra = (f'\n          <p class="big"><span id="units">0</span> <small class="units-label">{html.escape(J["unitsLabel"])}</small></p>'
+                     f'\n          <p class="pill"><span id="afterLabel">{html.escape(J["billAfter"])}</span> <b id="afterValue"></b> <span id="afterPer"></span></p>')
+        return f'''    <section class="ch ch--step" id="{'how' if i == 0 else f'step{i + 1}'}" data-ch="j{i}" aria-labelledby="h-j{i}">
+      <div class="ch-ui">
+        <div class="caption caption--step">
+          <p class="step-no">{html.escape(J['of'].replace('{n}', str(i + 1)))}</p>
+          <h2 id="h-j{i}">{html.escape(st['t'])}</h2>
+          <p class="line" id="jline{i}">{html.escape(st['d'])}</p>{extra}
+        </div>
+      </div>
+    </section>'''
+    journey = '\n\n'.join(step(i, st) for i, st in enumerate(J['steps']))
+    rail = '\n'.join(f'      <li>{html.escape(st["t"])}</li>' for st in J['steps'])
     nxt = '\n'.join(f'              <li>{html.escape(x)}</li>' for x in s['quoteForm']['next'])
     f = s['footer']
     return f'''<!doctype html>
@@ -67,6 +88,9 @@ def build(lang):
     <canvas id="film" class="on"></canvas>
   </div>
   <div class="scrim" aria-hidden="true"></div>
+  <ol class="rail" aria-hidden="true">
+{rail}
+  </ol>
 
   <header class="nav">
     <a class="brand" href="./" aria-label="{e('brand')}">
@@ -125,25 +149,7 @@ def build(lang):
       </div>
     </section>
 
-    <section class="ch ch--install" id="install" data-ch="install" aria-labelledby="h-install">
-      <div class="ch-ui">
-        <div class="caption caption--top">
-          <h2 id="h-install">{e('install.h')}</h2>
-          <p class="line">{e('install.tap')}</p>
-        </div>
-{spots}
-      </div>
-    </section>
-
-    <section class="ch ch--switch" data-ch="switch" aria-labelledby="h-switch">
-      <div class="ch-ui">
-        <div class="caption">
-          <h2 id="h-switch">{e('switch.h')}</h2>
-          <p class="big"><span id="units" data-to="360">360</span> <small class="units-label">{e('switch.unitsLabel')}</small></p>
-          <p class="line" id="switchLine">{e('switch.home')}</p>
-        </div>
-      </div>
-    </section>
+{journey}
 
     <section class="ch ch--subsidy" id="subsidy" data-ch="subsidy" aria-labelledby="subH">
       <div class="ch-ui">
@@ -162,8 +168,8 @@ def build(lang):
         <div class="glass calc">
           <h2 id="calcH">{e('calc.home')}</h2>
           <div id="billBox">
-            <output class="fig" id="billOut" for="bill"></output>
-            <input type="range" id="bill" aria-labelledby="calcH">
+            <output class="fig" id="billOut" for="billRange"></output>
+            <input type="range" id="billRange" aria-labelledby="calcH">
           </div>
           <div class="hp" id="pumpBox" role="group" aria-labelledby="calcH" hidden>
             <button type="button" data-hp="3" aria-pressed="false">3 HP</button>
@@ -176,15 +182,6 @@ def build(lang):
             <div><dt></dt><dd></dd></div><div><dt></dt><dd></dd></div><div><dt></dt><dd></dd></div><div><dt></dt><dd></dd></div>
           </dl>
           <p class="hint" id="calcNote"></p>
-        </div>
-      </div>
-    </section>
-
-    <section class="ch ch--dusk" data-ch="dusk" aria-labelledby="h-dusk">
-      <div class="ch-ui">
-        <div class="caption">
-          <h2 id="h-dusk">{e('dusk.h')}</h2>
-          <p class="pill"><span id="duskLabel">{e('dusk.home')}</span> <b id="duskValue"></b> <span id="duskPer"></span></p>
         </div>
       </div>
     </section>

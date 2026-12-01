@@ -57,6 +57,37 @@ main { display: block; }
 .compare figcaption span { padding: 0.25rem 0.7rem; border-radius: 999px; background: rgba(10, 17, 30, 0.7); color: #fff; font-size: 0.88rem; font-weight: 600; }
 .compare::before { content: '⟷'; position: absolute; z-index: 1; top: 50%; left: var(--pos); translate: -50% -50%; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: #fff; color: var(--brand); font-weight: 700; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3); pointer-events: none; }
 
+/* Photo buttons that pick home, business or farm. */
+.choose { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.choose button { position: relative; display: grid; align-content: end; min-height: clamp(8rem, 20vw, 13rem); padding: 1rem; overflow: hidden; isolation: isolate; border: 0; border-radius: 20px; background: var(--ink); color: #fff; font: inherit; text-align: left; cursor: pointer; }
+.choose img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s, filter 0.3s; }
+.choose button::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(transparent 35%, rgba(10, 17, 30, 0.85)); }
+.choose b { font-size: clamp(1.05rem, 2vw, 1.4rem); }
+.choose button[aria-pressed='false'] img { filter: saturate(0.5) brightness(0.75); }
+.choose button[aria-pressed='true'] { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--brand); }
+.choose button:hover img { transform: scale(1.04); }
+
+/* Size buttons: the pressed one is filled. */
+.sizes { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.sizes button[aria-pressed='false'] { background: #fff; color: var(--brand); box-shadow: inset 0 0 0 1.5px var(--brand); }
+
+/* The price story: one bar per step, the price shrinking as each subsidy comes off. */
+.fall { list-style: none; display: grid; gap: 1rem; }
+.fall li { display: grid; grid-template-columns: 1fr auto; gap: 0.35rem 1rem; align-items: baseline; }
+.fall b { font-size: 1.2rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fall i { grid-column: 1 / -1; position: relative; height: 0.85rem; border-radius: 999px; background: var(--wash); }
+.fall i::before { content: ''; position: absolute; top: 0; bottom: 0; left: calc(var(--a, 0) * 100%); width: calc(var(--w, 1) * 100%); border-radius: inherit; background: var(--ink); transition: left 0.6s ease, width 0.6s ease; }
+.fall .off b { color: var(--brand); }
+.fall .off i::before { background: var(--brand-light); }
+.fall .tax i::before { background: repeating-linear-gradient(-45deg, var(--brand) 0 5px, var(--brand-light) 5px 10px); }
+.fall .total { padding-top: 1rem; border-top: 2px solid var(--line); }
+.fall .total b { font-size: clamp(1.8rem, 4vw, 2.6rem); color: var(--brand); }
+.fall .total i::before { background: var(--brand); }
+.payoff { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; padding: 1rem 1.2rem; border-radius: 16px; background: var(--ink); color: #c9d5e0; }
+.payoff b { display: block; font-size: 1.5rem; color: #fff; font-variant-numeric: tabular-nums; }
+.story > * + * { margin-top: 1.3rem; }
+[data-panel] .compare { position: sticky; top: 6rem; }
+
 /* Full-bleed photo hero: the photo is the message, a few words sit on it. */
 .page-hero--full { min-height: min(88vh, 52rem); display: grid; align-items: end; padding-bottom: clamp(2.5rem, 7vh, 4.5rem); }
 .page-hero--full::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10, 17, 30, 0.25) 0%, rgba(10, 17, 30, 0) 30%, rgba(10, 17, 30, 0.75) 100%); }
@@ -134,6 +165,8 @@ td.num, th.num { text-align: right; white-space: nowrap; }
   .cta .actions { justify-content: flex-start; }
   .tiles { grid-template-columns: 1fr; }
   .tile { min-height: 12rem; }
+  .choose { gap: 0.5rem; }
+  .choose button { padding: 0.7rem; border-radius: 14px; }
   .page-hero--photo::before { background: linear-gradient(rgba(234, 243, 251, 0.95) 0%, rgba(234, 243, 251, 0.88) 55%, rgba(234, 243, 251, 0.3) 100%); }
   .page-hero__img { object-position: center 80%; }
 }

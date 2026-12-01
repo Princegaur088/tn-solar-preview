@@ -33,6 +33,7 @@ function priceFrom(table, kw) {
   const [k0, p0] = table[i], [k1, p1] = table[i + 1];
   return round1000(p0 + ((kw - k0) * (p1 - p0)) / (k1 - k0));
 }
+export const priceFor = (segment, kw) => priceFrom(segment === 'home' ? HOME_PRICES : BUSINESS_PRICES, kw);
 
 // Central PM Surya Ghar: ₹30,000 a kW for the first 2 kW, ₹18,000 for the third.
 export const homeCentral = (kw) => (kw >= 3 ? 78000 : Math.floor(kw) * 30000);
@@ -55,7 +56,7 @@ export function estimate(segment, bill) {
   const wanted = monthly / perKw;
   const kw = Math.min(s.maxKw, Math.max(s.minKw, Math.round(wanted)));
   const capped = wanted > s.maxKw + 0.5;
-  const cost = priceFrom(segment === 'home' ? HOME_PRICES : BUSINESS_PRICES, kw);
+  const cost = priceFor(segment, kw);
   const central = segment === 'home' ? homeCentral(kw) : 0;
   const state = segment === 'home' ? homeState(kw) : 0;
   const net = cost - central - state;

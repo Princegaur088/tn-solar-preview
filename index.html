@@ -19,10 +19,11 @@
   <link rel="icon" type="image/png" href="assets/logo-mark.png">
   <link rel="preload" as="image" href="assets/seq/desk/00.webp" media="(min-aspect-ratio: 9/10)">
   <link rel="preload" as="image" href="assets/seq/phone/00.webp" media="(max-aspect-ratio: 9/10)">
-  <link rel="stylesheet" href="site.css?v=21">
-  <link rel="stylesheet" href="home.css?v=21">
-  <script type="module" src="site.js?v=21"></script>
-  <script type="module" src="story.js?v=21"></script>
+  <link rel="stylesheet" href="site.css?v=26">
+  <link rel="stylesheet" href="home.css?v=26">
+  <script type="importmap">{"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+  <script type="module" src="site.js?v=26"></script>
+  <script type="module" src="story.js?v=26"></script>
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "LocalBusiness", "name": "TN Solar Solution", "description": "Rooftop solar for homes, businesses and farms across Tamil Nadu. Up to ₹1,00,000 in home subsidy, free site visit, installed in days.", "url": "https://tnsolarsolution.com/", "logo": "https://tnsolarsolution.com/assets/tn-solar-logo.png", "image": "https://tnsolarsolution.com/assets/home-after.webp", "telephone": "+91-6374078085", "email": "office@tnsolarsolution.com", "address": {"@type": "PostalAddress", "streetAddress": "111/A28", "addressLocality": "Perambalur", "addressRegion": "Tamil Nadu", "addressCountry": "IN"}, "areaServed": "Tamil Nadu"}
   </script>
@@ -31,6 +32,7 @@
   <a class="skip" href="#choose">Skip to content</a>
   <div class="stage" id="stage" aria-hidden="true">
     <canvas id="film" class="on"></canvas>
+    <canvas id="world"></canvas>
   </div>
   <div class="scrim" aria-hidden="true"></div>
   <ol class="rail" aria-hidden="true">

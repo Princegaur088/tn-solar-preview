@@ -288,10 +288,24 @@ $('#lead').addEventListener('submit', (e) => {
 // ---- Scroll -----------------------------------------------------------------
 const chapters = $$('section[data-ch]');
 let bounds = [];
+// ---- Live 3D journey (journey3d.js); the frame reel is the fallback --------
+const worldCanvas = $('#world');
+let world = null, worldTried = false, worldFailed = false;
+function wantWorld() {
+  if (worldTried) return;
+  worldTried = true;
+  const fail = () => { worldFailed = true; dirty = true; };
+  if (!document.createElement('canvas').getContext('webgl2')) return fail();
+  import(`./journey3d.js${V}`)
+    .then((m) => { world = m.createWorld(worldCanvas, BASE); dirty = true; })
+    .catch(fail);
+}
+
 function measure() {
   bounds = chapters.map((c) => [c.offsetTop, c.offsetHeight]);
   sizeFilm();
   loadReel('install');
+  world?.resize();
   dirty = true;
 }
 
@@ -336,11 +350,14 @@ function paint() {
     const sc = SCENES[next.dataset.ch][seg];
     for (const k of [].concat(sc)) {
       if (k === 'film') loadReel('install');
-      else if (k === 'journey') loadReel('journey');
+      else if (k === 'journey') wantWorld();
       else want(k);
     }
   }
-  film.classList.toggle('on', showFilm);
+  const live = name === 'journey' && world;
+  film.classList.toggle('on', showFilm && !live);
+  worldCanvas.classList.toggle('on', !!live);
+  world?.setActive(!!live);
   const zoom = reduce ? 1 : 1 + 0.08 * ease(p);
   if (base) layers[base].style.transform = name === 'hero' || name === 'calc' ? '' : `scale(${zoom})`;
   if (over) {
@@ -353,7 +370,9 @@ function paint() {
   if (name === 'journey') {
     // Steady speed through the whole reel; the last 4% holds on the lit house.
     const t = glide('journey', clamp(p / 0.96));
-    drawFilm('journey', t, false);
+    if (world) world.update(t);
+    else if (worldFailed) drawFilm('journey', t, false);
+    else wantWorld();
     step = Math.min(9, BEATS.findLastIndex((b) => b <= t));
     $$('.caption--step').forEach((c, i) => {
       const local = (t - BEATS[i]) / (BEATS[i + 1] - BEATS[i]);

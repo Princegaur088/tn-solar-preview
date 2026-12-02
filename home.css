@@ -7,6 +7,7 @@ body { background: var(--ink); }
 .stage > * { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.8s ease; }
 .stage > .on { opacity: 1; }
 .shot { object-fit: cover; transform-origin: 50% 60%; will-change: transform, opacity; }
+#world { display: block; background: #a9c9e6; }
 #film { display: block; background: #5f9fe0 url('assets/seq/desk/00.webp') center bottom / auto 80% no-repeat; }
 @media (max-aspect-ratio: 9/10) { #film { background-image: url('assets/seq/phone/00.webp'); background-size: cover; } }
 @media (min-aspect-ratio: 2/1) { #film { background-size: auto 66%; } }

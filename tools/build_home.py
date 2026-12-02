@@ -7,7 +7,7 @@ import json, pathlib, re, html
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 STRINGS = json.loads(re.sub(r'^\s*export default\s*', '', (ROOT / 'strings.js').read_text()))
-V = '21'  # bump to make browsers fetch fresh CSS and JS
+V = '26'  # bump to make browsers fetch fresh CSS and JS
 
 ARROW = '<i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>'
 DOWN = '<i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 3v9M4 8.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>'
@@ -77,6 +77,7 @@ def build(lang):
   <link rel="preload" as="image" href="{up}assets/seq/phone/00.webp" media="(max-aspect-ratio: 9/10)">
   <link rel="stylesheet" href="{up}site.css?v={V}">
   <link rel="stylesheet" href="{up}home.css?v={V}">
+  <script type="importmap">{{"imports": {{"three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}}}</script>
   <script type="module" src="{up}site.js?v={V}"></script>
   <script type="module" src="{up}story.js?v={V}"></script>
   <script type="application/ld+json">
@@ -87,6 +88,7 @@ def build(lang):
   <a class="skip" href="#choose">{e('skip')}</a>
   <div class="stage" id="stage" aria-hidden="true">
     <canvas id="film" class="on"></canvas>
+    <canvas id="world"></canvas>
   </div>
   <div class="scrim" aria-hidden="true"></div>
   <ol class="rail" aria-hidden="true">

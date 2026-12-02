@@ -84,8 +84,8 @@ export default {
           "d": "Sign the quote and pay the deposit. We start the subsidy and net meter paperwork."
         },
         {
-          "t": "Materials arrive",
-          "d": "Panels, frame and inverter are delivered to your gate."
+          "t": "Our team arrives",
+          "d": "Panels, frame and inverter come with our own installation team, who carry them up to your roof."
         },
         {
           "t": "The frame goes up",
@@ -319,8 +319,8 @@ export default {
           "d": "விலைப்புள்ளியில் கையெழுத்திட்டு முன்பணம் கட்டுங்கள். மானியம், நெட் மீட்டர் ஆவணப் பணிகளை நாங்கள் தொடங்குகிறோம்."
         },
         {
-          "t": "பொருட்கள் வந்து சேருகின்றன",
-          "d": "பேனல்கள், ஸ்ட்ரக்சர், இன்வர்ட்டர் உங்கள் வாசலுக்கே வரும்."
+          "t": "எங்கள் குழு வருகிறது",
+          "d": "பேனல்கள், ஸ்ட்ரக்சர், இன்வர்ட்டருடன் எங்கள் சொந்த பொருத்தும் குழு வந்து, அவற்றை உங்கள் கூரைக்குக் கொண்டு செல்கிறது."
         },
         {
           "t": "ஸ்ட்ரக்சர் எழும்புகிறது",

@@ -19,11 +19,10 @@
   <link rel="icon" type="image/png" href="../assets/logo-mark.png">
   <link rel="preload" as="image" href="../assets/seq/desk/00.webp" media="(min-aspect-ratio: 9/10)">
   <link rel="preload" as="image" href="../assets/seq/phone/00.webp" media="(max-aspect-ratio: 9/10)">
-  <link rel="stylesheet" href="../site.css?v=26">
-  <link rel="stylesheet" href="../home.css?v=26">
-  <script type="importmap">{"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-  <script type="module" src="../site.js?v=26"></script>
-  <script type="module" src="../story.js?v=26"></script>
+  <link rel="stylesheet" href="../site.css?v=27">
+  <link rel="stylesheet" href="../home.css?v=27">
+  <script type="module" src="../site.js?v=27"></script>
+  <script type="module" src="../story.js?v=27"></script>
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "LocalBusiness", "name": "TN Solar Solution", "description": "தமிழ்நாடு முழுவதும் வீடுகள், வணிகங்கள், விவசாய நிலங்களுக்குக் கூரை சோலார். வீடுகளுக்கு அதிகபட்சம் ₹1,00,000 மானியம், இலவச நேரடி ஆய்வு, சில நாட்களில் பொருத்துதல்.", "url": "https://tnsolarsolution.com/ta/", "logo": "https://tnsolarsolution.com/assets/tn-solar-logo.png", "image": "https://tnsolarsolution.com/assets/home-after.webp", "telephone": "+91-6374078085", "email": "office@tnsolarsolution.com", "address": {"@type": "PostalAddress", "streetAddress": "111/A28", "addressLocality": "Perambalur", "addressRegion": "Tamil Nadu", "addressCountry": "IN"}, "areaServed": "Tamil Nadu"}
   </script>
@@ -32,7 +31,6 @@
   <a class="skip" href="#choose">உள்ளடக்கத்துக்குச் செல்ல</a>
   <div class="stage" id="stage" aria-hidden="true">
     <canvas id="film" class="on"></canvas>
-    <canvas id="world"></canvas>
   </div>
   <div class="scrim" aria-hidden="true"></div>
   <ol class="rail" aria-hidden="true">
@@ -40,7 +38,7 @@
       <li>இலவச நேரடி ஆய்வு</li>
       <li>வடிவமைப்பும் விலைப்புள்ளியும்</li>
       <li>நீங்கள் ஒப்புக்கொள்கிறீர்கள்</li>
-      <li>பொருட்கள் வந்து சேருகின்றன</li>
+      <li>எங்கள் குழு வருகிறது</li>
       <li>ஸ்ட்ரக்சர் எழும்புகிறது</li>
       <li>பேனல்கள் பொருத்தப்படுகின்றன</li>
       <li>இன்வர்ட்டரும் வயரிங்கும்</li>
@@ -132,7 +130,6 @@
           <p class="step-no">படி 2 / 10</p>
           <h2 id="h-j1">இலவச நேரடி ஆய்வு</h2>
           <p class="line" id="jline1">பொறியாளர் கூரையை அளந்து, நிழலையும் உறுதியையும் சரிபார்ப்பார். கட்டணம் இல்லை.</p>
-          <figure class="snap"><img src="../assets/scenes/step-survey.webp" alt="" width="1000" height="750" loading="lazy"></figure>
         </div>
         <div class="caption caption--step" id="step3" data-step="2">
           <p class="step-no">படி 3 / 10</p>
@@ -144,12 +141,11 @@
           <p class="step-no">படி 4 / 10</p>
           <h2 id="h-j3">நீங்கள் ஒப்புக்கொள்கிறீர்கள்</h2>
           <p class="line" id="jline3">விலைப்புள்ளியில் கையெழுத்திட்டு முன்பணம் கட்டுங்கள். மானியம், நெட் மீட்டர் ஆவணப் பணிகளை நாங்கள் தொடங்குகிறோம்.</p>
-          <figure class="snap"><img src="../assets/scenes/step-deal.webp" alt="" width="1000" height="750" loading="lazy"></figure>
         </div>
         <div class="caption caption--step" id="step5" data-step="4">
           <p class="step-no">படி 5 / 10</p>
-          <h2 id="h-j4">பொருட்கள் வந்து சேருகின்றன</h2>
-          <p class="line" id="jline4">பேனல்கள், ஸ்ட்ரக்சர், இன்வர்ட்டர் உங்கள் வாசலுக்கே வரும்.</p>
+          <h2 id="h-j4">எங்கள் குழு வருகிறது</h2>
+          <p class="line" id="jline4">பேனல்கள், ஸ்ட்ரக்சர், இன்வர்ட்டருடன் எங்கள் சொந்த பொருத்தும் குழு வந்து, அவற்றை உங்கள் கூரைக்குக் கொண்டு செல்கிறது.</p>
         </div>
         <div class="caption caption--step" id="step6" data-step="5">
           <p class="step-no">படி 6 / 10</p>
@@ -170,7 +166,6 @@
           <p class="step-no">படி 9 / 10</p>
           <h2 id="h-j8">நெட் மீட்டரும் ஆய்வும்</h2>
           <p class="line" id="jline8">TNPDCL ஆய்வு செய்து இருவழி மீட்டரைப் பொருத்தும். பகலில் மிச்சமாகும் யூனிட்டுகள் உங்கள் கட்டணத்தில் வரவாகும்.</p>
-          <figure class="snap"><img src="../assets/scenes/step-meter.webp" alt="" width="1000" height="750" loading="lazy"></figure>
         </div>
         <div class="caption caption--step" id="step10" data-step="9">
           <p class="step-no">படி 10 / 10</p>

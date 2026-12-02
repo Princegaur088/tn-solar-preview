@@ -7,7 +7,6 @@ body { background: var(--ink); }
 .stage > * { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.8s ease; }
 .stage > .on { opacity: 1; }
 .shot { object-fit: cover; transform-origin: 50% 60%; will-change: transform, opacity; }
-#world { display: block; background: #a9c9e6; }
 #film { display: block; background: #5f9fe0 url('assets/seq/desk/00.webp') center bottom / auto 80% no-repeat; }
 @media (max-aspect-ratio: 9/10) { #film { background-image: url('assets/seq/phone/00.webp'); background-size: cover; } }
 @media (min-aspect-ratio: 2/1) { #film { background-size: auto 66%; } }
@@ -74,9 +73,6 @@ main, .footer { position: relative; z-index: 2; }
 /* ---- Journey: ten steps over the 3D reel ---- */
 .caption--step { gap: 0.5rem; max-width: 36rem; }
 .step-no { justify-self: start; padding: 0.2rem 0.75rem; border-radius: 999px; background: var(--brand); color: #fff; font-size: 0.9rem; font-weight: 600; text-shadow: none; }
-.snap { order: -1; justify-self: start; width: min(22rem, 70vw); margin: 0 0 0.4rem; padding: 0.4rem 0.4rem 0; border-radius: 6px; background: #fff; box-shadow: 0 18px 40px rgba(10, 17, 30, 0.35); rotate: -2deg; }
-.snap img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 3px; }
-.snap::after { content: ''; display: block; height: 1.4rem; }
 .quote-card { justify-self: start; display: grid; gap: 0.5rem; width: min(22rem, 100%); margin-top: 0.4rem; padding: 1rem 1.1rem; border-radius: 16px; background: rgba(255, 255, 255, 0.96); color: var(--ink); text-shadow: none; }
 .quote-card > b { color: var(--brand); }
 .quote-card dl { display: grid; gap: 0.35rem; }
@@ -161,7 +157,6 @@ html[lang='ta'] .caption h2, html[lang='ta'] .center h2 { font-size: clamp(1.6re
   .cheque--total .cheque-v { font-size: 1.5rem; }
   .results dd { font-size: 1.1rem; }
   .rail { display: none; }
-  .snap { width: min(15rem, 62vw); }
   .quote-card { padding: 0.8rem 0.9rem; }
   .quote-card .hint { display: none; }
   .ch--journey .ch-ui { padding-bottom: 5.5rem; }

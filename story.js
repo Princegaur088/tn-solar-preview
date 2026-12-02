@@ -24,6 +24,7 @@ const tall = () => innerWidth / innerHeight < 0.9;
 // A clip plays while its chapter is on screen; the photo is its poster until it loads.
 const SHOTS = {
   homeAfter: ['home-after.webp', 'home-after-phone.webp', 50, 100],
+  homeBefore: ['home-before.webp', 'home-before-phone.webp', 50, 100],
   homeDusk: ['scenes/home-dusk.webp', 'scenes/home-dusk-phone.webp', 50, 100],
   bizBefore: ['scenes/business-before.webp', null, 50, 70],
   bizAfter: ['scenes/business-after.webp', null, 50, 70],
@@ -31,6 +32,11 @@ const SHOTS = {
   farmBefore: ['scenes/farm-before.webp', null, 45, 80],
   farmAfter: ['scenes/farm-after.webp', null, 40, 80],
   farmDusk: ['scenes/farm-dusk.webp', null, 40, 80],
+  survey: ['scenes/step-survey.webp', null, 45, 60],
+  deal: ['scenes/step-deal.webp', null, 50, 40],
+  inspection: ['scenes/step-meter.webp', null, 55, 40],
+  roof: ['scenes/roof-clip.webp', null, 62, 60, 'clips/roof.mp4'],
+  inverter: ['scenes/inverter-clip.webp', null, 50, 45, 'clips/inverter.mp4'],
   meter: ['scenes/meter-clip.webp', null, 40, 45, 'clips/meter.mp4'],
   diesel: ['scenes/diesel-clip.webp', null, 70, 60, 'clips/diesel.mp4'],
   family: ['scenes/family-clip.webp', null, 58, 55, 'clips/family.mp4'],
@@ -39,8 +45,7 @@ const SHOTS = {
 };
 
 // Which photos each chapter shows for each kind of site. "film" is the home
-// install sequence and "journey" the 3D story, both scrubbed by scroll;
-// [a, b] means b is revealed over a as progress grows.
+// install sequence, scrubbed by scroll; [a, b] means b is wiped in over a.
 const SCENES = {
   hero: { home: 'film', business: ['bizBefore', 'bizAfter'], farm: ['farmBefore', 'farmAfter'] },
   choose: { home: 'homeAfter', business: 'bizAfter', farm: 'farmAfter' },
@@ -51,12 +56,29 @@ const SCENES = {
   quote: { home: 'homeDusk', business: 'bizDusk', farm: 'farmDusk' },
 };
 
-// The journey (tools/journey.py, repainted): one reel from first message to
-// switched on, pinned while scroll plays it at a steady speed. Step i's words
-// show while the reel is between BEATS[i] and BEATS[i + 1]; keep these in step
-// with BEATS in journey.py.
-const BEATS = [0, 0.10, 0.20, 0.30, 0.38, 0.50, 0.62, 0.76, 0.84, 0.90, 1];
-SCENES.journey = { home: 'journey', business: 'journey', farm: 'journey' };
+// The journey: one pinned chapter, ten steps from first message to switched on.
+// Step i runs from BEATS[i] to BEATS[i + 1] of the chapter; its photo or clip
+// crossfades in as its words do. reel() scrubs a film between two points,
+// wipe() reveals the second photo over the first, fade() dissolves into it.
+const BEATS = Array.from({ length: 11 }, (_, i) => i / 10);
+const reel = (name, a, b) => ({ reel: name, a, b });
+const wipe = (base, over, a, b) => ({ base, over, a, b, mode: 'wipe' });
+const fade = (base, over) => ({ base, over, a: 0, b: 1, mode: 'fade' });
+const each = (x) => ({ home: x, business: x, farm: x });
+const before = { home: 'homeBefore', business: 'bizBefore', farm: 'farmBefore' };
+const JSCENES = [
+  before, // You message us
+  each('survey'), // Free site survey
+  before, // Design and quote
+  each('deal'), // You say yes
+  each('roof'), // Our team arrives
+  { home: reel('install', 0, 0.42), business: wipe('bizBefore', 'bizAfter', 0, 0.4), farm: wipe('farmBefore', 'farmAfter', 0, 0.4) },
+  { home: reel('install', 0.42, 1), business: wipe('bizBefore', 'bizAfter', 0.4, 1), farm: wipe('farmBefore', 'farmAfter', 0.4, 1) },
+  { home: 'inverter', business: 'inverter', farm: 'farmer' }, // Inverter and wiring
+  each('inspection'), // Net meter and inspection
+  { home: reel('dusk', 0, 1), business: fade('bizAfter', 'bizDusk'), farm: fade('farmAfter', 'farmDusk') }, // Switched on
+];
+SCENES.journey = JSCENES[0];
 
 const stage = $('#stage');
 const layers = {};
@@ -90,13 +112,13 @@ const want = (key) => {
 };
 
 // ---- Home films (canvas, drawn frame by frame as you scroll) --------------
-// install: the panels going on (photo). journey: deal to switched on (3D).
+// install: the panels going on. dusk: the same house from day into evening.
 const film = $('#film');
 const ctx = film.getContext('2d');
 const seq = (dir, count, pad = 2) => ({ count, src: (i) => `${BASE}assets/seq/${dir}/${String(i).padStart(pad, '0')}.webp` });
 const REELS = {
   install: { wide: seq('desk', 41), tall: seq('phone', 41) },
-  journey: { wide: seq('journey-desk', 241, 3), tall: seq('journey-phone', 241, 3) },
+  dusk: { wide: seq('dusk-desk', 41), tall: seq('dusk-phone', 41) },
 };
 const loaded = {}; // "install:wide" -> array of frames
 let shown = -1;
@@ -288,24 +310,10 @@ $('#lead').addEventListener('submit', (e) => {
 // ---- Scroll -----------------------------------------------------------------
 const chapters = $$('section[data-ch]');
 let bounds = [];
-// ---- Live 3D journey (journey3d.js); the frame reel is the fallback --------
-const worldCanvas = $('#world');
-let world = null, worldTried = false, worldFailed = false;
-function wantWorld() {
-  if (worldTried) return;
-  worldTried = true;
-  const fail = () => { worldFailed = true; dirty = true; };
-  if (!document.createElement('canvas').getContext('webgl2')) return fail();
-  import(`./journey3d.js${V}`)
-    .then((m) => { world = m.createWorld(worldCanvas, BASE); dirty = true; })
-    .catch(fail);
-}
-
 function measure() {
   bounds = chapters.map((c) => [c.offsetTop, c.offsetHeight]);
   sizeFilm();
   loadReel('install');
-  world?.resize();
   dirty = true;
 }
 
@@ -329,65 +337,59 @@ function paint() {
     c.firstElementChild.style.opacity = String(1 - clamp((y - (end - fade)) / fade));
   });
 
-  // Photos: show this chapter's, ease the rest away, give the active one a slow push-in.
-  const scene = SCENES[name][seg];
-  const showFilm = scene === 'film' || scene === 'journey';
-  const [base, over] = Array.isArray(scene) ? scene : [showFilm ? null : scene, null];
+  // Journey: where we are in the ten steps.
+  let step = -1, local = 0;
+  if (name === 'journey') {
+    const t = glide('journey', clamp(p / 0.96));
+    step = Math.min(9, BEATS.findLastIndex((b) => b <= t));
+    local = clamp((t - BEATS[step]) / (BEATS[step + 1] - BEATS[step]));
+    $$('.caption--step').forEach((c, i) => {
+      const li = (t - BEATS[i]) / (BEATS[i + 1] - BEATS[i]);
+      // Fade in over the first 18% of a step and out over the last 18%; the
+      // first step starts shown and the last stays shown.
+      const o = reduce ? +(i === step) : clamp(i === 0 ? 1 : li / 0.18) * clamp(i === 9 ? 1 : (1 - li) / 0.18);
+      c.style.opacity = String(o);
+      c.style.transform = o < 1 ? `translateY(${(1 - o) * 1.2}rem)` : '';
+      c.style.visibility = o > 0 ? '' : 'hidden';
+    });
+    if (step === 9) {
+      const to = +$('#units').dataset.to || 0;
+      $('#units').textContent = to ? Math.round(to * ease(clamp(local / 0.6))) : '';
+    }
+  }
+  $$('.rail li').forEach((li, i) => { li.classList.toggle('on', i === step); li.classList.toggle('done', i < step); });
+
+  // Photos: show this chapter's (or step's), ease the rest away, push in slowly.
+  const q = step >= 0 ? local : p;
+  const v = view(step >= 0 ? JSCENES[step][seg] : SCENES[name][seg], q, name);
   for (const [key, img] of Object.entries(layers)) {
-    const on = key === base || key === over;
+    const on = key === v.base || key === v.over;
     img.classList.toggle('on', on);
     if (on) want(key);
     // Only the revealed photo keeps a wipe or fade; every other photo starts clean.
-    if (key !== over) { img.style.clipPath = ''; img.style.opacity = ''; }
+    if (key !== v.over) { img.style.clipPath = ''; img.style.opacity = ''; }
     // Clips play only while on screen.
     if (img.tagName === 'VIDEO') {
       if (on && img.paused) img.play().catch(() => {});
       else if (!on && !img.paused) img.pause();
     }
   }
-  // Start loading the next two chapters' photos so they are ready on arrival.
-  for (const next of chapters.slice(active + 1, active + 3)) {
-    const sc = SCENES[next.dataset.ch][seg];
-    for (const k of [].concat(sc)) {
-      if (k === 'film') loadReel('install');
-      else if (k === 'journey') wantWorld();
-      else want(k);
-    }
+  // Start loading what comes next so it is ready on arrival.
+  const upcoming = step >= 0 ? JSCENES.slice(step + 1, step + 3).map((j) => j[seg])
+    : chapters.slice(active + 1, active + 3).map((c) => (c.dataset.ch === 'journey' ? JSCENES[0][seg] : SCENES[c.dataset.ch][seg]));
+  for (const sc of upcoming) {
+    if (sc === 'film') loadReel('install');
+    else if (sc.reel) loadReel(sc.reel);
+    else for (const k of typeof sc === 'string' ? [sc] : Array.isArray(sc) ? sc : [sc.base, sc.over]) want(k);
   }
-  const live = name === 'journey' && world;
-  film.classList.toggle('on', showFilm && !live);
-  worldCanvas.classList.toggle('on', !!live);
-  world?.setActive(!!live);
-  const zoom = reduce ? 1 : 1 + 0.08 * ease(p);
-  if (base) layers[base].style.transform = name === 'hero' || name === 'calc' ? '' : `scale(${zoom})`;
-  if (over) {
-    // Reveal: hero and calculator wipe the panels in from the left.
-    const t = name === 'calc' ? calcFill() : clamp(p / 0.8);
-    layers[over].style.clipPath = `inset(0 ${100 - t * 100}% 0 0)`;
+  film.classList.toggle('on', !!v.reel);
+  const zoom = reduce ? 1 : 1 + 0.08 * ease(q);
+  if (v.base) layers[v.base].style.transform = name === 'hero' || name === 'calc' ? '' : `scale(${zoom})`;
+  if (v.over) {
+    if (v.mode === 'fade') { layers[v.over].style.clipPath = ''; layers[v.over].style.opacity = String(v.reveal); layers[v.over].style.transform = `scale(${zoom})`; }
+    else { layers[v.over].style.opacity = ''; layers[v.over].style.clipPath = `inset(0 ${100 - v.reveal * 100}% 0 0)`; layers[v.over].style.transform = ''; }
   }
-  // Calculator: the film's panels land between about 40% and 90% of the clip.
-  let step = -1;
-  if (name === 'journey') {
-    // Steady speed through the whole reel; the last 4% holds on the lit house.
-    const t = glide('journey', clamp(p / 0.96));
-    if (world) world.update(t);
-    else if (worldFailed) drawFilm('journey', t, false);
-    else wantWorld();
-    step = Math.min(9, BEATS.findLastIndex((b) => b <= t));
-    $$('.caption--step').forEach((c, i) => {
-      const local = (t - BEATS[i]) / (BEATS[i + 1] - BEATS[i]);
-      // Fade in over the first 18% of a step and out over the last 18%; the
-      // first step starts shown and the last stays shown.
-      const o = reduce ? +(i === step) : clamp(i === 0 ? 1 : local / 0.18) * clamp(i === 9 ? 1 : (1 - local) / 0.18);
-      c.style.opacity = String(o);
-      c.style.transform = o < 1 ? `translateY(${(1 - o) * 1.2}rem)` : '';
-      c.style.visibility = o > 0 ? '' : 'hidden';
-      if (i === 9) {
-        const to = +$('#units').dataset.to || 0;
-        $('#units').textContent = to ? Math.round(to * ease(clamp(local / 0.6))) : '';
-      }
-    });
-  } else if (showFilm) drawFilm('install', glide(name + 'install', name === 'calc' ? lerp(0.4, 0.92, calcFill()) : clamp(p / 0.8)), name === 'hero');
+  if (v.reel) drawFilm(v.reel, v.rt, name === 'hero');
 
   // Hero caption
   if (name === 'hero') $('#filmCaption').textContent = T.hero.film[p < 0.05 ? 0 : p < 0.78 ? 1 : 2];
@@ -396,8 +398,6 @@ function paint() {
   if (name === 'bill' && seg !== 'farm') {
     $('#billCount').textContent = inr(Math.round((state.bill * ease(clamp(p / 0.7))) / 10) * 10);
   }
-  // Journey: the rail marks the step.
-  $$('.rail li').forEach((li, i) => { li.classList.toggle('on', i === step); li.classList.toggle('done', i < step); });
   // Subsidy: one card at a time.
   if (name === 'subsidy') $$('.cheque').forEach((c, i) => c.classList.toggle('in', reduce || p > i * 0.2));
   // Proof: counters.
@@ -406,6 +406,20 @@ function paint() {
     el.textContent = Math.round(to * ease(clamp(p / 0.5 + 0.35)));
   });
 }
+
+// What a chapter or step shows at progress q: a photo to push into, a film to
+// scrub, or a second photo revealed over the first.
+function view(sc, q, name) {
+  if (sc === 'film') {
+    const rt = name === 'calc' ? lerp(0.4, 0.92, calcFill()) : clamp(q / 0.8);
+    return { reel: 'install', rt: glide(name + 'install', rt) };
+  }
+  if (typeof sc === 'string') return { base: sc };
+  if (Array.isArray(sc)) return { base: sc[0], over: sc[1], mode: 'wipe', reveal: name === 'calc' ? calcFill() : clamp(q / 0.8) };
+  if (sc.reel) return { reel: sc.reel, rt: lerp(sc.a, sc.b, q) };
+  return { base: sc.base, over: sc.over, mode: sc.mode, reveal: lerp(sc.a, sc.b, sc.mode === 'fade' ? smoothstep(q) : q) };
+}
+const smoothstep = (x) => x * x * (3 - 2 * x);
 
 // In the calculator the photo follows the bill: more bill, more panels.
 function calcFill() {

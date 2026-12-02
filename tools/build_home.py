@@ -7,7 +7,7 @@ import json, pathlib, re, html
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 STRINGS = json.loads(re.sub(r'^\s*export default\s*', '', (ROOT / 'strings.js').read_text()))
-V = '20'  # bump to make browsers fetch fresh CSS and JS
+V = '21'  # bump to make browsers fetch fresh CSS and JS
 
 ARROW = '<i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>'
 DOWN = '<i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 3v9M4 8.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>'
@@ -40,16 +40,17 @@ def build(lang):
         if i == 9:
             extra = (f'\n          <p class="big"><span id="units">0</span> <small class="units-label">{html.escape(J["unitsLabel"])}</small></p>'
                      f'\n          <p class="pill"><span id="afterLabel">{html.escape(J["billAfter"])}</span> <b id="afterValue"></b> <span id="afterPer"></span></p>')
-        return f'''    <section class="ch ch--step" id="{'how' if i == 0 else f'step{i + 1}'}" data-ch="j{i}" aria-labelledby="h-j{i}">
-      <div class="ch-ui">
-        <div class="caption caption--step">
+        return f'''        <div class="caption caption--step" id="step{i + 1}" data-step="{i}">
           <p class="step-no">{html.escape(J['of'].replace('{n}', str(i + 1)))}</p>
           <h2 id="h-j{i}">{html.escape(st['t'])}</h2>
           <p class="line" id="jline{i}">{html.escape(st['d'])}</p>{extra}
-        </div>
+        </div>'''
+    # One pinned scene: the reel plays straight through and the ten steps crossfade over it.
+    journey = f'''    <section class="ch ch--journey" id="how" data-ch="journey" aria-label="{html.escape(J['rail'])}">
+      <div class="ch-ui">
+{chr(10).join(step(i, st) for i, st in enumerate(J['steps']))}
       </div>
     </section>'''
-    journey = '\n\n'.join(step(i, st) for i, st in enumerate(J['steps']))
     rail = '\n'.join(f'      <li>{html.escape(st["t"])}</li>' for st in J['steps'])
     nxt = '\n'.join(f'              <li>{html.escape(x)}</li>' for x in s['quoteForm']['next'])
     f = s['footer']

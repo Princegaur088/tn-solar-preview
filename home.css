@@ -23,8 +23,9 @@ main, .footer { position: relative; z-index: 2; }
 .ch--hero { --len: 230; }
 .ch--choose { --len: 110; }
 .ch--bill { --len: 170; }
-.ch--step { --len: 150; }
-#step6, #step7 { --len: 180; }
+/* One pinned scene: about 100vh of scroll per step, played at a steady speed. */
+.ch--journey { --len: 1050; }
+.ch--journey .caption--step { grid-area: 1 / 1; will-change: opacity, transform; }
 .ch--subsidy { --len: 230; }
 .ch--calc { --len: 140; }
 .ch--proof { --len: 140; }
@@ -82,7 +83,7 @@ main, .footer { position: relative; z-index: 2; }
 .quote-card dd { font-weight: 700; font-variant-numeric: tabular-nums; }
 .quote-card dl > div:last-child dd { color: var(--brand); font-size: 1.3rem; }
 .rail { position: fixed; z-index: 3; top: 50%; right: var(--pad); translate: 0 -50%; list-style: none; display: grid; gap: 0.55rem; opacity: 0; pointer-events: none; transition: opacity 0.5s; color: #fff; font-size: 0.85rem; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5); counter-reset: s; }
-body[data-scene^='j'] .rail { opacity: 1; }
+body[data-scene='journey'] .rail { opacity: 1; }
 .rail li { counter-increment: s; display: flex; align-items: center; gap: 0.6rem; opacity: 0.55; transition: opacity 0.3s; }
 .rail li::before { content: counter(s); display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; border: 1.5px solid #fff; font-size: 0.75rem; text-shadow: none; }
 .rail li.done { opacity: 0.85; }
@@ -162,6 +163,7 @@ html[lang='ta'] .caption h2, html[lang='ta'] .center h2 { font-size: clamp(1.6re
   .snap { width: min(15rem, 62vw); }
   .quote-card { padding: 0.8rem 0.9rem; }
   .quote-card .hint { display: none; }
+  .ch--journey .ch-ui { padding-bottom: 5.5rem; }
   .caption--step .line { font-size: 0.98rem; }
   body[data-scene='calc'] .scrim { background: linear-gradient(180deg, rgba(10, 17, 30, 0) 30%, rgba(10, 17, 30, 0.6) 100%); }
   html[lang='ta'] .hero-text h1 { font-size: 1.75rem; }

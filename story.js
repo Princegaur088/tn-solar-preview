@@ -51,11 +51,12 @@ const SCENES = {
   quote: { home: 'homeDusk', business: 'bizDusk', farm: 'farmDusk' },
 };
 
-// The 3D journey (tools/journey.py): one Blender reel from first message to
-// switched on. Step i of the page plays the reel from BEATS[i] to BEATS[i + 1];
-// keep these in step with BEATS in journey.py.
+// The journey (tools/journey.py, repainted): one reel from first message to
+// switched on, pinned while scroll plays it at a steady speed. Step i's words
+// show while the reel is between BEATS[i] and BEATS[i + 1]; keep these in step
+// with BEATS in journey.py.
 const BEATS = [0, 0.10, 0.20, 0.30, 0.38, 0.50, 0.62, 0.76, 0.84, 0.90, 1];
-for (let i = 0; i < 10; i++) SCENES[`j${i}`] = { home: 'journey', business: 'journey', farm: 'journey' };
+SCENES.journey = { home: 'journey', business: 'journey', farm: 'journey' };
 
 const stage = $('#stage');
 const layers = {};
@@ -133,20 +134,39 @@ function sizeFilm() {
 function drawFilm(name, t, hero) {
   const frames = loaded[`${name}:${tall() ? 'tall' : 'wide'}`];
   if (!frames) return loadReel(name);
-  // Nearest frame that has loaded, either side of the one we want.
-  const at = Math.round(t * (frames.length - 1));
+  const exact = clamp(t) * (frames.length - 1);
+  // Nearest loaded frame either side of the one we want, then blend into the next.
+  const at = Math.floor(exact);
   let i = at;
   for (let d = 1; !frames[i] && d < frames.length; d++) i = frames[at - d] ? at - d : frames[at + d] ? at + d : at;
   const img = frames[i];
-  const key = name + i + (hero ? 'h' : 'c');
+  const next = i === at ? frames[at + 1] : null;
+  const mix = next ? Math.round((exact - at) * 20) / 20 : 0;
+  const key = `${name}${i}:${mix}${hero ? 'h' : 'c'}${film.width}`;
   if (!img || key === shown) return;
   shown = key;
   const W = film.width, H = film.height, r = W / H;
   const fit = hero ? (r > 2 ? 0.66 : r > 1.2 ? 0.8 : 1) : 1;
   const s = Math.max(W / img.width, (H * fit) / img.height);
   const w = img.width * s, h = img.height * s, x = (W - w) / 2, y = H - h;
-  if (y > 0) ctx.drawImage(img, 0, 0, img.width, 2, x, 0, w, y + 2);
-  ctx.drawImage(img, x, y, w, h);
+  const draw = (im) => {
+    if (y > 0) ctx.drawImage(im, 0, 0, im.width, 2, x, 0, w, y + 2);
+    ctx.drawImage(im, x, y, w, h);
+  };
+  ctx.globalAlpha = 1;
+  draw(img);
+  if (mix > 0) { ctx.globalAlpha = mix; draw(next); ctx.globalAlpha = 1; }
+}
+
+// Scroll eases the films toward where you are instead of jumping there, so a
+// mouse wheel feels like a glide. Big jumps (a link, a reload) land at once.
+const eased = {};
+function glide(name, goal) {
+  const now = eased[name];
+  if (reduce || now === undefined || Math.abs(goal - now) > 0.25) return (eased[name] = goal);
+  const v = now + (goal - now) * 0.14;
+  if (Math.abs(goal - v) > 0.0004) { dirty = true; return (eased[name] = v); }
+  return (eased[name] = goal);
 }
 
 // ---- State and answers ---------------------------------------------------
@@ -291,8 +311,8 @@ function paint() {
   chapters.forEach((c, i) => {
     if (i === 0 || i === chapters.length - 1) return;
     const [t, h] = bounds[i];
-    const pi = (y - t) / Math.max(1, h - vh);
-    c.firstElementChild.style.opacity = String(1 - clamp((pi - 0.82) / 0.18));
+    const end = t + h - vh, fade = Math.max(1, Math.min(0.18 * (h - vh), 0.15 * vh));
+    c.firstElementChild.style.opacity = String(1 - clamp((y - (end - fade)) / fade));
   });
 
   // Photos: show this chapter's, ease the rest away, give the active one a slow push-in.
@@ -329,9 +349,26 @@ function paint() {
     layers[over].style.clipPath = `inset(0 ${100 - t * 100}% 0 0)`;
   }
   // Calculator: the film's panels land between about 40% and 90% of the clip.
-  const step = name[0] === 'j' ? +name.slice(1) : -1;
-  if (step >= 0) drawFilm('journey', lerp(BEATS[step], BEATS[step + 1], clamp(p / 0.85)), false);
-  else if (showFilm) drawFilm('install', name === 'calc' ? lerp(0.4, 0.92, calcFill()) : clamp(p / 0.8), name === 'hero');
+  let step = -1;
+  if (name === 'journey') {
+    // Steady speed through the whole reel; the last 4% holds on the lit house.
+    const t = glide('journey', clamp(p / 0.96));
+    drawFilm('journey', t, false);
+    step = Math.min(9, BEATS.findLastIndex((b) => b <= t));
+    $$('.caption--step').forEach((c, i) => {
+      const local = (t - BEATS[i]) / (BEATS[i + 1] - BEATS[i]);
+      // Fade in over the first 18% of a step and out over the last 18%; the
+      // first step starts shown and the last stays shown.
+      const o = reduce ? +(i === step) : clamp(i === 0 ? 1 : local / 0.18) * clamp(i === 9 ? 1 : (1 - local) / 0.18);
+      c.style.opacity = String(o);
+      c.style.transform = o < 1 ? `translateY(${(1 - o) * 1.2}rem)` : '';
+      c.style.visibility = o > 0 ? '' : 'hidden';
+      if (i === 9) {
+        const to = +$('#units').dataset.to || 0;
+        $('#units').textContent = to ? Math.round(to * ease(clamp(local / 0.6))) : '';
+      }
+    });
+  } else if (showFilm) drawFilm('install', glide(name + 'install', name === 'calc' ? lerp(0.4, 0.92, calcFill()) : clamp(p / 0.8)), name === 'hero');
 
   // Hero caption
   if (name === 'hero') $('#filmCaption').textContent = T.hero.film[p < 0.05 ? 0 : p < 0.78 ? 1 : 2];
@@ -340,12 +377,8 @@ function paint() {
   if (name === 'bill' && seg !== 'farm') {
     $('#billCount').textContent = inr(Math.round((state.bill * ease(clamp(p / 0.7))) / 10) * 10);
   }
-  // Journey: the rail marks the step; the last step counts up the units.
+  // Journey: the rail marks the step.
   $$('.rail li').forEach((li, i) => { li.classList.toggle('on', i === step); li.classList.toggle('done', i < step); });
-  if (step === 9) {
-    const to = +$('#units').dataset.to || 0;
-    $('#units').textContent = to ? Math.round(to * ease(clamp(p / 0.6))) : '';
-  }
   // Subsidy: one card at a time.
   if (name === 'subsidy') $$('.cheque').forEach((c, i) => c.classList.toggle('in', reduce || p > i * 0.2));
   // Proof: counters.

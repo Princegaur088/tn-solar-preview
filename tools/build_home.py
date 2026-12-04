@@ -7,7 +7,7 @@ import json, pathlib, re, html
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 STRINGS = json.loads(re.sub(r'^\s*export default\s*', '', (ROOT / 'strings.js').read_text()))
-V = '27'  # bump to make browsers fetch fresh CSS and JS
+V = '28'  # bump to make browsers fetch fresh CSS and JS
 
 ARROW = '<i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>'
 DOWN = '<i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 3v9M4 8.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>'
@@ -30,6 +30,10 @@ def build(lang):
     J = s['journey']
     def step(i, st):
         extra = ''
+        if i == 0:
+            ch = J['chat']
+            bubbles = ''.join(f'<p class="msg msg--{w}{" msg--file" if n == 2 else ""}">{html.escape(t)}</p>' for n, (w, t) in enumerate(ch['msgs']))
+            extra = f'\n          <div class="chat" aria-hidden="true"><b class="chat-name">{html.escape(ch["name"])}</b>{bubbles}</div>'
         if i == 2:
             extra = (f'\n          <div class="quote-card"><b>{html.escape(J["quote"]["h"])}</b>'
                      '<dl id="quoteCard"><div><dt></dt><dd></dd></div><div><dt></dt><dd></dd></div><div><dt></dt><dd></dd></div></dl>'

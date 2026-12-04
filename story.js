@@ -32,11 +32,13 @@ const SHOTS = {
   farmBefore: ['scenes/farm-before.webp', null, 45, 80],
   farmAfter: ['scenes/farm-after.webp', null, 40, 80],
   farmDusk: ['scenes/farm-dusk.webp', null, 40, 80],
-  survey: ['scenes/step-survey.webp', null, 45, 60],
-  deal: ['scenes/step-deal.webp', null, 50, 40],
-  inspection: ['scenes/step-meter.webp', null, 55, 40],
-  roof: ['scenes/roof-clip.webp', null, 62, 60, 'clips/roof.mp4'],
-  inverter: ['scenes/inverter-clip.webp', null, 50, 45, 'clips/inverter.mp4'],
+  // The journey: the same house from the same spot, one moment added at a time.
+  storySurvey: ['scenes/story-survey.webp', 'scenes/story-survey-phone.webp', 50, 100],
+  storyDesign: ['scenes/story-design.webp', 'scenes/story-design-phone.webp', 50, 100],
+  storyDeal: ['scenes/story-deal.webp', 'scenes/story-deal-phone.webp', 50, 100],
+  storyTruck: ['scenes/story-truck.webp', 'scenes/story-truck-phone.webp', 50, 100, 'clips/truck.mp4'],
+  storyInverter: ['scenes/story-inverter.webp', 'scenes/story-inverter-phone.webp', 50, 100],
+  storyMeter: ['scenes/story-meter.webp', 'scenes/story-meter-phone.webp', 50, 100],
   meter: ['scenes/meter-clip.webp', null, 40, 45, 'clips/meter.mp4'],
   diesel: ['scenes/diesel-clip.webp', null, 70, 60, 'clips/diesel.mp4'],
   family: ['scenes/family-clip.webp', null, 58, 55, 'clips/family.mp4'],
@@ -56,27 +58,24 @@ const SCENES = {
   quote: { home: 'homeDusk', business: 'bizDusk', farm: 'farmDusk' },
 };
 
-// The journey: one pinned chapter, ten steps from first message to switched on.
-// Step i runs from BEATS[i] to BEATS[i + 1] of the chapter; its photo or clip
-// crossfades in as its words do. reel() scrubs a film between two points,
-// wipe() reveals the second photo over the first, fade() dissolves into it.
+// The journey: one pinned chapter, ten steps from first message to switched on,
+// all on the same house seen from the same spot, so each step dissolves into
+// the next like one film. Step i runs from BEATS[i] to BEATS[i + 1]. reel()
+// scrubs a film between two points of it.
 const BEATS = Array.from({ length: 11 }, (_, i) => i / 10);
 const reel = (name, a, b) => ({ reel: name, a, b });
-const wipe = (base, over, a, b) => ({ base, over, a, b, mode: 'wipe' });
-const fade = (base, over) => ({ base, over, a: 0, b: 1, mode: 'fade' });
 const each = (x) => ({ home: x, business: x, farm: x });
-const before = { home: 'homeBefore', business: 'bizBefore', farm: 'farmBefore' };
 const JSCENES = [
-  before, // You message us
-  each('survey'), // Free site survey
-  before, // Design and quote
-  each('deal'), // You say yes
-  each('roof'), // Our team arrives
-  { home: reel('install', 0, 0.42), business: wipe('bizBefore', 'bizAfter', 0, 0.4), farm: wipe('farmBefore', 'farmAfter', 0, 0.4) },
-  { home: reel('install', 0.42, 1), business: wipe('bizBefore', 'bizAfter', 0.4, 1), farm: wipe('farmBefore', 'farmAfter', 0.4, 1) },
-  { home: 'inverter', business: 'inverter', farm: 'farmer' }, // Inverter and wiring
-  each('inspection'), // Net meter and inspection
-  { home: reel('dusk', 0, 1), business: fade('bizAfter', 'bizDusk'), farm: fade('farmAfter', 'farmDusk') }, // Switched on
+  each('homeBefore'), // You message us (with the chat)
+  each('storySurvey'), // Free site survey
+  each('storyDesign'), // Design and quote
+  each('storyDeal'), // You say yes
+  each('storyTruck'), // Materials arrive
+  each(reel('install', 0, 0.42)), // The frame goes up
+  each(reel('install', 0.42, 1)), // Panels go on
+  each('storyInverter'), // Inverter and wiring
+  each('storyMeter'), // Net meter and inspection
+  each(reel('dusk', 0, 1)), // Switched on
 ];
 SCENES.journey = JSCENES[0];
 
@@ -107,7 +106,11 @@ const want = (key) => {
   const still = tall() && el.dataset.phone ? el.dataset.phone : el.dataset.desk;
   if (el.dataset.src === still) return el;
   el.dataset.src = still;
-  if (el.tagName === 'VIDEO') { el.poster = still; el.src = el.dataset.clip; } else el.src = still;
+  // A clip with its own phone still is wide-screen only: phones show the still.
+  if (el.tagName === 'VIDEO') {
+    el.poster = still;
+    if (tall() && el.dataset.phone) el.removeAttribute('src'); else el.src = el.dataset.clip;
+  } else el.src = still;
   return el;
 };
 
@@ -352,6 +355,7 @@ function paint() {
       c.style.transform = o < 1 ? `translateY(${(1 - o) * 1.2}rem)` : '';
       c.style.visibility = o > 0 ? '' : 'hidden';
     });
+    $$('.msg').forEach((m, i) => m.classList.toggle('in', reduce || (step === 0 && local > 0.08 + i * 0.2) || step > 0));
     if (step === 9) {
       const to = +$('#units').dataset.to || 0;
       $('#units').textContent = to ? Math.round(to * ease(clamp(local / 0.6))) : '';
@@ -383,7 +387,8 @@ function paint() {
     else for (const k of typeof sc === 'string' ? [sc] : Array.isArray(sc) ? sc : [sc.base, sc.over]) want(k);
   }
   film.classList.toggle('on', !!v.reel);
-  const zoom = reduce ? 1 : 1 + 0.08 * ease(q);
+  const zoom = reduce ? 1 : step >= 0 ? 1 + 0.06 * eased.journey : 1 + 0.08 * ease(q);
+  film.style.transform = step >= 0 ? `scale(${zoom})` : '';
   if (v.base) layers[v.base].style.transform = name === 'hero' || name === 'calc' ? '' : `scale(${zoom})`;
   if (v.over) {
     if (v.mode === 'fade') { layers[v.over].style.clipPath = ''; layers[v.over].style.opacity = String(v.reveal); layers[v.over].style.transform = `scale(${zoom})`; }

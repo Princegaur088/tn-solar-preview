@@ -84,8 +84,8 @@ export default {
           "d": "Sign the quote and pay the deposit. We start the subsidy and net meter paperwork."
         },
         {
-          "t": "Our team arrives",
-          "d": "Panels, frame and inverter come with our own installation team, who carry them up to your roof."
+          "t": "Materials arrive",
+          "d": "Our own team unloads the panels, frame and inverter at your gate."
         },
         {
           "t": "The frame goes up",
@@ -122,7 +122,28 @@ export default {
       "unitsLabel": "units a month",
       "billAfter": "Your bill with solar",
       "perMonth": "a month",
-      "farmValue": "Water all day, no diesel"
+      "farmValue": "Water all day, no diesel",
+      "chat": {
+        "name": "TN Solar Solution",
+        "msgs": [
+          [
+            "me",
+            "Hi, our EB bill is about ₹6,000 every two months. Will solar help?"
+          ],
+          [
+            "us",
+            "Yes! Send a photo of your last bill and your location."
+          ],
+          [
+            "me",
+            "Last EB bill.jpg"
+          ],
+          [
+            "us",
+            "Thanks! Our engineer can visit this week, free of charge."
+          ]
+        ]
+      }
     },
     "subsidy": {
       "home": {
@@ -319,8 +340,8 @@ export default {
           "d": "விலைப்புள்ளியில் கையெழுத்திட்டு முன்பணம் கட்டுங்கள். மானியம், நெட் மீட்டர் ஆவணப் பணிகளை நாங்கள் தொடங்குகிறோம்."
         },
         {
-          "t": "எங்கள் குழு வருகிறது",
-          "d": "பேனல்கள், ஸ்ட்ரக்சர், இன்வர்ட்டருடன் எங்கள் சொந்த பொருத்தும் குழு வந்து, அவற்றை உங்கள் கூரைக்குக் கொண்டு செல்கிறது."
+          "t": "பொருட்கள் வந்து சேருகின்றன",
+          "d": "பேனல்கள், ஸ்ட்ரக்சர், இன்வர்ட்டரை எங்கள் சொந்த குழு உங்கள் வாசலில் இறக்குகிறது."
         },
         {
           "t": "ஸ்ட்ரக்சர் எழும்புகிறது",
@@ -357,7 +378,28 @@ export default {
       "unitsLabel": "யூனிட்டுகள் மாதத்துக்கு",
       "billAfter": "சோலாருடன் உங்கள் கட்டணம்",
       "perMonth": "மாதத்துக்கு",
-      "farmValue": "நாள் முழுவதும் தண்ணீர், டீசல் இல்லை"
+      "farmValue": "நாள் முழுவதும் தண்ணீர், டீசல் இல்லை",
+      "chat": {
+        "name": "TN Solar Solution",
+        "msgs": [
+          [
+            "me",
+            "வணக்கம், எங்கள் மின் கட்டணம் இரண்டு மாதத்துக்கு சுமார் ₹6,000. சோலார் உதவுமா?"
+          ],
+          [
+            "us",
+            "நிச்சயமாக! உங்கள் கடைசி மின் கட்டணத்தின் படத்தையும் இருப்பிடத்தையும் அனுப்புங்கள்."
+          ],
+          [
+            "me",
+            "கடைசி மின் கட்டணம்.jpg"
+          ],
+          [
+            "us",
+            "நன்றி! எங்கள் பொறியாளர் இந்த வாரமே இலவசமாக வந்து பார்ப்பார்."
+          ]
+        ]
+      }
     },
     "subsidy": {
       "home": {

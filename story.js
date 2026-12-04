@@ -51,7 +51,7 @@ const SHOTS = {
 const SCENES = {
   hero: { home: 'film', business: ['bizBefore', 'bizAfter'], farm: ['farmBefore', 'farmAfter'] },
   choose: { home: 'homeAfter', business: 'bizAfter', farm: 'farmAfter' },
-  bill: { home: 'meter', business: 'meter', farm: 'diesel' },
+  bill: { home: 'homeBefore', business: 'meter', farm: 'diesel' }, // homes: the same house the journey follows
   subsidy: { home: 'family', business: 'owner', farm: 'farmer' },
   calc: { home: 'film', business: ['bizBefore', 'bizAfter'], farm: ['farmBefore', 'farmAfter'] },
   proof: { home: 'homeDusk', business: 'bizDusk', farm: 'farmDusk' },

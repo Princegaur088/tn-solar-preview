@@ -65,7 +65,7 @@ export default {
     },
     "journey": {
       "rail": "Your solar, step by step",
-      "of": "Step {n} of 10",
+      "of": "Step {n} of 11",
       "steps": [
         {
           "t": "You message us",
@@ -102,6 +102,10 @@ export default {
         {
           "t": "Net meter and inspection",
           "d": "TNPDCL inspects and fits a two-way meter. Extra daytime units earn bill credit."
+        },
+        {
+          "t": "Subsidy in your bank",
+          "d": "After the inspection, the central and Tamil Nadu subsidies are paid straight into your bank account."
         },
         {
           "t": "Switched on",
@@ -143,6 +147,21 @@ export default {
             "Thanks! Our engineer can visit this week, free of charge."
           ]
         ]
+      },
+      "paid": {
+        "title": "Subsidy credited",
+        "now": "just now",
+        "note": "Illustration. Your amounts are confirmed on the site visit.",
+        "business": {
+          "t": "Your tax saving",
+          "d": "Businesses get no cash subsidy, but 40% of the cost is written off against profit in year one.",
+          "title": "Tax saving"
+        },
+        "farm": {
+          "t": "Subsidy under PM-KUSUM",
+          "d": "The central and Tamil Nadu shares of the pump are paid under PM-KUSUM. You pay about 40%.",
+          "title": "Subsidy approved"
+        }
       }
     },
     "subsidy": {
@@ -321,7 +340,7 @@ export default {
     },
     "journey": {
       "rail": "உங்கள் சோலார், படிப்படியாக",
-      "of": "படி {n} / 10",
+      "of": "படி {n} / 11",
       "steps": [
         {
           "t": "நீங்கள் எங்களைத் தொடர்புகொள்கிறீர்கள்",
@@ -358,6 +377,10 @@ export default {
         {
           "t": "நெட் மீட்டரும் ஆய்வும்",
           "d": "TNPDCL ஆய்வு செய்து இருவழி மீட்டரைப் பொருத்தும். பகலில் மிச்சமாகும் யூனிட்டுகள் உங்கள் கட்டணத்தில் வரவாகும்."
+        },
+        {
+          "t": "மானியம் உங்கள் வங்கியில்",
+          "d": "ஆய்வுக்குப் பிறகு, மத்திய மற்றும் தமிழ்நாடு மானியங்கள் நேரடியாக உங்கள் வங்கிக் கணக்கில் வரவு வைக்கப்படும்."
         },
         {
           "t": "இயக்கப்பட்டது",
@@ -399,6 +422,21 @@ export default {
             "நன்றி! எங்கள் பொறியாளர் இந்த வாரமே இலவசமாக வந்து பார்ப்பார்."
           ]
         ]
+      },
+      "paid": {
+        "title": "மானியம் வரவு வைக்கப்பட்டது",
+        "now": "இப்போது",
+        "note": "மாதிரி. உங்கள் தொகைகள் நேரடி ஆய்வில் உறுதி செய்யப்படும்.",
+        "business": {
+          "t": "உங்கள் வரிச் சேமிப்பு",
+          "d": "வணிகங்களுக்கு ரொக்க மானியம் இல்லை, ஆனால் விலையில் 40% முதல் ஆண்டிலேயே லாபத்தில் கழித்துக்கொள்ளலாம்.",
+          "title": "வரிச் சேமிப்பு"
+        },
+        "farm": {
+          "t": "PM-KUSUM மானியம்",
+          "d": "பம்ப் விலையில் மத்திய, தமிழ்நாடு பங்குகள் PM-KUSUM திட்டத்தில் கட்டப்படுகின்றன. நீங்கள் கட்டுவது சுமார் 40%.",
+          "title": "மானியம் ஒப்புதல்"
+        }
       }
     },
     "subsidy": {

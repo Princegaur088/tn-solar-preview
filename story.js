@@ -36,7 +36,7 @@ const SHOTS = {
   storySurvey: ['scenes/story-survey.webp', 'scenes/story-survey-phone.webp', 50, 100],
   storyDesign: ['scenes/story-design.webp', 'scenes/story-design-phone.webp', 50, 100],
   storyDeal: ['scenes/story-deal.webp', 'scenes/story-deal-phone.webp', 50, 100],
-  storyTruck: ['scenes/story-truck.webp', 'scenes/story-truck-phone.webp', 50, 100, 'clips/truck.mp4'],
+  storyTruck: ['scenes/story-truck.webp', 'scenes/story-truck-phone.webp', 50, 100, 'clips/truck.mp4', 'clips/truck-phone.mp4'],
   storyInverter: ['scenes/story-inverter.webp', 'scenes/story-inverter-phone.webp', 50, 100],
   storyMeter: ['scenes/story-meter.webp', 'scenes/story-meter-phone.webp', 50, 100],
   meter: ['scenes/meter-clip.webp', null, 40, 45, 'clips/meter.mp4'],
@@ -62,7 +62,8 @@ const SCENES = {
 // all on the same house seen from the same spot, so each step dissolves into
 // the next like one film. Step i runs from BEATS[i] to BEATS[i + 1]. reel()
 // scrubs a film between two points of it.
-const BEATS = Array.from({ length: 11 }, (_, i) => i / 10);
+const LAST = 10; // eleven steps, 0 to 10
+const BEATS = Array.from({ length: LAST + 2 }, (_, i) => i / (LAST + 1));
 const reel = (name, a, b) => ({ reel: name, a, b });
 const each = (x) => ({ home: x, business: x, farm: x });
 const JSCENES = [
@@ -75,13 +76,14 @@ const JSCENES = [
   each(reel('install', 0.42, 1)), // Panels go on
   each('storyInverter'), // Inverter and wiring
   each('storyMeter'), // Net meter and inspection
+  each('homeAfter'), // Subsidy in your bank
   each(reel('dusk', 0, 1)), // Switched on
 ];
 SCENES.journey = JSCENES[0];
 
 const stage = $('#stage');
 const layers = {};
-for (const [key, [desk, phone, fx, fy, clip]] of Object.entries(SHOTS)) {
+for (const [key, [desk, phone, fx, fy, clip, phoneClip]] of Object.entries(SHOTS)) {
   const moving = clip && !reduce;
   const el = document.createElement(moving ? 'video' : 'img');
   if (moving) {
@@ -89,6 +91,7 @@ for (const [key, [desk, phone, fx, fy, clip]] of Object.entries(SHOTS)) {
     el.setAttribute('muted', '');
     el.setAttribute('playsinline', '');
     el.dataset.clip = BASE + 'assets/' + clip;
+    if (phoneClip) el.dataset.phoneClip = BASE + 'assets/' + phoneClip;
   } else {
     el.alt = '';
     el.decoding = 'async';
@@ -106,10 +109,11 @@ const want = (key) => {
   const still = tall() && el.dataset.phone ? el.dataset.phone : el.dataset.desk;
   if (el.dataset.src === still) return el;
   el.dataset.src = still;
-  // A clip with its own phone still is wide-screen only: phones show the still.
+  // Phones play the phone clip if there is one; a clip with only a phone still is wide-screen only.
   if (el.tagName === 'VIDEO') {
     el.poster = still;
-    if (tall() && el.dataset.phone) el.removeAttribute('src'); else el.src = el.dataset.clip;
+    const clip = tall() && el.dataset.phone ? el.dataset.phoneClip : el.dataset.clip;
+    if (clip) el.src = clip; else el.removeAttribute('src');
   } else el.src = still;
   return el;
 };
@@ -228,6 +232,26 @@ function render() {
   const quote = farm ? [[Q.size, `${state.bill} HP`], [Q.price, Q.afterSurvey], [Q.pay, Q.farmPay]]
     : [[Q.size, `${est.kw} kW · ${est.panels} ${Q.panels}`], [Q.price, inr(est.cost)], [Q.pay, inr(est.net)]];
   $$('#quoteCard > div').forEach((d, i) => { d.firstElementChild.textContent = quote[i][0]; d.lastElementChild.textContent = quote[i][1]; });
+  // Subsidy step: who pays what, as bank notifications.
+  const P = J.paid, S0 = T.subsidy;
+  const paidText = segment === 'home' ? J.steps[9] : P[segment];
+  $('#h-j9').textContent = paidText.t;
+  $('#jline9').textContent = paidText.d;
+  const notes = segment === 'home' ? [
+    [inr(est.central), `${S0.pmsg} · ${S0.central}`, S0.pm],
+    [inr(est.state), `${S0.go102} · ${S0.state}`, S0.cm],
+  ] : segment === 'business' ? [
+    [inr(est.writeOff), `${S0.writeOff} · ${S0.writeOffNote}`, ''],
+  ] : [
+    [S0.ofCost, `${S0.kusum} · ${S0.central}`, S0.pm],
+    [S0.atLeast, `${S0.kusum} · ${S0.state}`, S0.cm],
+  ];
+  $$('.note-card').forEach((c, i) => {
+    c.hidden = !notes[i];
+    if (!notes[i]) return;
+    c.querySelector('.note-top').textContent = `${segment === 'home' ? P.title : P[segment].title} · ${P.now}`;
+    [c.querySelector('.note-amt').textContent, c.querySelector('.note-line').textContent, c.querySelector('.note-chip').textContent] = notes[i];
+  });
   $('#units').dataset.to = farm ? '' : est.units;
   $('#units').parentElement.hidden = farm; // a pump has no monthly units to show
   $('#afterLabel').textContent = farm ? J.farmValue : J.billAfter;
@@ -344,19 +368,20 @@ function paint() {
   let step = -1, local = 0;
   if (name === 'journey') {
     const t = glide('journey', clamp(p / 0.96));
-    step = Math.min(9, BEATS.findLastIndex((b) => b <= t));
+    step = Math.min(LAST, BEATS.findLastIndex((b) => b <= t));
     local = clamp((t - BEATS[step]) / (BEATS[step + 1] - BEATS[step]));
     $$('.caption--step').forEach((c, i) => {
       const li = (t - BEATS[i]) / (BEATS[i + 1] - BEATS[i]);
       // Fade in over the first 18% of a step and out over the last 18%; the
       // first step starts shown and the last stays shown.
-      const o = reduce ? +(i === step) : clamp(i === 0 ? 1 : li / 0.18) * clamp(i === 9 ? 1 : (1 - li) / 0.18);
+      const o = reduce ? +(i === step) : clamp(i === 0 ? 1 : li / 0.18) * clamp(i === LAST ? 1 : (1 - li) / 0.18);
       c.style.opacity = String(o);
       c.style.transform = o < 1 ? `translateY(${(1 - o) * 1.2}rem)` : '';
       c.style.visibility = o > 0 ? '' : 'hidden';
     });
     $$('.msg').forEach((m, i) => m.classList.toggle('in', reduce || (step === 0 && local > 0.08 + i * 0.2) || step > 0));
-    if (step === 9) {
+    $$('.note-card').forEach((c, i) => c.classList.toggle('in', reduce || (step === 9 && local > 0.1 + i * 0.25) || step > 9));
+    if (step === LAST) {
       const to = +$('#units').dataset.to || 0;
       $('#units').textContent = to ? Math.round(to * ease(clamp(local / 0.6))) : '';
     }
